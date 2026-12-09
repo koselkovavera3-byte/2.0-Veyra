@@ -311,3 +311,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .teamFinderSummary span{display:grid;gap:7px;padding:11px;border:1px solid #d9c29a2b;border-radius:9px;background:#d9c29a08;color:var(--muted);font-size:8px;letter-spacing:.08em}
 .teamFinderSummary b{color:#e8d8ba;font-size:10px;letter-spacing:0;line-height:1.5}
 @media(max-width:620px){.teamFinderFields{grid-template-columns:1fr}.teamFinderFields label:last-child{grid-column:auto}.teamFinderSummary{grid-template-columns:1fr}}
+
+
+/* Generated project proposal preview */
+.proposalOpen{margin-left:8px}
+.proposalPage{margin:28px 0;padding:clamp(20px,4vw,38px);border:1px solid #d9c29a66;border-radius:20px;background:radial-gradient(ellipse at 100% 0,#71569b25,transparent 42%),linear-gradient(145deg,#191621,#0e0d14 75%);box-shadow:0 24px 70px #0005}
+.proposalPageHead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:24px;border-bottom:1px solid #d9c29a35}
+.proposalPageHead h2{font:500 clamp(26px,4vw,42px)/1.2 Unbounded;margin:13px 0}
+.proposalPageHead h2 em{font-style:normal;color:var(--gold)}
+.proposalPageHead p{color:var(--muted);font-size:11px;line-height:1.8}
+.proposalStatus{flex:0 0 auto;padding:9px 12px;border:1px solid #d9c29a66;border-radius:99px;color:#e5d1a9;font-size:8px;letter-spacing:.1em}
+.proposalMeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:20px 0;border-bottom:1px solid #ffffff16}
+.proposalMeta>div{display:grid;gap:7px}.proposalMeta small,.proposalFooter small{font-size:8px;letter-spacing:.1em;color:var(--muted)}
+.proposalMeta strong{font-size:11px;color:#eadbbd;line-height:1.5}
+.proposalBlock{padding:22px 0;border-bottom:1px solid #ffffff16}
+.proposalBlock h3{margin:8px 0 12px;font:500 17px Unbounded}
+.proposalBlock>p{max-width:760px;color:#d4c9b8;font-size:11px;line-height:1.9;white-space:pre-wrap}
+.proposalBlock>small{display:block;margin-top:14px;color:var(--gold);font-size:8px;letter-spacing:.1em}
+.proposalRoles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.proposalRoles article{display:flex;gap:12px;padding:13px;border:1px solid #d9c29a2d;border-radius:11px;background:#ffffff04}
+.proposalRoles article>span{color:var(--gold);font:500 14px Unbounded}
+.proposalRoles article>div{display:grid;gap:5px;min-width:0}
+.proposalRoles strong{font-size:12px}.proposalRoles b{font-size:10px;color:#d9c29a}
+.proposalRoles p,.proposalRoles small{margin:0;color:var(--muted);font-size:9px;line-height:1.7}
+.proposalStages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:0;list-style:none;counter-reset:stage}
+.proposalStages li{display:flex;flex-direction:column;gap:9px;padding:13px;border:1px solid #ffffff19;border-radius:10px;background:#ffffff04}
+.proposalStages li:before{counter-increment:stage;content:"0" counter(stage);color:var(--gold);font:500 13px Unbounded}
+.proposalStages b{font-size:10px}.proposalStages span{font-size:9px;color:var(--muted);line-height:1.7}
+.proposalFooter{display:flex;justify-content:space-between;align-items:center;gap:22px;padding-top:22px}
+.proposalFooter>div:first-child{max-width:430px;display:grid;gap:8px}
+.proposalFooter strong{font-size:12px;color:#eadbbd}
+.proposalFooter p,.proposalDisclaimer{margin:0;color:var(--muted);font-size:9px;line-height:1.8}
+.proposalActions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.proposalActions .textlink{width:100%;text-align:right}
+.proposalDisclaimer{padding-top:18px;border-top:1px solid #ffffff16;margin-top:20px}
+@media(max-width:720px){.proposalPageHead,.proposalFooter{display:block}.proposalStatus{display:inline-block;margin-top:15px}.proposalRoles{grid-template-columns:1fr}.proposalStages{grid-template-columns:repeat(2,minmax(0,1fr))}.proposalActions{justify-content:flex-start;margin-top:18px}.proposalActions .textlink{text-align:left}}
+@media(max-width:440px){.proposalMeta{grid-template-columns:1fr}.proposalStages{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden!important}.proposalPage,.proposalPage *{visibility:visible!important}.proposalPage{position:absolute;left:0;top:0;width:100%;margin:0;border:0;box-shadow:none;background:#fff!important;color:#111!important}.proposalPage p,.proposalPage small,.proposalRoles p,.proposalRoles small,.proposalStages span{color:#333!important}.proposalPage h2,.proposalPage h3,.proposalPage strong,.proposalRoles b{color:#111!important}.proposalActions{display:none!important}.proposalStatus{color:#111!important;border-color:#999}}
