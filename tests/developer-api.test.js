@@ -78,6 +78,72 @@ test("key creation requires explicit approval after authentication", async () =>
   assert.equal(res.body.error, "APPROVAL_REQUIRED");
 });
 
+test("API key listing is isolated to the authenticated owner", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const owners = {
+    "token-a": "00000000-0000-4000-8000-000000000001",
+    "token-b": "00000000-0000-4000-8000-000000000002",
+  };
+  const rows = [
+    { id: "key-a", owner_id: owners["token-a"], label: "A key" },
+    { id: "key-b", owner_id: owners["token-b"], label: "B key" },
+  ];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      const token = (init.headers || {}).authorization?.replace("Bearer ", "");
+      const id = owners[token];
+      return new Response(JSON.stringify(id ? { id } : {}), { status: id ? 200 : 401 });
+    }
+    if (url.pathname === "/rest/v1/veyra_api_keys") {
+      const owner = url.searchParams.get("owner_id")?.replace("eq.", "");
+      return new Response(JSON.stringify(rows.filter(row => row.owner_id === owner)), { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  for (const [token, expected] of [["token-a", "A key"], ["token-b", "B key"]]) {
+    const res = responseRecorder();
+    await handler({ method: "GET", url: "/api/developer/keys", headers: { authorization: "Bearer " + token } }, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body.keys.map(row => row.label), [expected]);
+  }
+});
+
+test("usage history is isolated to the authenticated owner", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const owners = {
+    "token-a": "00000000-0000-4000-8000-000000000001",
+    "token-b": "00000000-0000-4000-8000-000000000002",
+  };
+  const rows = [
+    { id: "usage-a", owner_id: owners["token-a"], endpoint: "/a" },
+    { id: "usage-b", owner_id: owners["token-b"], endpoint: "/b" },
+  ];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      const token = (init.headers || {}).authorization?.replace("Bearer ", "");
+      const id = owners[token];
+      return new Response(JSON.stringify(id ? { id } : {}), { status: id ? 200 : 401 });
+    }
+    if (url.pathname === "/rest/v1/veyra_api_usage") {
+      const owner = url.searchParams.get("owner_id")?.replace("eq.", "");
+      return new Response(JSON.stringify(rows.filter(row => row.owner_id === owner)), { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  for (const [token, expected] of [["token-a", "/a"], ["token-b", "/b"]]) {
+    const res = responseRecorder();
+    await handler({ method: "GET", url: "/api/developer/usage", headers: { authorization: "Bearer " + token } }, res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body.usage.map(row => row.endpoint), [expected]);
+  }
+});
+
 test("live AI requests remain disabled until runtime controls are verified", async () => {
   process.env.SUPABASE_URL = "https://example.supabase.co";
   process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
