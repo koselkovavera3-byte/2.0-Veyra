@@ -25,7 +25,7 @@ export default async function handler(req,res){
   if(!c.admins.includes(String(user.id).toLowerCase()))return json(res,403,{error:"ADMIN_ACCESS_REQUIRED"});
   try{
     if(req.method==="GET"){
-      const q=new URLSearchParams({select:"id,format,name,contact,task,status,consent_at,created_at",order:"created_at.desc",limit:"100"});
+      const q=new URLSearchParams({select:"id,format,name,contact,task,status,consent_at,created_at",order:"created_at.desc",limit:"100",deleted_at:"is.null"});
       const rows=await db(c,"/rest/v1/veyra_inquiries?"+q);
       return json(res,200,{inquiries:rows||[]});
     }
@@ -39,7 +39,7 @@ export default async function handler(req,res){
       const rows=await db(c,"/rest/v1/veyra_inquiries?"+q,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status})});
       return rows?.[0]?json(res,200,{inquiry:rows[0]}):json(res,404,{error:"NOT_FOUND"});
     }
-    const rows=await db(c,"/rest/v1/veyra_inquiries?"+new URLSearchParams({id:"eq."+id,select:"id"}),{method:"DELETE",headers:{Prefer:"return=representation"}});
-    return rows?.[0]?json(res,200,{deleted:true}):json(res,404,{error:"NOT_FOUND"});
+    const rows=await db(c,"/rest/v1/veyra_inquiries?"+new URLSearchParams({id:"eq."+id,deleted_at:"is.null",select:"id"}),{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({deleted_at:new Date().toISOString()})});
+    return rows?.[0]?json(res,200,{archived:true}):json(res,404,{error:"NOT_FOUND"});
   }catch{return json(res,503,{error:"ADMIN_STORAGE_UNAVAILABLE"});}
 }
