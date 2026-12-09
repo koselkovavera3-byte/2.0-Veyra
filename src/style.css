@@ -1000,3 +1000,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
  .top>.headerCreate{padding:0 9px;font-size:9px}
  .menubtn{width:32px;height:34px}
 }
+
+
+/* Marketplace product-card pricing */
+.employeePricePreview{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding:10px 11px;border:1px solid #d9c29a35;border-radius:9px;background:linear-gradient(100deg,#d9c29a0c,#8b7bd812)}
+.employeePricePreview span{color:#aaa2b2;font-size:9px;line-height:1.4}
+.employeePricePreview strong{color:#f0d7a4;font:600 12px Unbounded,Inter,sans-serif;white-space:nowrap}
+.employeeOpenHint{display:flex;align-items:center;gap:5px;margin-top:13px;color:#d9c29a;font-size:9px}
+@media(max-width:620px){.employeePricePreview{margin-top:10px;padding:9px}.employeePricePreview span{font-size:8px}.employeePricePreview strong{font-size:11px}}
