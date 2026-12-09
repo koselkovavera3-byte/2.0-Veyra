@@ -1,0 +1,32 @@
+name: VEYRA CI
+
+on:
+  push:
+    branches:
+      - main
+      - feat/employee-profiles-p1
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: TypeScript, build and developer API tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Run developer API tests
+        run: npm run test:developer-api
+      - name: Build production bundle
+        run: npm run build
