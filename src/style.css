@@ -180,3 +180,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .employeeProfilePrice>span{color:#d8bd8b;font-size:8px;letter-spacing:.14em}
 .employeeProfilePrice strong{color:#f0eaf2;font-size:13px;line-height:1.6}
 @media(max-width:760px){.employeeProfileLayout{grid-template-columns:1fr}.employeeProfileVisual{position:relative;top:auto}.employeeProfilePortrait{min-height:330px;font-size:110px}.profileVisualFoot{font-size:7px}.employeeProfileTask,.employeeProfilePrice{padding:15px}}
+
+/* Practical onboarding guide inside employee profiles */
+.employeeProfileGuide{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.employeeProfileGuide section{padding:16px;border:1px solid #c7ad7b35;border-radius:12px;background:#100e18}
+.employeeProfileGuide ol,.employeeProfileGuide ul{display:grid;gap:10px;margin:13px 0 0;padding:0;list-style:none}
+.employeeProfileGuide ol li{display:flex;gap:10px;align-items:flex-start;color:#ddd4e2;font-size:10px;line-height:1.6}
+.employeeProfileGuide ol b{flex:0 0 auto;color:#d9c29a;font:500 10px Unbounded}
+.employeeProfileGuide ul li{position:relative;padding-left:13px;color:#aaa2b2;font-size:10px;line-height:1.6}
+.employeeProfileGuide ul li:before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:#8b7bd8}
+@media(max-width:620px){.employeeProfileGuide{grid-template-columns:1fr}.employeeProfileGuide section{padding:14px}}
