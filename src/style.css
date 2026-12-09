@@ -348,3 +348,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:720px){.proposalPageHead,.proposalFooter{display:block}.proposalStatus{display:inline-block;margin-top:15px}.proposalRoles{grid-template-columns:1fr}.proposalStages{grid-template-columns:repeat(2,minmax(0,1fr))}.proposalActions{justify-content:flex-start;margin-top:18px}.proposalActions .textlink{text-align:left}}
 @media(max-width:440px){.proposalMeta{grid-template-columns:1fr}.proposalStages{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden!important}.proposalPage,.proposalPage *{visibility:visible!important}.proposalPage{position:absolute;left:0;top:0;width:100%;margin:0;border:0;box-shadow:none;background:#fff!important;color:#111!important}.proposalPage p,.proposalPage small,.proposalRoles p,.proposalRoles small,.proposalStages span{color:#333!important}.proposalPage h2,.proposalPage h3,.proposalPage strong,.proposalRoles b{color:#111!important}.proposalActions{display:none!important}.proposalStatus{color:#111!important;border-color:#999}}
+
+
+/* Local project proposal library */
+.proposalLibrary{margin:28px 0;padding:clamp(18px,3vw,30px);border:1px solid #d9c29a35;border-radius:18px;background:linear-gradient(145deg,#191621,#101018)}
+.proposalLibraryTools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:10px}
+.proposalLibraryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.proposalLibraryCard{padding:16px;border:1px solid #ffffff1b;border-radius:12px;background:#ffffff04;min-width:0}
+.proposalLibraryCard>label{display:flex;align-items:center;gap:8px;color:#d9c29a;font-size:9px}
+.proposalLibraryCard>label input{accent-color:#b69a67}
+.proposalLibraryCard>small{display:block;margin-top:12px;color:var(--muted);font-size:9px}
+.proposalLibraryCard h3{margin:8px 0;font:500 14px Unbounded;overflow-wrap:anywhere}
+.proposalLibraryCard>p,.proposalMiniTeam{color:var(--muted);font-size:10px;line-height:1.7}
+.proposalMiniTeam{padding:10px 0;color:#e3d3b5}
+.proposalLibraryActions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff15}
+.proposalCompare{margin-top:22px;padding-top:20px;border-top:1px solid #d9c29a44}
+.proposalCompare h3{font:500 17px Unbounded;margin:9px 0 14px}
+.proposalCompareGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.proposalCompareGrid article{padding:14px;border:1px solid #d9c29a35;border-radius:11px;background:#ffffff04}
+.proposalCompareGrid strong{display:block;font-size:11px;line-height:1.5}
+.proposalCompareGrid small,.proposalCompareGrid p{display:block;margin-top:7px;color:var(--muted);font-size:9px}
+.proposalCompareGrid ul{padding-left:17px;color:#dfd3bf;font-size:10px;line-height:1.9}
+@media(max-width:640px){.proposalLibraryGrid,.proposalCompareGrid{grid-template-columns:1fr}.proposalLibraryTools{align-items:flex-start;flex-direction:column}}
