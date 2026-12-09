@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "test:developer-api": "node --test api/developer-api.test.js"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
@@ -14,7 +15,8 @@
     "typescript": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "lucide-react": "latest"
+    "lucide-react": "latest",
+    "express": "^5.1.0"
   },
   "devDependencies": {
     "@types/react": "latest",
