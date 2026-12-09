@@ -15,8 +15,7 @@
     "typescript": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "lucide-react": "latest",
-    "express": "^5.1.0"
+    "lucide-react": "latest"
   },
   "devDependencies": {
     "@types/react": "latest",
