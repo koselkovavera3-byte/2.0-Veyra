@@ -1164,3 +1164,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .inquiryForm button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .inquirySuccess{overflow-wrap:anywhere}
 @media(max-width:620px){.inquiryConsent{padding:13px;font-size:12px!important}.inquiryForm button[type=submit]{min-height:48px}}
+
+
+/* VEYRA product polish: clear focus, restrained motion, predictable interactions */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+:where(.primary,.secondary,.outline,.textlink,.feature,.service,.finalCta,.marketplaceTrustPoints article){transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+:where(.primary,.secondary,.outline):hover{transform:translateY(-2px)}
+.feature:hover,.service:hover{border-color:#d8bd8b55;box-shadow:0 16px 42px #0005}
+.textlink:hover{color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
