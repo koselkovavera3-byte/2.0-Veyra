@@ -188,4 +188,54 @@ test("an authenticated owner cannot revoke another owner's API key", async () =>
   assert.equal(patchUrl.searchParams.get("owner_id"), "eq." + ownerA);
   assert.equal(patchUrl.searchParams.get("revoked_at"), "is.null");
 });
-
+test("API key creation derives owner and workspace from the authenticated session", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerId = "00000000-0000-4000-8000-000000000001";
+  const workspaceId = "22222222-2222-4222-8222-222222222222";
+  const attackerWorkspaceId = "33333333-3333-4333-8333-333333333333";
+  let inserted = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: ownerId }), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_workspaces") {
+      assert.equal(url.searchParams.get("owner_id"), "eq." + ownerId);
+      return new Response(JSON.stringify([{ id: workspaceId }]), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_api_keys" && init.method === "POST") {
+      inserted = JSON.parse(init.body);
+      return new Response(JSON.stringify([{
+        id: "44444444-4444-4444-8444-444444444444",
+        label: inserted.label,
+        key_prefix: inserted.key_prefix,
+        scopes: inserted.scopes,
+        created_at: "2026-12-09T00:00:00.000Z",
+        expires_at: null,
+      }]), { status: 201 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "POST",
+    url: "/api/developer/keys",
+    headers: { authorization: "Bearer user-session-token" },
+    body: {
+      approved: true,
+      label: "My key",
+      scopes: ["requests:run"],
+      owner_id: "00000000-0000-4000-8000-000000000002",
+      workspace_id: attackerWorkspaceId,
+    },
+  }, res);
+  assert.equal(res.statusCode, 201);
+  assert.equal(inserted.owner_id, ownerId);
+  assert.equal(inserted.workspace_id, workspaceId);
+  assert.notEqual(inserted.workspace_id, attackerWorkspaceId);
+  assert.ok(inserted.key_hash);
+  assert.equal(inserted.key_hash.length, 64);
+  assert.equal(inserted.key_hash.includes(res.body.key), false);
+});
