@@ -22,12 +22,18 @@ export default async function handler(req, res) {
 
   const origin = req.headers.origin;
   const host = req.headers.host;
-  if (origin && host) {
-    try {
-      if (new URL(origin).host !== host) return json(res, 403, { error: "ORIGIN_NOT_ALLOWED" });
-    } catch {
+  // Browser submissions must carry a valid same-origin Origin and Host.
+  // Fail closed when either header is absent or malformed.
+  if (typeof origin !== "string" || typeof host !== "string" || !origin || !host) {
+    return json(res, 403, { error: "ORIGIN_NOT_ALLOWED" });
+  }
+  try {
+    const parsedOrigin = new URL(origin);
+    if (parsedOrigin.origin !== origin || parsedOrigin.host.toLowerCase() !== host.toLowerCase()) {
       return json(res, 403, { error: "ORIGIN_NOT_ALLOWED" });
     }
+  } catch {
+    return json(res, 403, { error: "ORIGIN_NOT_ALLOWED" });
   }
 
   const body = req.body && typeof req.body === "object" ? req.body : {};
