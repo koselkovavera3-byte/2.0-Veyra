@@ -35,7 +35,7 @@ export default function handler(req, res) {
       ai_provider: configured.VEYRA_AI_API_KEY
         ? "environment_present_not_verified"
         : "not_configured",
-      developer_api: "disabled_until_server_runtime_and_security_checks_pass",
+      developer_api: "key_management_requires_supabase_auth_service_role_and_migration",
     },
     secrets_exposed: false,
   });
