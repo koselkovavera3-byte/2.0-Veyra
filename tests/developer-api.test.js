@@ -224,7 +224,7 @@ test("API key creation derives owner and workspace from the authenticated sessio
   await handler({
     method: "POST",
     url: "/api/developer/keys",
-    headers: { authorization: "Bearer user-session-token" },
+    headers: { authorization: "Bearer user-session-token", origin: "https://veyra.test", host: "veyra.test" },
     body: {
       approved: true,
       label: "My key",
