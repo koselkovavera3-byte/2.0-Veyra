@@ -619,7 +619,7 @@ test("public inquiry honeypot acknowledges bots without storing their payload", 
   const res = responseRecorder();
   await inquiryHandler(inquiryRequest({ website: "https://spam.example" }), res);
   assert.equal(res.statusCode, 202);
-  assert.deepEqual(res.body, { ok: true });
+  assert.deepEqual(res.body, { ok: true, spam: true });
   assert.equal(calls, 0);
 });
 
