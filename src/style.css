@@ -1122,3 +1122,18 @@ button:disabled{opacity:.45;cursor:not-allowed}
  .heroVeyraBenefits p{font-size:9px}
  .heroFounder{max-width:100%;text-align:left}
 }
+
+
+/* Outcome-led marketplace positioning */
+.marketplaceTrust{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,54px);align-items:center;margin:26px 0 42px;padding:clamp(20px,3vw,32px);border:1px solid #8b7bd833;border-radius:18px;background:linear-gradient(120deg,#171522,#111019 72%)}
+.marketplaceTrustIntro .eyebrow{color:var(--gold)}
+.marketplaceTrustIntro h2{margin:12px 0;font:500 clamp(23px,3vw,34px)/1.2 Unbounded}
+.marketplaceTrustIntro h2 em{color:var(--gold);font-style:normal}
+.marketplaceTrustIntro>p{max-width:440px;color:var(--muted);font-size:11px;line-height:1.8}
+.marketplaceTrustPoints{display:grid;gap:0}
+.marketplaceTrustPoints article{display:flex;gap:17px;padding:15px 0;border-bottom:1px solid var(--line)}
+.marketplaceTrustPoints article:first-child{border-top:1px solid var(--line)}
+.marketplaceTrustPoints article>b{color:var(--gold);font:500 12px Unbounded;letter-spacing:.08em}
+.marketplaceTrustPoints strong{font-size:12px}
+.marketplaceTrustPoints p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+@media(max-width:700px){.marketplaceTrust{grid-template-columns:1fr;gap:12px;margin:20px 0 30px;padding:19px}.marketplaceTrustIntro h2{font-size:25px}.marketplaceTrustPoints article{padding:13px 0}}
