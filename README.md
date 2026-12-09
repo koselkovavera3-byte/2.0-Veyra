@@ -74,3 +74,19 @@ npm run build
 - `/api/v1/validate` проверяет ключ; `/api/v1/requests/run` пока отвечает 503 и не запускает AI.
 - Перед включением требуется применить миграцию `supabase/migrations/202612090001_veyra_developer_api_p0.sql` и добавить server-only `SUPABASE_SERVICE_ROLE_KEY` в Vercel. Никогда не добавляйте его в Vite env или клиентский код.
 - Маршруты не включают live AI execution, общий rate limiter или trace store. Это намеренно оставлено до отдельной end-to-end проверки.
+
+
+### Developer Access: переменные окружения
+
+Для сборки интерфейса задайте в Vercel (Production/Preview по необходимости) публичные build variables:
+
+- `VITE_SUPABASE_URL` — URL проекта Supabase.
+- `VITE_SUPABASE_PUBLISHABLE_KEY` — publishable/anon key проекта; он публичный и предназначен для браузера.
+
+Для serverless API отдельно задайте только в server-side Environment Variables (без префикса `VITE_`):
+
+- `SUPABASE_URL`
+- `SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` — секретный ключ, никогда не помещать в клиентскую сборку.
+
+После настройки переменных требуется новый deployment. Затем примените миграцию `supabase/migrations/202612090001_veyra_developer_api_p0.sql` в SQL Editor Supabase. До этих шагов API отвечает безопасным отказом. UI поддерживает email/password sign-in и sign-up; при включённом подтверждении email сначала подтвердите адрес.
