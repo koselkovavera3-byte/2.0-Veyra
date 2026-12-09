@@ -44,3 +44,18 @@
 | Supabase / live AI / payments | Не активированы в рамках этой работы |
 | Production deployment новой ветки | Не подтверждён |
 
+
+## Дополнительная сверка исходного runtime-репозитория
+
+Проверен отдельный приватный репозиторий `koselkovavera3-byte/VEYRA`:
+
+- Его `main` содержит `api/index.js`, который экспортирует Express-приложение из `server/src/server.js`.
+- В Express-коде определены `/api/health`, `/api/runtime/status`, `/api/ai-sales/status`, `/api/ready`, а также Studio endpoints.
+- В `VEYRA/main/vercel.json` нет rewrite на отдельный API deployment; `api/index.js` — единственная функция в каталоге `api/` на проверенном снимке.
+- Ветка `feat/veyra-api-keys-p0` также содержит `api/index.js` и runtime-код, но её `vercel.json` не подтверждает, что отдельные пути `/api/health` и `/api/studio/*` корректно маршрутизируются на Express handler.
+- Следовательно, исходный backend-код существует, но соответствие внешнего deployment URL и конкретного Git commit, а также маршрутизация вложенных API-путей остаются НЕПОДТВЕРЖДЁННЫМИ. Недоступность URL в проверке браузерного инструмента не является доказательством отказа сервера.
+
+### Вывод для интеграции
+
+Не менять proxy target в VEYRA 2.0 только на основании существования runtime в другом репозитории. Сначала подтвердить в Vercel, какой проект и commit обслуживают target URL, затем проверить реальные HTTP ответы для `/api/health`, `/api/studio/config` и `/api/ai-sales/status`. Если Express endpoint не принимает вложенные пути, нужен отдельный catch-all route или согласованная конфигурация rewrites в backend-проекте. Любое такое изменение — отдельный PR в backend-репозитории, не изменение frontend proxy вслепую.
+
