@@ -51,7 +51,8 @@ export default async function handler(req,res){
       }
       const status=req.body?.status;
       if(!["new","in_progress","done"].includes(status))return json(res,400,{error:"INVALID_STATUS"});
-      const rows=await db(c,"/rest/v1/veyra_inquiries?"+q,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status})});
+      const activeQuery=new URLSearchParams({id:"eq."+id,deleted_at:"is.null",select:"id,status,created_at"});
+      const rows=await db(c,"/rest/v1/veyra_inquiries?"+activeQuery,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status})});
       return rows?.[0]?json(res,200,{inquiry:rows[0]}):json(res,404,{error:"NOT_FOUND"});
     }
     const rows=await db(c,"/rest/v1/veyra_inquiries?"+new URLSearchParams({id:"eq."+id,deleted_at:"is.null",select:"id"}),{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({deleted_at:new Date().toISOString()})});
