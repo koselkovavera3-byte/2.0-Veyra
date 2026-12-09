@@ -145,3 +145,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .packageCard{display:flex;flex-direction:column}
 .packageCard>.secondary{margin-top:auto;align-self:flex-start}
 @media(max-width:620px){.packagePricing{padding:10px}.packagePricing strong{font-size:11px}}
+
+/* Package team preview */
+.packagePeople{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:0 0 15px;min-height:31px}
+.packageAvatar{display:grid;place-items:center;width:29px;height:29px;margin-right:-5px;border:2px solid #0d0c14;border-radius:50%;background:linear-gradient(145deg,#8b7bd8,#34244f);color:#fff;font:600 10px Inter,sans-serif;box-shadow:0 3px 12px #0008}
+.packageAvatar1{background:linear-gradient(145deg,#d9c29a,#66502d);color:#17131b}
+.packageAvatar2{background:linear-gradient(145deg,#a18fc4,#47345d)}
+.packageAvatar3{background:linear-gradient(145deg,#bd8d9e,#593447)}
+.packageAvatar4{background:linear-gradient(145deg,#7d9caa,#29434f)}
+.packagePeople small{flex:1 1 100%;margin-top:9px;color:#a9a2b1;font-size:9px;line-height:1.55}
+.packageCard{position:relative;overflow:hidden;transition:border-color .2s ease,transform .2s ease,background .2s ease}
+.packageCard:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#8b7bd8,#d9c29a,transparent);opacity:.65}
+.packageCard:hover{border-color:#c7ad7b77;transform:translateY(-2px);background:#100e19}
+@media(prefers-reduced-motion:reduce){.packageCard{transition:none}.packageCard:hover{transform:none}}
