@@ -306,7 +306,7 @@ test("public inquiry endpoint rejects missing consent and invalid input", async 
   const noConsent = responseRecorder();
   await inquiryHandler(inquiryRequest({ consent: false }), noConsent);
   assert.equal(noConsent.statusCode, 400);
-  assert.equal(noConsent.body.error, "CONSENT_REQUIRED");
+  assert.equal(noConsent.body.error, "CONSENT_REQUIRED");\n  const stringConsent = responseRecorder();\n  await inquiryHandler(inquiryRequest({ consent: "false" }), stringConsent);\n  assert.equal(stringConsent.statusCode, 400);\n  assert.equal(stringConsent.body.error, "CONSENT_REQUIRED");
   const badContact = responseRecorder();
   await inquiryHandler(inquiryRequest({ contact: "x" }), badContact);
   assert.equal(badContact.statusCode, 400);
@@ -334,6 +334,20 @@ test("public inquiry endpoint stores only validated data and sends an HMAC IP fi
   assert.equal(inserted.p_task, "Нужен сайт для бизнеса");
   assert.equal(inserted.p_ip_hash.length, 64);
   assert.equal(inserted.p_ip_hash.includes("203.0.113.10"), false);
+});
+
+test("public inquiry endpoint does not trust a client-supplied forwarded IP header", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  const req = inquiryRequest();
+  delete req.headers["x-real-ip"];
+  req.headers["x-forwarded-for"] = "198.51.100.77";
+  const res = responseRecorder();
+  await inquiryHandler(req, res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error, "CLIENT_ADDRESS_UNAVAILABLE");
 });
 
 test("public inquiry endpoint rejects cross-origin requests", async () => {
