@@ -1226,3 +1226,60 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .websiteExtraCosts>strong{font-size:10px;color:#d9c9f0}
 .websiteScopeNote{margin:0;color:var(--muted);font-size:9px;line-height:1.65}
 @media(max-width:620px){.websiteFormat{padding:12px}.websiteFormat>div{align-items:flex-start;flex-direction:column;gap:6px}}
+
+
+/* VEYRA Sales Desk — interactive, explicitly synthetic product preview */
+.salesDeskSection{padding:clamp(54px,8vw,104px) 0}
+.salesDeskIntro{display:grid;grid-template-columns:1fr 190px;gap:34px;align-items:end;margin-bottom:28px}
+.salesDeskIntro h2{margin:12px 0;font:500 clamp(29px,4vw,48px)/1.14 Unbounded;letter-spacing:-.055em}
+.salesDeskIntro h2 em{color:var(--gold);font-style:normal}
+.salesDeskIntro>div:first-child>p{max-width:620px;color:var(--muted);font-size:13px;line-height:1.8}
+.salesDeskPills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.salesDeskPills span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #d9c29a30;border-radius:999px;color:#d9cce7;font-size:9px}
+.salesDeskPills svg{color:var(--gold)}
+.salesDeskMetric{display:grid;justify-items:end;gap:4px;padding:17px 19px;border:1px solid #d9c29a38;border-radius:15px;background:linear-gradient(145deg,#d9c29a13,#8b7bd80c)}
+.salesDeskMetric small,.salesDeskMetric i{color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.1em;font-style:normal}
+.salesDeskMetric strong{font:500 42px Unbounded;color:var(--gold);line-height:1.2}
+.salesDeskMetric span{font-size:11px;color:#eee5f2}
+.salesDeskApp{overflow:hidden;border:1px solid #b7a3ed36;border-radius:19px;background:linear-gradient(145deg,#14121e,#0d0c14 65%);box-shadow:0 24px 80px #0007}
+.salesDeskAppHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 19px;border-bottom:1px solid #ffffff13;background:#ffffff04}
+.salesDeskAppHead>div{display:flex;align-items:center;gap:9px;color:#eee7f5;font:700 10px Unbounded;letter-spacing:.1em}
+.salesDeskAppHead small{color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.08em}
+.salesDeskLiveDot{width:7px;height:7px;border-radius:50%;background:#a68be9;box-shadow:0 0 12px #a68be9}
+.salesDeskDemoBadge{padding:6px 9px;border:1px solid #d9c29a55;border-radius:999px;color:var(--gold);font:9px ui-monospace,monospace;letter-spacing:.1em}
+.salesDeskLayout{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.8fr);min-height:450px}
+.salesDeskList{padding:17px;border-right:1px solid #ffffff12;background:#ffffff03}
+.salesDeskListTitle{display:flex;justify-content:space-between;margin-bottom:12px;color:#f1eaf6;font-size:12px;font-weight:700}
+.salesDeskListTitle span{color:var(--gold)}
+.salesDeskRequest{display:grid;width:100%;gap:7px;margin:0 0 9px;padding:13px;text-align:left;border:1px solid #ffffff17;border-radius:11px;background:#ffffff03;color:inherit;cursor:pointer}
+.salesDeskRequest.active{border-color:#b7a3ed99;background:linear-gradient(120deg,#8b7bd826,#d9c29a09)}
+.salesDeskRequestTop{display:flex;justify-content:space-between;gap:8px}
+.salesDeskRequestTop b{color:var(--gold);font:10px ui-monospace,monospace}
+.salesDeskRequestTop small,.salesDeskRequest>span{color:var(--muted);font-size:9px}
+.salesDeskRequest>strong{font-size:11px;line-height:1.45}
+.salesDeskRequest>i{color:#c6b5ec;font-size:9px;font-style:normal}
+.salesDeskDetail{padding:clamp(17px,3vw,27px);min-width:0}
+.salesDeskDetailHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.salesDeskDetailHead small,.salesDeskBlock>small{color:var(--gold);font:9px ui-monospace,monospace;letter-spacing:.12em}
+.salesDeskDetailHead h3{margin:8px 0 0;font:500 clamp(15px,2vw,20px) Unbounded;line-height:1.4}
+.salesDeskDetailHead>span{flex:none;padding:6px 9px;border:1px solid #d9c29a40;border-radius:999px;color:var(--gold);font-size:9px}
+.salesDeskFlow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:23px 0}
+.salesDeskFlowStep{display:grid;gap:7px;padding:10px 8px;border-top:2px solid #ffffff20;color:var(--muted)}
+.salesDeskFlowStep b{font:10px ui-monospace,monospace}
+.salesDeskFlowStep span{font-size:9px}
+.salesDeskFlowStep.done{border-color:#9c85d9;color:#d8c8f4}
+.salesDeskFlowStep.current{border-color:var(--gold);color:var(--gold)}
+.salesDeskBlock{padding:14px;border:1px solid #ffffff15;border-radius:11px;background:#ffffff04}
+.salesDeskBlock p,.salesDeskDraft p{margin:8px 0 0;color:#d4ccdc;font-size:11px;line-height:1.75}
+.salesDeskDraft{margin-top:12px;padding:15px;border:1px solid #9b83d055;border-radius:11px;background:linear-gradient(120deg,#8b7bd817,#d9c29a08)}
+.salesDeskDraft>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#e8ddf6}
+.salesDeskDraft>div svg{color:#b7a3ed}
+.salesDeskDraft>div b{font-size:11px}
+.salesDeskDraft>div span{margin-left:auto;color:var(--muted);font-size:9px}
+.salesDeskSafety{display:flex;gap:9px;align-items:flex-start;margin:13px 0;color:#c6b8d5;font-size:9px;line-height:1.65}
+.salesDeskSafety svg{flex:none;color:var(--gold)}
+.salesDeskApprove{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid #d9c29a77;border-radius:9px;background:linear-gradient(100deg,#d9c29a20,#8b7bd81b);color:#f0dcb8;font-size:10px;font-weight:700;cursor:pointer}
+.salesDeskLocalNote{display:block;margin-top:9px;color:var(--muted);font-size:9px}
+.salesDeskFoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 4px;color:#9e94a9;font:9px ui-monospace,monospace;letter-spacing:.04em}
+@media(max-width:720px){.salesDeskIntro{grid-template-columns:1fr;gap:16px}.salesDeskMetric{justify-items:start;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding:12px 15px}.salesDeskMetric small{grid-column:1/-1}.salesDeskMetric strong{font-size:31px}.salesDeskMetric i{grid-column:2}.salesDeskLayout{grid-template-columns:1fr}.salesDeskList{border-right:0;border-bottom:1px solid #ffffff12}.salesDeskRequest{grid-template-columns:1fr 1fr;align-items:center}.salesDeskRequestTop{grid-column:1/-1}.salesDeskRequest>strong{grid-column:1}.salesDeskRequest>span{grid-column:2;grid-row:2;text-align:right}.salesDeskRequest>i{grid-column:1/-1}.salesDeskDetail{padding:17px}.salesDeskFoot{font-size:8px}}
+@media(max-width:420px){.salesDeskPills{gap:6px}.salesDeskPills span{font-size:8px;padding:7px 8px}.salesDeskFlow{gap:3px}.salesDeskFlowStep{padding:8px 5px}.salesDeskFlowStep span{font-size:8px}.salesDeskDraft>div span{margin-left:0;width:100%}.salesDeskRequest{padding:11px}}
