@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import handler from "./developer/[...path].js";
+import handler from "../api/developer/[...path].js";
 
 function responseRecorder() {
   return {
