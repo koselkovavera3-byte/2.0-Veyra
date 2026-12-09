@@ -11,7 +11,7 @@ on:
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify:
@@ -21,31 +21,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generate and commit npm lockfile
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        run: |
-          npm install --package-lock-only --ignore-scripts
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "package-lock.json is already up to date"
-          else
-            git commit -m "chore: add npm lockfile [skip ci]"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
-      - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+      - name: Install locked dependencies
+        run: npm ci
       - name: Run developer API tests
         run: npm run test:developer-api
       - name: Build production bundle
