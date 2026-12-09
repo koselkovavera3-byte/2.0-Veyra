@@ -842,3 +842,71 @@ button:disabled{opacity:.45;cursor:not-allowed}
  .cardTeamAction,.cardCompareAction{width:calc(100% - 20px);margin:0 10px 8px;min-height:34px;font-size:9px}
  .cardCompareAction{margin-bottom:11px}
 }
+
+
+/* VEYRA flagship landing hero — inspired by the supplied visual reference */
+.heroVeyra{position:relative;isolation:isolate;min-height:690px;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:10px;padding-top:38px;padding-bottom:58px;overflow:hidden}
+.heroVeyra:before{content:"";position:absolute;z-index:-3;inset:-10% -12% -8% 18%;background:radial-gradient(ellipse at 68% 42%,#9a20ff38,transparent 35%),radial-gradient(ellipse at 42% 60%,#5315a533,transparent 48%),linear-gradient(110deg,transparent,#10071966,transparent);pointer-events:none}
+.heroVeyraCopy{position:relative;z-index:2;max-width:570px}
+.heroVeyraCopy .eyebrow{font-size:10px;color:#e6c77e;letter-spacing:.18em}
+.heroVeyraCopy h1{font:500 clamp(72px,10vw,142px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:.025em;margin:24px 0 12px;color:#f3d28d;text-shadow:0 4px 35px #e7a63b44}
+.heroVeyraLead{max-width:520px;color:#f0eaf4;font-size:clamp(18px,2.1vw,27px);line-height:1.32;margin:0}
+.heroVeyraLead em{color:#d43cff;font-style:normal}
+.heroVeyraBenefits{display:grid;gap:14px;margin:27px 0 22px}
+.heroVeyraBenefits>div{display:flex;align-items:center;gap:16px}
+.heroVeyraBenefits>div>span{width:34px;color:#c64bff;font-size:29px;text-shadow:0 0 20px #9d27ff}
+.heroVeyraBenefits p{margin:0;color:#e9e2ef;font-size:13px;line-height:1.4}
+.heroVeyra .actions{align-items:center;flex-wrap:wrap;margin:24px 0}
+.heroVeyra .heroStart{background:linear-gradient(105deg,#ffe2a2,#d8a84e);border-color:#ffe0a0;color:#1b1020;border-radius:28px;padding:15px 25px;box-shadow:0 0 28px #e7b45b35}
+.heroVeyra .secondary{border-radius:28px}
+.heroVeyra .heroFounder{margin:15px 0 18px}
+.heroVeyra .proof{gap:15px;flex-wrap:wrap;color:#e9c77c}
+.heroVeyra .proof span{border-right:1px solid #e8c77a55;padding-right:15px}
+.heroVeyraArt{height:590px;min-height:0;align-self:stretch;overflow:visible}
+.heroNebula{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 52% 38%,#bd4aff42 0%,#6723a62b 34%,transparent 68%),radial-gradient(ellipse at 80% 75%,#fa4e9b18,transparent 38%);filter:blur(8px)}
+.heroPlanet{position:absolute;width:min(78%,520px);aspect-ratio:1;border-radius:50%;top:2%;left:10%;background:radial-gradient(circle at 34% 30%,#e0b4ff55,#7138a755 30%,#21142e 62%,#09070e 74%);border:1px solid #c77bff55;box-shadow:inset -28px -24px 65px #07050d,0 0 65px #a52cff44}
+.heroFigure{position:absolute;z-index:2;left:25%;top:1%;width:48%;height:88%;filter:drop-shadow(0 20px 35px #000b)}
+.figureHair{position:absolute;left:7%;top:0;width:90%;height:75%;border-radius:48% 52% 38% 42%;background:radial-gradient(ellipse at 54% 26%,#ffb05e 0%,#b51c34 32%,#4c0925 66%,#150817 82%);transform:rotate(5deg);box-shadow:0 0 28px #f32d6533}
+.figureFace{position:absolute;z-index:2;left:27%;top:9%;width:48%;height:42%;border-radius:48% 48% 45% 45%;background:linear-gradient(110deg,#8c493b,#e6a17b 34%,#f3bd91 55%,#a45c4b);box-shadow:inset -13px -4px 22px #4c1b2c55}
+.figureFace:before{content:"";position:absolute;left:16%;top:40%;width:68%;height:5px;border-radius:50%;background:linear-gradient(90deg,#241019 0 30%,transparent 30% 60%,#241019 60%);box-shadow:0 21px 0 -1px #873c42}
+.figureFace:after{content:"";position:absolute;left:38%;bottom:16%;width:25%;height:7px;border-radius:50%;background:#a62b39;box-shadow:0 2px 6px #4b0d1d}
+.figureBody{position:absolute;left:6%;bottom:0;width:92%;height:48%;border-radius:48% 48% 8% 8%;background:linear-gradient(110deg,#09070f,#302039 35%,#11101c 60%,#05050a);border:1px solid #a34ce8;box-shadow:inset 0 12px 35px #9d3cff33,0 0 32px #9e27ff33}
+.figureBody:after{content:"V";position:absolute;left:42%;top:12%;font:italic 56px 'Cormorant Garamond',serif;color:#f0c77c;text-shadow:0 0 18px #f5b84c}
+.heroFigure>b{display:none}
+.heroVi{position:absolute;z-index:4;left:0;bottom:4%;width:34%;aspect-ratio:1;border-radius:42% 42% 48% 48%;background:radial-gradient(circle at 42% 28%,#413050,#08070d 70%);border:2px solid #bd8aff;box-shadow:0 0 24px #9c2fff, inset 0 0 25px #8e36df88;display:grid;place-items:center}
+.heroVi:before{content:"";position:absolute;inset:-8px;border-radius:44%;border:1px solid #f1c77d88;transform:rotate(-9deg)}
+.viFace{width:66%;height:42%;border-radius:24px;background:#05040a;border:1px solid #ae71ff;box-shadow:inset 0 0 20px #7220d8;display:flex;align-items:center;justify-content:center;gap:19%;position:relative}
+.viFace i{width:17%;height:35%;border-radius:50%;background:#d58cff;box-shadow:0 0 12px #bc3dff}
+.viFace span{position:absolute;bottom:16%;width:25%;height:9px;border-bottom:2px solid #bd6bff;border-radius:50%}
+.heroVi>b{position:absolute;bottom:8%;font:italic 30px 'Cormorant Garamond',serif;color:#f1d08b;text-shadow:0 0 10px #f0ad4a}
+.heroDevCard{position:absolute;z-index:5;right:-2%;top:48%;width:220px;padding:17px;border:1px solid #d5a5ff88;border-radius:17px;background:linear-gradient(135deg,#130d20eF,#08070deF);box-shadow:0 18px 45px #0009}
+.heroDevCard small{display:block;color:#f2d394;font-size:11px;letter-spacing:.12em;margin-bottom:12px}
+.heroDevCard strong{display:block;font-size:12px;line-height:1.55;color:#f4edf9}
+.heroDevCard button{position:absolute;right:13px;bottom:13px;width:31px;height:31px;border:0;border-radius:50%;background:#8c13ef;color:white;display:grid;place-items:center}
+.heroArtCaption{position:absolute;right:0;bottom:2%;font:italic 25px 'Cormorant Garamond',serif;color:#ffdb91;text-shadow:0 0 15px #e58b39;transform:rotate(-8deg)}
+@media(max-width:850px){
+ .heroVeyra{grid-template-columns:1fr;min-height:0;padding-top:32px;gap:0}
+ .heroVeyraCopy{max-width:100%}
+ .heroVeyraCopy h1{font-size:clamp(74px,18vw,112px)}
+ .heroVeyraArt{height:min(112vw,560px);margin-top:5px}
+ .heroPlanet{width:80%;left:10%}
+ .heroFigure{left:28%;width:48%;height:88%}
+ .heroVi{left:1%;width:34%}
+ .heroDevCard{right:0;top:45%;width:170px;padding:13px}
+ .heroArtCaption{font-size:21px}
+}
+@media(max-width:480px){
+ .heroVeyra{padding-top:25px}
+ .heroVeyraCopy .eyebrow{font-size:8px;letter-spacing:.12em}
+ .heroVeyraLead{font-size:19px}
+ .heroVeyraBenefits{gap:10px;margin:22px 0}
+ .heroVeyraBenefits p{font-size:12px}
+ .heroVeyra .actions{gap:9px}
+ .heroVeyra .primary,.heroVeyra .secondary{font-size:10px;padding:13px 15px}
+ .heroVeyraArt{height:108vw;min-height:340px;max-height:460px}
+ .heroDevCard{width:145px;top:46%;right:-2px}
+ .heroDevCard strong{font-size:10px}
+ .heroArtCaption{font-size:18px;right:2px}
+ .heroVeyra .proof{font-size:9px;gap:8px}
+ .heroVeyra .proof span{padding-right:8px}
+}
