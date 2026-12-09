@@ -121,5 +121,6 @@ export const employees:Employee[]=rows.map(([id,name,role,task,category,vip])=>(
   needs:required[category]||["Описание задачи и ожидаемый результат","Исходные материалы и ограничения"],
   exampleTask:examples[category]?.task||"Подготовить структурированный черновик по описанной задаче.",
   exampleResult:examples[category]?.result||["Структурированный черновик","Список вопросов для уточнения","Рекомендации для проверки человеком"],
+  competencies:competencies[category]||["Структурирование задачи","Подготовка материалов","Контроль качества"],
   priceNote:"Стоимость определяется после уточнения объёма задач и интеграций."
 }));
