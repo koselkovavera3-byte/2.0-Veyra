@@ -31,6 +31,7 @@ export default async function handler(req,res){
     }
     const id=typeof req.body?.id==="string"?req.body.id:"";
     if(!isUuid(id))return json(res,400,{error:"INVALID_INQUIRY_ID"});
+    if(req.method==="DELETE"&&req.body?.confirmDelete!==true)return json(res,400,{error:"DELETE_CONFIRMATION_REQUIRED"});
     const q=new URLSearchParams({id:"eq."+id,select:"id,status,created_at"});
     if(req.method==="PATCH"){
       const status=req.body?.status;
