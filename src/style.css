@@ -103,3 +103,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Marketplace card content hierarchy */
+.employeeInfo{display:flex;flex-direction:column;align-items:flex-start;min-height:0}
+.employeeInfo .employeeSummary{margin:10px 0 0;color:#b9b1c2;font-size:10px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.employeeDeliverables{display:grid;gap:5px;width:100%;margin-top:13px}
+.employeeDeliverables>span{color:#d8bd8b;font-size:8px;letter-spacing:.13em;text-transform:uppercase}
+.employeeDeliverables i{position:relative;padding-left:12px;color:#ddd5e2;font-size:9px;font-style:normal;line-height:1.45}
+.employeeDeliverables i:before{content:"";position:absolute;left:0;top:.48em;width:5px;height:5px;border-radius:50%;background:#bda574}
+.employeeOpenHint{display:flex!important;align-items:center;gap:5px;margin-top:14px;color:#d8bd8b!important;font-size:9px!important;letter-spacing:.02em!important;text-transform:none!important}
+.employeeCardMain .employeeInfo{min-height:0}
+@media(min-width:621px){.employeeCard{min-height:100%}.employeeCardMain{flex:1}.employeeCardMain .employeeInfo{height:100%}}
+@media(max-width:620px){.employeeInfo .employeeSummary{-webkit-line-clamp:2;font-size:9px}.employeeDeliverables{margin-top:10px}.employeeDeliverables i{font-size:8px}.employeeOpenHint{margin-top:10px;font-size:8px!important}}
+@media(max-width:390px){.employeeInfo .employeeSummary{font-size:8px}.employeeDeliverables i{font-size:7px}.employeeOpenHint{font-size:7px!important}}
