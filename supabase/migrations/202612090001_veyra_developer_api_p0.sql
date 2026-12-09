@@ -46,13 +46,14 @@ create index if not exists veyra_api_keys_owner_created_idx
 on public.veyra_api_keys(owner_id,created_at desc);
 
 create or replace function public.enforce_veyra_api_key_active_limit()
-returns trigger language plpgsql security definer set search_path = public, pg_temp
-as $$
+returns trigger language plpgsql security definer set search_path = ''
+as $
 declare active_key_count integer;
 begin
-  perform pg_advisory_xact_lock(hashtextextended(new.owner_id::text,0));
+  -- Empty search_path prevents object shadowing inside this SECURITY DEFINER function.
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(new.owner_id::text,0));
   select count(*)::integer into active_key_count from public.veyra_api_keys
-  where owner_id=new.owner_id and revoked_at is null and (expires_at is null or expires_at>now());
+  where owner_id=new.owner_id and revoked_at is null and (expires_at is null or expires_at>pg_catalog.now());
   if active_key_count>=5 then
     raise exception 'ACTIVE_API_KEY_LIMIT_REACHED' using errcode='23514';
   end if;
