@@ -64,3 +64,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 .activeProjectPicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:13px 15px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff05}.activeProjectPicker label{font-size:9px;letter-spacing:.13em;color:#b9afc5}.activeProjectPicker select{min-width:180px;max-width:100%;border:1px solid #ffffff25;border-radius:8px;background:#11101a;color:#f5edf9;padding:9px 11px;font:inherit;font-size:11px}.activeProjectPicker .projectTextButton{display:inline-flex;align-items:center;gap:5px;margin-left:auto}
 @media(max-width:620px){.activeProjectPicker{align-items:stretch;flex-direction:column}.activeProjectPicker select{width:100%}.activeProjectPicker .projectTextButton{margin-left:0;align-self:flex-start}}
+
+
+/* Marketplace profile details and service packages */
+.profileModal{width:min(920px,100%);max-height:90vh;overflow-y:auto}
+.employeeProfileSummary,.employeeProfilePackages{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.employeeProfileSummary h3,.employeeProfilePackages h3{font:500 17px Unbounded,sans-serif;margin:8px 0}
+.employeeProfileColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.employeeProfileColumns>div,.employeeProfileExample{padding:16px;border:1px solid var(--line);border-radius:12px;background:#100f17}
+.employeeProfileColumns h4,.employeePackage h4{margin:0 0 10px;font-size:12px;color:var(--gold)}
+.employeeProfileColumns ul,.employeeProfileColumns ol,.employeeProfileExample ul,.employeePackage ul{padding-left:18px;margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.employeeProfileExample{margin-top:16px}
+.employeeProfilePackages>p{max-width:680px}
+.employeePackageGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.employeePackage{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#1b1824,#111018)}
+.employeePackage>span{font-size:9px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.employeePackage h4{font-size:13px;color:#f5f0fa;margin:0}
+.employeePackage strong{font-size:11px;margin-top:auto}
+.employeePackage .secondary{margin-top:4px;font-size:10px}
+@media(max-width:620px){.profileModal{padding:20px;max-height:92vh}.employeeProfileColumns,.employeePackageGrid{grid-template-columns:1fr}.profileHero{grid-template-columns:100px 1fr}.profileAvatar{height:130px}}
