@@ -273,3 +273,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .directionTile small{color:var(--muted);font-size:8px}
 @media(max-width:900px){.directionDirectoryGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:620px){.directionDirectory{padding:18px;margin:20px 0}.directionDirectoryHead{display:block}.directionDirectoryHead>p{margin-top:10px}.directionDirectoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.directionTile{min-height:88px;padding:11px}}
+
+
+/* Local demo smart team matcher */
+.teamFinder{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0;padding:clamp(20px,4vw,34px);border:1px solid #c7ad7b55;border-radius:20px;background:radial-gradient(ellipse at 0 0,#71569b2b,transparent 52%),linear-gradient(135deg,#201a29,#111018 72%);box-shadow:0 20px 55px #0003}
+.teamFinderIntro h2{font:500 clamp(25px,3vw,36px)/1.2 Unbounded;margin:13px 0}
+.teamFinderIntro h2 em{font-style:normal;color:var(--gold)}
+.teamFinderIntro p,.teamFinderResults>p{max-width:440px;color:var(--muted);font-size:10px;line-height:1.85}
+.teamFinderForm{display:flex;flex-direction:column;align-items:stretch;gap:11px}
+.teamFinderForm label{font-size:10px;color:#e5d7bd}
+.teamFinderForm textarea{width:100%;resize:vertical;min-height:110px;padding:14px;border:1px solid #ffffff22;border-radius:11px;background:#0b0a11;color:var(--text);font:inherit;font-size:11px;line-height:1.7;outline:none}
+.teamFinderForm textarea:focus{border-color:#d9c29a99;box-shadow:0 0 0 3px #d9c29a12}
+.teamFinderForm .primary{align-self:flex-start}
+.teamFinderForm .primary:disabled{opacity:.4;cursor:not-allowed}
+.teamFinderResults{grid-column:1/-1;padding-top:22px;border-top:1px solid #ffffff18;display:grid;gap:14px}
+.teamFinderResults>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.teamFinderResults>div:first-child strong{font-size:11px;color:#e9d8b8}
+.teamFinderPeople{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.teamFinderPeople button{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid #d9c29a33;border-radius:10px;background:#ffffff05;text-align:left}
+.teamFinderPeople button>b{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#c7ad7b20;color:var(--gold);font:500 13px Unbounded}
+.teamFinderPeople button>span{display:grid;gap:4px;min-width:0;flex:1}
+.teamFinderPeople button strong{font-size:10px}.teamFinderPeople button small{font-size:8px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.teamFinderPeople button>svg{color:var(--gold);flex:0 0 auto}
+.teamFinderResults>.secondary{justify-self:start}
+.teamFinderResults>p{margin:0;font-size:9px}
+@media(max-width:700px){.teamFinder{grid-template-columns:1fr;gap:18px}.teamFinderResults{grid-column:auto}.teamFinderPeople{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.teamFinderPeople{grid-template-columns:1fr}.teamFinderResults>div:first-child{align-items:flex-start;flex-direction:column}}
