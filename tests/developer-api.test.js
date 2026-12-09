@@ -404,7 +404,7 @@ function adminRequest(method = "GET", body) {
   return {
     method,
     url: "/api/admin/inquiries",
-    headers: { authorization: "Bearer user-session-token" },
+    headers: { authorization: "Bearer user-session-token", origin: "https://veyra.test", host: "veyra.test" },
     ...(body ? { body } : {}),
   };
 }
