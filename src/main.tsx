@@ -4,7 +4,8 @@ import{Activity,ArrowRight,ArrowUpRight,Bot,Check,Code2,Copy,Download,ExternalLi
 import{employees,type Employee}from"./employees";
 import"./style.css";
 
-type RuntimeState={ok?:boolean;status?:string;mode?:string;demo_only?:boolean;message?:string};\ntype ReadinessState={ready?:boolean;mode?:string;provider_configured?:boolean;private_execution_configured?:boolean;reason?:string};
+type RuntimeState={ok?:boolean;status?:string;mode?:string;demo_only?:boolean;message?:string};
+type ReadinessState={ready?:boolean;mode?:string;provider_configured?:boolean;private_execution_configured?:boolean;reason?:string};
 type DemoResult={ok?:boolean;message?:string;request_id?:string;trace_id?:string;result?:{output?:string};trace?:{status?:string;trace_id?:string}};
 type RunHistory={id:string;createdAt:string;task:string;output:string;requestId:string;traceId:string;status:string;team:string[]};
 
