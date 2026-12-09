@@ -594,3 +594,126 @@ test("API key validation rejects malformed bearer credentials without a database
   assert.equal(res.body.valid, false);
   assert.equal(called, false);
 });
+
+test("public inquiry endpoint rejects unsupported methods without contacting storage", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("Storage must not be called"); };
+  const res = responseRecorder();
+  await inquiryHandler({ ...inquiryRequest(), method: "GET" }, res);
+  assert.equal(res.statusCode, 405);
+  assert.equal(res.headers.allow, "POST");
+  assert.equal(calls, 0);
+});
+
+test("public inquiry honeypot acknowledges bots without storing their payload", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("Bot payload must not be stored"); };
+  const res = responseRecorder();
+  await inquiryHandler(inquiryRequest({ website: "https://spam.example" }), res);
+  assert.equal(res.statusCode, 202);
+  assert.deepEqual(res.body, { ok: true });
+  assert.equal(calls, 0);
+});
+
+test("public inquiry endpoint maps storage outages to a generic unavailable response", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  globalThis.fetch = async () => new Response("database detail must not leak", { status: 500 });
+  const res = responseRecorder();
+  await inquiryHandler(inquiryRequest(), res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error, "INQUIRY_STORAGE_UNAVAILABLE");
+  assert.equal(JSON.stringify(res.body).includes("database detail"), false);
+});
+
+test("public inquiry endpoint maps database rate limits to HTTP 429", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  globalThis.fetch = async () => new Response(JSON.stringify({ message: "INQUIRY_RATE_LIMITED" }), { status: 400 });
+  const res = responseRecorder();
+  await inquiryHandler(inquiryRequest(), res);
+  assert.equal(res.statusCode, 429);
+  assert.equal(res.body.error, "RATE_LIMITED");
+});
+
+test("admin inbox rejects missing and invalid sessions before accessing storage", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response("{}", { status: 401 }); };
+  const missing = responseRecorder();
+  await adminInquiryHandler({ method: "GET", url: "/api/admin/inquiries", headers: {} }, missing);
+  assert.equal(missing.statusCode, 401);
+  assert.equal(missing.body.error, "UNAUTHORIZED");
+  const invalid = responseRecorder();
+  await adminInquiryHandler(adminRequest(), invalid);
+  assert.equal(invalid.statusCode, 401);
+  assert.equal(invalid.body.error, "UNAUTHORIZED");
+  assert.equal(calls, 1);
+});
+
+test("admin inbox reports auth provider outages without attempting privileged database access", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response("{}", { status: 503 }); };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest(), res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error, "AUTH_UNAVAILABLE");
+  assert.equal(calls, 1);
+});
+
+test("admin inbox hides database errors behind a generic unavailable response", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async input => {
+    calls++;
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+    }
+    return new Response("private database diagnostics", { status: 500 });
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest(), res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error, "ADMIN_STORAGE_UNAVAILABLE");
+  assert.equal(JSON.stringify(res.body).includes("private database diagnostics"), false);
+  assert.equal(calls, 2);
+});
+
+test("admin inbox rejects malformed inquiry IDs before touching storage", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest("PATCH", { id: "../../other-table", status: "done" }), res);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.error, "INVALID_INQUIRY_ID");
+  assert.equal(calls, 1);
+});
+
+test("admin inbox rejects unsupported methods before auth or storage calls", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("No calls expected"); };
+  const res = responseRecorder();
+  await adminInquiryHandler({ method: "POST", url: "/api/admin/inquiries", headers: {} }, res);
+  assert.equal(res.statusCode, 405);
+  assert.equal(res.headers.allow, "GET, PATCH, DELETE");
+  assert.equal(calls, 0);
+});
