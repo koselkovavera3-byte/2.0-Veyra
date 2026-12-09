@@ -38,7 +38,7 @@ create or replace function public.veyra_submit_inquiry(
 returns uuid
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
 declare
   v_window timestamptz;
@@ -58,7 +58,7 @@ begin
   end if;
 
   -- Serialize requests sharing a fingerprint, including the first insert.
-  perform pg_advisory_xact_lock(hashtextextended(p_ip_hash, 0));
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_ip_hash, 0));
 
   -- Retain only recent rate-limit fingerprints.
   delete from public.veyra_inquiry_rate_limits
