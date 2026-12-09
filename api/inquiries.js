@@ -38,13 +38,13 @@ export default async function handler(req, res) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const contact = typeof body.contact === "string" ? body.contact.trim() : "";
   const task = typeof body.task === "string" ? body.task.trim() : "";
-  if (!body.consent) return json(res, 400, { error: "CONSENT_REQUIRED" });
+  if (body.consent !== true) return json(res, 400, { error: "CONSENT_REQUIRED" });
   if (!format || format.length > 100) return json(res, 400, { error: "INVALID_FORMAT" });
   if (name.length > 100) return json(res, 400, { error: "INVALID_NAME" });
   if (contact.length < 3 || contact.length > 200) return json(res, 400, { error: "INVALID_CONTACT" });
   if (task.length < 5 || task.length > 3000) return json(res, 400, { error: "INVALID_TASK" });
 
-  const ip = req.headers["x-real-ip"] || req.headers["x-forwarded-for"]?.split(",")[0]?.trim();
+  // Vercel supplies x-real-ip. Do not trust client-controlled x-forwarded-for as a fallback.\n  const ip = req.headers["x-real-ip"];
   if (!ip || ip.length > 128) return json(res, 503, { error: "CLIENT_ADDRESS_UNAVAILABLE" });
   const ipHash = createHmac("sha256", rateSalt).update(ip).digest("hex");
 
