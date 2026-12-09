@@ -17,6 +17,16 @@ async function db(c,path,options={}){
 }
 export default async function handler(req,res){
   if(!["GET","PATCH","DELETE"].includes(req.method)){res.setHeader("Allow","GET, PATCH, DELETE");return json(res,405,{error:"METHOD_NOT_ALLOWED"});}
+  if(req.method!=="GET"){
+    const origin=req.headers.origin;
+    const host=req.headers.host;
+    try{
+      const parsed=new URL(origin);
+      if(typeof host!=="string"||!host||parsed.origin!==origin||parsed.host.toLowerCase()!==host.toLowerCase()){
+        return json(res,403,{error:"ORIGIN_NOT_ALLOWED"});
+      }
+    }catch{return json(res,403,{error:"ORIGIN_NOT_ALLOWED"});}
+  }
   const c=config();
   if(!c.url||!c.publicKey||!c.serviceKey||!c.admins.length)return json(res,503,{error:"ADMIN_NOT_CONFIGURED"});
   let user;
