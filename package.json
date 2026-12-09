@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test:developer-api": "node --test api/developer-api.test.js"
+    "test:developer-api": "node --test tests/developer-api.test.js"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
