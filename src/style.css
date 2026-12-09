@@ -532,3 +532,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .employeeCardVip .employeeSkillTags span{border-color:#d9c29a55;background:#d9c29a12;color:#f0dfc0}
 @media(max-width:620px){.employeeSkillTags{gap:4px;margin:7px 0 1px}.employeeSkillTags span{padding:4px 6px;font-size:8px}}
 @media(max-width:380px){.employeeSkillTags span:nth-child(2){display:none}}
+
+
+/* Individual visual signatures for the six VIP profiles */
+.employeeCardVip[data-employee="vera"]{--vip-accent:#d9c29a}
+.employeeCardVip[data-employee="natalya"]{--vip-accent:#b9a2df}
+.employeeCardVip[data-employee="sergey"]{--vip-accent:#8da9c9}
+.employeeCardVip[data-employee="ekaterina"]{--vip-accent:#d49ab4}
+.employeeCardVip[data-employee="vladimir"]{--vip-accent:#a8b9a1}
+.employeeCardVip[data-employee="alisa"]{--vip-accent:#a99be8}
+.employeeCardVip{border-color:color-mix(in srgb,var(--vip-accent,#d9c29a) 48%,transparent);box-shadow:0 14px 36px #0003,inset 0 0 0 1px color-mix(in srgb,var(--vip-accent,#d9c29a) 12%,transparent)}
+.employeeCardVip:before{background:linear-gradient(90deg,transparent,var(--vip-accent,#d9c29a),transparent)}
+.employeeCardVip .vip{border-color:color-mix(in srgb,var(--vip-accent,#d9c29a) 68%,transparent);color:var(--vip-accent,#f0d7a4)}
+.employeeCardVip .employeeSkillTags span{border-color:color-mix(in srgb,var(--vip-accent,#d9c29a) 40%,transparent)}
+.employeeCardVip .portrait[data-employee="vera"]{background:radial-gradient(ellipse at 50% 18%,#b49a6a 0%,#51402f 43%,#17131d 100%)}
+.employeeCardVip .portrait[data-employee="natalya"]{background:radial-gradient(ellipse at 50% 18%,#927ba9 0%,#46344f 45%,#15121d 100%)}
+.employeeCardVip .portrait[data-employee="sergey"]{background:radial-gradient(ellipse at 50% 18%,#71899d 0%,#30404f 45%,#12171c 100%)}
+.employeeCardVip .portrait[data-employee="ekaterina"]{background:radial-gradient(ellipse at 50% 18%,#a8758d 0%,#503447 45%,#17121b 100%)}
+.employeeCardVip .portrait[data-employee="vladimir"]{background:radial-gradient(ellipse at 50% 18%,#788b78 0%,#34443a 45%,#121713 100%)}
+.employeeCardVip .portrait[data-employee="alisa"]{background:radial-gradient(ellipse at 50% 18%,#8276b1 0%,#39304f 45%,#14121d 100%)}
