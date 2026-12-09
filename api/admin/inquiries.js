@@ -25,7 +25,8 @@ export default async function handler(req,res){
   if(!c.admins.includes(String(user.id).toLowerCase()))return json(res,403,{error:"ADMIN_ACCESS_REQUIRED"});
   try{
     if(req.method==="GET"){
-      const q=new URLSearchParams({select:"id,format,name,contact,task,status,consent_at,created_at",order:"created_at.desc",limit:"100",deleted_at:"is.null"});
+      const archived=new URL(req.url||"/api/admin/inquiries","https://veyra.local").searchParams.get("archived")==="true";
+      const q=new URLSearchParams({select:"id,format,name,contact,task,status,consent_at,created_at,deleted_at",order:"created_at.desc",limit:"100",deleted_at:archived?"not.is.null":"is.null"});
       const rows=await db(c,"/rest/v1/veyra_inquiries?"+q);
       return json(res,200,{inquiries:rows||[]});
     }
@@ -34,6 +35,10 @@ export default async function handler(req,res){
     if(req.method==="DELETE"&&req.body?.confirmDelete!==true)return json(res,400,{error:"DELETE_CONFIRMATION_REQUIRED"});
     const q=new URLSearchParams({id:"eq."+id,select:"id,status,created_at"});
     if(req.method==="PATCH"){
+      if(req.body?.action==="restore"){
+        const rows=await db(c,"/rest/v1/veyra_inquiries?"+new URLSearchParams({id:"eq."+id,deleted_at:"not.is.null",select:"id,status,created_at"}),{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({deleted_at:null})});
+        return rows?.[0]?json(res,200,{restored:true,inquiry:rows[0]}):json(res,404,{error:"ARCHIVED_INQUIRY_NOT_FOUND"});
+      }
       const status=req.body?.status;
       if(!["new","in_progress","done"].includes(status))return json(res,400,{error:"INVALID_STATUS"});
       const rows=await db(c,"/rest/v1/veyra_inquiries?"+q,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status})});
