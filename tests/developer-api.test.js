@@ -451,19 +451,20 @@ test("admin inbox requires explicit server-side confirmation before deletion", a
   assert.equal(calls, 1);
 });
 
-test("admin inbox deletes only the explicitly confirmed inquiry UUID", async () => {
+test("admin inbox archives only the explicitly confirmed inquiry UUID", async () => {
   configureAdmin();
   const targetId = "55555555-5555-4555-8555-555555555555";
   let deleteUrl = null;
-  let deleteMethod = null;
+  let archiveMethod = null;
   globalThis.fetch = async (input, init = {}) => {
     const url = new URL(String(input));
     if (url.pathname === "/auth/v1/user") {
       return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
     }
-    if (url.pathname === "/rest/v1/veyra_inquiries" && init.method === "DELETE") {
+    if (url.pathname === "/rest/v1/veyra_inquiries" && init.method === "PATCH") {
       deleteUrl = url;
-      deleteMethod = init.method;
+      archiveMethod = init.method;
+      assert.equal(JSON.parse(init.body).deleted_at.length > 0, true);
       return new Response(JSON.stringify([{ id: targetId }]), { status: 200 });
     }
     throw new Error("Unexpected request: " + url.pathname);
@@ -471,7 +472,8 @@ test("admin inbox deletes only the explicitly confirmed inquiry UUID", async () 
   const res = responseRecorder();
   await adminInquiryHandler(adminRequest("DELETE", { id: targetId, confirmDelete: true }), res);
   assert.equal(res.statusCode, 200);
-  assert.equal(res.body.deleted, true);
-  assert.equal(deleteMethod, "DELETE");
+  assert.equal(res.body.archived, true);
+  assert.equal(archiveMethod, "PATCH");
   assert.equal(deleteUrl.searchParams.get("id"), "eq." + targetId);
+  assert.equal(deleteUrl.searchParams.get("deleted_at"), "is.null");
 });
