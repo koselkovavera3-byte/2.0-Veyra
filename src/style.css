@@ -1031,3 +1031,30 @@ button:disabled{opacity:.45;cursor:not-allowed}
 /* Marketplace favorites controls */
 .employeeCard{position:relative}.favoriteAction{position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;background:#100e18d9;color:#f5f0fa;font-size:19px;line-height:1}.favoriteAction.saved{color:#f0a8ba;border-color:#f0a8ba88;background:#281721}.favoriteFilter{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:#14121c;color:#b9b1c2;font-size:11px}.favoriteFilter.active{border-color:#d8bd8b88;color:var(--gold);background:#d8bd8b12}.favoriteFilter small{font-size:9px;color:inherit}
 @media(max-width:680px){.favoriteFilter{flex:1;justify-content:center}}
+
+
+.serviceMarketplace{margin:42px 0 52px;padding:30px;border:1px solid #c7ad7b44;border-radius:20px;background:radial-gradient(circle at 100% 0,#71569b22,transparent 42%),linear-gradient(135deg,#191622,#101018)}
+.serviceMarketplaceHead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.serviceMarketplaceHead h2{font:500 clamp(27px,3vw,38px)/1.25 Unbounded;margin:13px 0 8px}
+.serviceMarketplaceHead h2 em{color:var(--gold);font-style:normal}
+.serviceMarketplaceHead p{max-width:620px;color:var(--muted);font-size:11px;line-height:1.8;margin:0}
+.serviceMarketplaceCount{white-space:nowrap;color:var(--gold);font-size:9px;letter-spacing:.16em;border:1px solid #c7ad7b55;border-radius:20px;padding:9px 12px}
+.serviceMarketplaceGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.serviceMarketplaceCard{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#171520,#0d0c14)}
+.serviceMarketplaceCardTop{display:flex;align-items:center;justify-content:space-between;color:var(--gold)}
+.serviceMarketplaceCardTop>span{font:500 12px Unbounded}
+.serviceMarketplaceCardTop small{font-size:8px;letter-spacing:.13em}
+.serviceMarketplaceCard h3{font:500 18px Unbounded;margin:20px 0 9px}
+.serviceMarketplaceCard>p{min-height:42px;color:var(--muted);font-size:11px;line-height:1.7;margin:0}
+.serviceMarketplaceCard ul{list-style:none;padding:0;margin:17px 0;display:grid;gap:9px}
+.serviceMarketplaceCard li{position:relative;padding-left:17px;color:#d4cdda;font-size:10px;line-height:1.5}
+.serviceMarketplaceCard li:before{content:"✓";position:absolute;left:0;color:var(--gold)}
+.serviceMarketplaceResult{display:grid;gap:7px;margin-top:auto;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.serviceMarketplaceResult small{color:var(--gold);font-size:8px;letter-spacing:.15em}
+.serviceMarketplaceResult span{color:var(--muted);font-size:10px;line-height:1.6}
+.serviceMarketplaceBuy{display:grid;gap:12px;padding-top:15px}
+.serviceMarketplaceBuy strong{font-size:11px}
+.serviceMarketplaceBuy .secondary{justify-content:center;color:var(--gold);border-color:#c7ad7b66}
+.serviceMarketplaceNote{margin:18px 0 0;color:var(--muted);font-size:9px;line-height:1.7}
+@media(max-width:850px){.serviceMarketplaceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.serviceMarketplace{padding:20px 15px;margin:28px 0 38px}.serviceMarketplaceHead{align-items:start;flex-direction:column;gap:14px}.serviceMarketplaceGrid{grid-template-columns:1fr}.serviceMarketplaceCard{padding:18px}.serviceMarketplaceCard>p{min-height:0}.serviceMarketplaceBuy .secondary{width:100%;justify-content:center}}
