@@ -408,9 +408,12 @@ test("admin inbox returns inquiries only after Supabase auth and allowlist check
   let calls = 0;
   globalThis.fetch = async (input) => {
     calls++;
-    if (new URL(String(input)).pathname === "/auth/v1/user") {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
       return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
     }
+    assert.equal(url.pathname, "/rest/v1/veyra_inquiries");
+    assert.equal(url.searchParams.get("deleted_at"), "is.null");
     return new Response(JSON.stringify([{ id: "55555555-5555-4555-8555-555555555555", status: "new" }]), { status: 200 });
   };
   const res = responseRecorder();
