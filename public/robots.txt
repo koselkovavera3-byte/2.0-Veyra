@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# VEYRA Studio is a public product and marketing website.
+# Private account routes must be protected by application authorization,
+# not by robots.txt.
