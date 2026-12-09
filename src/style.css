@@ -1058,3 +1058,67 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .serviceMarketplaceNote{margin:18px 0 0;color:var(--muted);font-size:9px;line-height:1.7}
 @media(max-width:850px){.serviceMarketplaceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.serviceMarketplace{padding:20px 15px;margin:28px 0 38px}.serviceMarketplaceHead{align-items:start;flex-direction:column;gap:14px}.serviceMarketplaceGrid{grid-template-columns:1fr}.serviceMarketplaceCard{padding:18px}.serviceMarketplaceCard>p{min-height:0}.serviceMarketplaceBuy .secondary{width:100%;justify-content:center}}
+
+
+/* Homepage hierarchy refresh: Vera's visual leads, platform story follows. */
+.heroVeyra{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  min-height:0;
+  padding-top:24px;
+  padding-bottom:58px;
+}
+.heroVeyraArt{
+  order:0;
+  width:100%;
+  height:clamp(360px,48vw,590px);
+  min-height:0;
+  margin:0 auto 8px;
+  overflow:hidden;
+}
+.heroVeyraArt .heroSceneImage{
+  object-fit:contain;
+  object-position:center 42%;
+}
+.heroVeyraCopy{
+  order:1;
+  width:min(100%,900px);
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+}
+.heroVeyraCopy .eyebrow{justify-content:center}
+.heroVeyraCopy h1{margin:8px 0 10px}
+.heroVeyraLead{margin-inline:auto}
+.heroVeyraBenefits{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:28px;
+  margin:26px 0 20px;
+}
+.heroVeyraBenefits>div{text-align:left}
+.heroVeyra .actions{justify-content:center}
+.heroFounder{margin:22px auto}
+.heroVeyra .proof{justify-content:center;flex-wrap:wrap}
+@media(max-width:850px){
+ .heroVeyra{display:flex;gap:0;padding-top:18px}
+ .heroVeyraArt{width:100%;height:auto;aspect-ratio:16/9;margin:0 auto 4px;overflow:hidden}
+ .heroVeyraArt .heroSceneImage{object-fit:contain;object-position:center}
+ .heroVeyraCopy{width:100%;text-align:center}
+ .heroVeyraBenefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .heroVeyraBenefits>div{justify-content:center;text-align:center;gap:7px}
+ .heroVeyraBenefits p{font-size:11px}
+}
+@media(max-width:520px){
+ .heroVeyra{padding-top:12px;padding-bottom:38px}
+ .heroVeyraArt{width:calc(100% + 18px);margin:0 -9px 0;aspect-ratio:4/3}
+ .heroVeyraCopy h1{font-size:clamp(58px,17vw,86px);margin:4px 0 10px}
+ .heroVeyraBenefits{gap:7px}
+ .heroVeyraBenefits>div{display:grid;justify-items:center}
+ .heroVeyraBenefits>div>span{font-size:22px;width:auto}
+ .heroVeyraBenefits p{font-size:9px}
+ .heroFounder{max-width:100%;text-align:left}
+}
