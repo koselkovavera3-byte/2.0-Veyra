@@ -417,3 +417,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .solutionDetails ol{display:grid;gap:8px;padding-left:19px;color:#dfd3bf;font-size:10px;line-height:1.7}
 .solutionDetails li{padding-left:3px}
 .solutionDetailsNote{margin:12px 0 0;padding-top:10px;border-top:1px solid #ffffff18;color:var(--muted);font-size:9px;line-height:1.8}
+
+/* Distinct visual identities for the employee marketplace */
+.portrait{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 22%,#806a9d 0%,#39304b 42%,#15121d 100%)}
+.portrait:before{content:"";position:absolute;inset:12% 18% 0;border:1px solid #e8d8ba35;border-radius:48% 48% 12% 12%;transform:translateY(12%);z-index:0}
+.portrait:after{content:"";position:absolute;width:190px;height:190px;right:-68px;top:-86px;border:1px solid #e8d8ba38;border-radius:50%;box-shadow:0 0 0 18px #e8d8ba08,0 0 0 38px #e8d8ba06;z-index:0}
+.portraitOrb{position:absolute;display:block;border-radius:50%;z-index:0;pointer-events:none}
+.portraitOrbOne{width:125px;height:125px;left:-42px;bottom:-55px;background:radial-gradient(circle,#d9c29a35,transparent 70%)}
+.portraitOrbTwo{width:72px;height:72px;right:13%;bottom:18%;border:1px solid #ffffff20}
+.portraitMonogram{position:absolute;z-index:1;left:50%;top:48%;transform:translate(-50%,-50%);font:500 clamp(62px,8vw,88px) Unbounded;color:#f0dfc0;text-shadow:0 8px 35px #08060d99;opacity:.82}
+.portraitRoleMark{position:absolute;z-index:2;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 9px;border:1px solid #ffffff2b;border-radius:99px;background:#100e18a8;color:#f0e5d3;font-size:8px;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.portraitFallback{z-index:1;opacity:0}
+.employeePortrait{z-index:3}
+.portrait[data-vip="true"]{background:radial-gradient(ellipse at 50% 20%,#b49a6a 0%,#51402f 37%,#17131d 100%)}
+.portrait[data-category="Продажи"],.portrait[data-category="E-commerce"]{background:radial-gradient(ellipse at 50% 18%,#8d6c9e 0%,#3e2d55 45%,#15121d 100%)}
+.portrait[data-category="Маркетинг"],.portrait[data-category="Креатив"],.portrait[data-category="Контент"]{background:radial-gradient(ellipse at 50% 18%,#9b6685 0%,#4a2d4d 45%,#15121d 100%)}
+.portrait[data-category="Финансы"],.portrait[data-category="Закупки"],.portrait[data-category="Аналитика"]{background:radial-gradient(ellipse at 50% 18%,#7d8b8b 0%,#30434a 45%,#12171c 100%)}
+.portrait[data-category="HR"],.portrait[data-category="Обучение"],.portrait[data-category="Сервис"]{background:radial-gradient(ellipse at 50% 18%,#9a8272 0%,#4c3b39 45%,#171316 100%)}
+.portrait[data-category="Разработка"],.portrait[data-category="Логистика"]{background:radial-gradient(ellipse at 50% 18%,#6e83a1 0%,#303d59 45%,#12141c 100%)}
+.portrait[data-category="Недвижимость"],.portrait[data-category="Красота"],.portrait[data-category="Дизайн"]{background:radial-gradient(ellipse at 50% 18%,#a27c91 0%,#50384e 45%,#17121b 100%)}
+.portrait[data-category="Офис"],.portrait[data-category="Управление"],.portrait[data-category="Документы"]{background:radial-gradient(ellipse at 50% 18%,#8c806f 0%,#453c35 45%,#171512 100%)}
+.employeeCard:hover .portraitOrbTwo{transform:scale(1.18);transition:transform .35s}
+.employeeCard:hover .portraitMonogram{transform:translate(-50%,-53%);transition:transform .35s}
+@media(prefers-reduced-motion:reduce){.employeeCard:hover .portraitOrbTwo,.employeeCard:hover .portraitMonogram{transition:none}}
