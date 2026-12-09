@@ -691,3 +691,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .clientTeamChips{display:flex;flex-wrap:wrap;gap:8px}
 .clientTeamChips span{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #b9a2df30;border-radius:999px;background:#8b7bd812;color:#d9c8f4;font-size:10px}
 @media(max-width:620px){.clientProfile{padding:19px}.clientProfileGrid{grid-template-columns:1fr}.clientProfileWide{grid-column:auto}.clientProfileActions{align-items:flex-start;flex-direction:column}}
+
+
+/* Cabinet overview */
+.cabOverview{margin:28px 0;padding:24px;border:1px solid #ffffff18;border-radius:18px;background:linear-gradient(120deg,#171421,#101019)}
+.cabOverviewHead h2{margin:8px 0;font-size:clamp(22px,3vw,30px)}
+.cabOverviewHead h2 em{color:#d9c29a;font-style:normal}
+.cabOverviewHead p,.cabOverviewNote{color:#a79eaf;font-size:11px;line-height:1.6}
+.cabOverviewStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.cabOverviewStats button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:16px;border:1px solid #ffffff18;border-radius:12px;background:#0d0b14;color:#f5f0f8;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.cabOverviewStats button:hover{border-color:#b9a2df80;transform:translateY(-2px)}
+.cabOverviewStats strong{font-size:27px;font-weight:600;color:#e3cda9}
+.cabOverviewStats span{font-size:11px;line-height:1.4}
+.cabOverviewStats small{margin-top:3px;color:#b9a2df;font-size:9px}
+.cabOverviewNote{margin:14px 0 0}
+@media(max-width:700px){.cabOverview{padding:18px}.cabOverviewStats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.cabOverviewStats button{padding:12px}.cabOverviewStats strong{font-size:23px}}
