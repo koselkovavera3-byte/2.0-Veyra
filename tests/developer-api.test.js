@@ -433,3 +433,45 @@ test("admin inbox validates status updates before touching storage", async () =>
   assert.equal(res.body.error, "INVALID_STATUS");
   assert.equal(calls, 1);
 });
+
+test("admin inbox requires explicit server-side confirmation before deletion", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async (input, init = {}) => {
+    calls++;
+    if (new URL(String(input)).pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+    }
+    throw new Error("Storage must not be touched without delete confirmation");
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest("DELETE", { id: "55555555-5555-4555-8555-555555555555" }), res);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.error, "DELETE_CONFIRMATION_REQUIRED");
+  assert.equal(calls, 1);
+});
+
+test("admin inbox deletes only the explicitly confirmed inquiry UUID", async () => {
+  configureAdmin();
+  const targetId = "55555555-5555-4555-8555-555555555555";
+  let deleteUrl = null;
+  let deleteMethod = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_inquiries" && init.method === "DELETE") {
+      deleteUrl = url;
+      deleteMethod = init.method;
+      return new Response(JSON.stringify([{ id: targetId }]), { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest("DELETE", { id: targetId, confirmDelete: true }), res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.deleted, true);
+  assert.equal(deleteMethod, "DELETE");
+  assert.equal(deleteUrl.searchParams.get("id"), "eq." + targetId);
+});
