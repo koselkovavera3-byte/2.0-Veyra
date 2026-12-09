@@ -1156,3 +1156,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .servicePackageQuickNav a:hover,.servicePackageQuickNav a:focus-visible{background:#d9c29a1c;border-color:#d9c29a99;outline:none}
 .serviceMarketplaceCard{scroll-margin-top:96px}
 @media(max-width:620px){.servicePackageQuickNav{margin:0 -2px 13px;padding:3px 2px 12px}.servicePackageQuickNav a{min-height:44px;padding:0 15px;font-size:11px}.serviceMarketplaceCard{scroll-margin-top:88px}.serviceMarketplaceBuy{padding-top:13px}.serviceMarketplaceBuy .secondary{min-height:46px;font-size:12px}}
+
+
+/* Consent and state feedback for the inquiry form */
+.inquiryConsent{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:10px!important;padding:12px 14px;border:1px solid rgba(217,194,154,.2);border-radius:12px;background:rgba(217,194,154,.045);font-size:12px!important;line-height:1.55;color:var(--muted,#aaa)!important}
+.inquiryConsent input{flex:0 0 17px;width:17px;height:17px;margin:2px 0 0;accent-color:#b99a69}
+.inquiryForm button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.inquirySuccess{overflow-wrap:anywhere}
+@media(max-width:620px){.inquiryConsent{padding:13px;font-size:12px!important}.inquiryForm button[type=submit]{min-height:48px}}
