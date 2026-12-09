@@ -267,7 +267,7 @@ test("developer API maps non-auth Supabase 5xx failures to service unavailable",
   await handler({
     method: "GET",
     url: "/api/developer/keys",
-    headers: { authorization: "Bearer user-session-token" },
+    headers: { authorization: "Bearer user-session-token", origin: "https://veyra.test", host: "veyra.test" },
   }, res);
   assert.equal(res.statusCode, 503);
   assert.equal(res.body.error, "AUTH_SERVICE_UNAVAILABLE");
