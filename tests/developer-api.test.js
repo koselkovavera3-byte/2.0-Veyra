@@ -153,3 +153,39 @@ test("live AI requests remain disabled until runtime controls are verified", asy
   assert.equal(res.statusCode, 503);
   assert.equal(res.body.error, "LIVE_REQUESTS_NOT_ENABLED");
 });
+
+test("an authenticated owner cannot revoke another owner's API key", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerA = "00000000-0000-4000-8000-000000000001";
+  const ownerB = "00000000-0000-4000-8000-000000000002";
+  const foreignKeyId = "11111111-1111-4111-8111-111111111111";
+  let patchUrl = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: ownerA }), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_api_keys" && init.method === "PATCH") {
+      patchUrl = url;
+      // Simulate PostgREST returning no row because owner_id does not match.
+      return new Response("[]", { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "POST",
+    url: "/api/developer/keys/" + foreignKeyId + "/revoke",
+    headers: { authorization: "Bearer token-a" },
+    body: { approved: true },
+  }, res);
+  assert.equal(res.statusCode, 404);
+  assert.equal(res.body.error, "API_KEY_NOT_FOUND");
+  assert.ok(patchUrl);
+  assert.equal(patchUrl.searchParams.get("id"), "eq." + foreignKeyId);
+  assert.equal(patchUrl.searchParams.get("owner_id"), "eq." + ownerA);
+  assert.equal(patchUrl.searchParams.get("revoked_at"), "is.null");
+});
+
