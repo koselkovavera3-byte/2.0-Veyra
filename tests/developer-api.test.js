@@ -531,6 +531,23 @@ test("admin inbox archives only the explicitly confirmed inquiry UUID", async ()
 });
 
 
+test("admin status updates cannot modify archived inquiries", async () => {
+  configureAdmin();
+  let updateUrl = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+    updateUrl = url;
+    assert.equal(init.method, "PATCH");
+    return new Response("[]", { status: 200 });
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest("PATCH", { id: "55555555-5555-4555-8555-555555555555", status: "done" }), res);
+  assert.equal(res.statusCode, 404);
+  assert.equal(res.body.error, "NOT_FOUND");
+  assert.equal(updateUrl.searchParams.get("deleted_at"), "is.null");
+});
+
 test("admin inbox archive view filters only archived records", async () => {
   configureAdmin();
   let query = null;
