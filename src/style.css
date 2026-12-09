@@ -200,3 +200,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .employeeExample li b{color:#d9c29a;font:500 10px Unbounded}
 .employeeExample>p{margin:14px 0 0;color:#96909e;font-size:9px;line-height:1.65}
 @media(max-width:620px){.employeeExample{padding:15px}.employeeExample h3{font-size:14px}}
+
+
+/* Curated discovery surface for the AI employee marketplace */
+.marketplaceShowcase{position:relative;overflow:hidden;margin:30px 0 25px;padding:clamp(18px,3vw,30px);border:1px solid #c7ad7b44;border-radius:20px;background:radial-gradient(ellipse at 92% 0%,#8b7bd827,transparent 42%),radial-gradient(ellipse at 0% 100%,#d9c29a12,transparent 45%),linear-gradient(135deg,#191624,#100e18 72%);box-shadow:0 20px 60px #0003}
+.marketplaceShowcase:after{content:"";position:absolute;right:-50px;top:-95px;width:250px;height:250px;border:1px solid #d9c29a20;border-radius:50%;box-shadow:0 0 0 28px #d9c29a08,0 0 0 58px #8b7bd808;pointer-events:none}
+.marketplaceShowcaseTop{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:22px}
+.marketplaceShowcaseTop h2{margin:9px 0 7px;font:500 clamp(23px,3.4vw,36px)/1.15 Unbounded,Inter,sans-serif;letter-spacing:-.045em;color:#f5eff6}
+.marketplaceShowcaseTop h2 em{color:#d9c29a;font-style:normal}
+.marketplaceShowcaseTop p{max-width:440px;margin:0;color:#aaa3b2;font-size:11px;line-height:1.6}
+.marketplaceStats{display:flex;gap:clamp(12px,2.4vw,30px);flex-shrink:0}
+.marketplaceStats div{display:grid;gap:5px}
+.marketplaceStats strong{color:#f0e9f2;font:500 clamp(19px,2.4vw,27px) Unbounded,Inter,sans-serif}
+.marketplaceStats span{color:#b6a987;font-size:8px;letter-spacing:.13em}
+.marketplaceQuickFilters{position:relative;z-index:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:24px}
+.marketplaceQuickFilters button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:44px;padding:9px 10px;border:1px solid #ffffff16;border-radius:10px;background:#ffffff07;color:#ddd5e2;font:inherit;font-size:10px;text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease}
+.marketplaceQuickFilters button>span{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:7px;background:#8b7bd822;color:#d9c29a;font-size:13px}
+.marketplaceQuickFilters button>svg{flex:0 0 auto;color:#a89bb8;opacity:.65}
+.marketplaceQuickFilters button:hover,.marketplaceQuickFilters button.isActive{border-color:#d9c29a88;background:#d9c29a12;color:#f4e8d0}
+.marketplaceQuickFilters button.isActive>span{background:#d9c29a;color:#17131b}
+@media(max-width:760px){.marketplaceShowcaseTop{align-items:flex-start;flex-direction:column}.marketplaceStats{width:100%;justify-content:space-between;padding-top:13px;border-top:1px solid #ffffff12}.marketplaceQuickFilters{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}.marketplaceQuickFilters button{min-height:46px}}
+@media(max-width:390px){.marketplaceShowcase{padding:15px}.marketplaceQuickFilters{gap:6px}.marketplaceQuickFilters button{padding:8px;font-size:9px}.marketplaceStats span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.marketplaceQuickFilters button{transition:none}}
