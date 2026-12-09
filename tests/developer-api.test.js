@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import handler from "../api/developer/[...path].js";
 import inquiryHandler from "../api/inquiries.js";
+import adminInquiryHandler from "../api/admin/inquiries.js";
 
 function responseRecorder() {
   return {
@@ -19,7 +20,7 @@ const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
 test.afterEach(() => {
   globalThis.fetch = originalFetch;
-  for (const key of ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "VEYRA_INQUIRIES_ENABLED", "VEYRA_INQUIRY_RATE_SALT"]) {
+  for (const key of ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "VEYRA_INQUIRIES_ENABLED", "VEYRA_INQUIRY_RATE_SALT", "VEYRA_ADMIN_USER_IDS"]) {
     if (originalEnv[key] === undefined) delete process.env[key];
     else process.env[key] = originalEnv[key];
   }
@@ -346,4 +347,71 @@ test("public inquiry endpoint rejects cross-origin requests", async () => {
   await inquiryHandler(req, res);
   assert.equal(res.statusCode, 403);
   assert.equal(res.body.error, "ORIGIN_NOT_ALLOWED");
+});
+
+
+function adminRequest(method = "GET", body) {
+  return {
+    method,
+    url: "/api/admin/inquiries",
+    headers: { authorization: "Bearer user-session-token" },
+    ...(body ? { body } : {}),
+  };
+}
+
+function configureAdmin(ids = "11111111-1111-4111-8111-111111111111") {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_ADMIN_USER_IDS = ids;
+}
+
+test("admin inbox fails closed without an explicit allowlist", async () => {
+  configureAdmin("");
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest(), res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error, "ADMIN_NOT_CONFIGURED");
+});
+
+test("admin inbox rejects authenticated users outside the allowlist", async () => {
+  configureAdmin("22222222-2222-4222-8222-222222222222");
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 }); };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest(), res);
+  assert.equal(res.statusCode, 403);
+  assert.equal(res.body.error, "ADMIN_ACCESS_REQUIRED");
+  assert.equal(calls, 1);
+});
+
+test("admin inbox returns inquiries only after Supabase auth and allowlist checks", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async (input) => {
+    calls++;
+    if (new URL(String(input)).pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+    }
+    return new Response(JSON.stringify([{ id: "55555555-5555-4555-8555-555555555555", status: "new" }]), { status: 200 });
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest(), res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.inquiries.length, 1);
+  assert.equal(calls, 2);
+});
+
+test("admin inbox validates status updates before touching storage", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async (input) => {
+    calls++;
+    return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest("PATCH", { id: "55555555-5555-4555-8555-555555555555", status: "unexpected" }), res);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.error, "INVALID_STATUS");
+  assert.equal(calls, 1);
 });
