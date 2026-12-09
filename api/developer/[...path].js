@@ -21,7 +21,12 @@ async function authUser(req, config) {
     headers: { apikey: config.publicKey, authorization },
     signal: AbortSignal.timeout(8000),
   });
-  if (!response.ok) return null;
+  if (response.status === 401 || response.status === 403) return null;
+  if (!response.ok) {
+    const error = new Error("SUPABASE_AUTH_REQUEST_FAILED");
+    error.status = response.status;
+    throw error;
+  }
   const user = await response.json();
   return user?.id ? user : null;
 }
