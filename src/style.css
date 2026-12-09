@@ -1210,3 +1210,19 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .textlink:hover{color:#fff}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Website package tiers: clear scope, pricing and third-party exclusions. */
+.websiteFormats{display:grid;gap:12px;margin:18px 0}
+.websiteFormats>h4{margin:0;color:var(--gold);font:500 11px Unbounded;letter-spacing:.04em}
+.websiteFormat{padding:14px;border:1px solid #c7ad7b44;border-radius:12px;background:linear-gradient(135deg,#c7ad7b0b,transparent)}
+.websiteFormat>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.websiteFormat>div strong{font:500 12px Unbounded}
+.websiteFormat>div b{color:var(--gold);font-size:12px}
+.websiteFormat p{margin:8px 0;color:var(--muted);font-size:10px;line-height:1.6}
+.serviceMarketplaceCard .websiteFormat ul,.serviceMarketplaceCard .websiteExtraCosts ul{margin:10px 0 0;gap:7px}
+.serviceMarketplaceCard .websiteFormat li,.serviceMarketplaceCard .websiteExtraCosts li{font-size:9px;line-height:1.5}
+.websiteExtraCosts{padding:13px;border:1px solid #9b83d044;border-radius:12px;background:#9b83d00a}
+.websiteExtraCosts>strong{font-size:10px;color:#d9c9f0}
+.websiteScopeNote{margin:0;color:var(--muted);font-size:9px;line-height:1.65}
+@media(max-width:620px){.websiteFormat{padding:12px}.websiteFormat>div{align-items:flex-start;flex-direction:column;gap:6px}}
