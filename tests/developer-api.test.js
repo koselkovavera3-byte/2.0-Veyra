@@ -73,7 +73,7 @@ test("key creation requires explicit approval after authentication", async () =>
   await handler({
     method: "POST",
     url: "/api/developer/keys",
-    headers: { authorization: "Bearer user-session-token" },
+    headers: { authorization: "Bearer user-session-token", origin: "https://veyra.test", host: "veyra.test" },
     body: { approved: false, label: "test" },
   }, res);
   assert.equal(res.statusCode, 403);
@@ -453,6 +453,23 @@ test("admin inbox returns inquiries only after Supabase auth and allowlist check
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.inquiries.length, 1);
   assert.equal(calls, 2);
+});
+
+test("admin inbox rejects cross-origin mutations before auth or storage", async () => {
+  configureAdmin();
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("No calls expected"); };
+  for (const headers of [
+    { authorization: "Bearer user-session-token", origin: "https://attacker.example", host: "veyra.test" },
+    { authorization: "Bearer user-session-token", origin: "https://veyra.test" },
+    { authorization: "Bearer user-session-token", host: "veyra.test" },
+  ]) {
+    const res = responseRecorder();
+    await adminInquiryHandler({ method: "PATCH", url: "/api/admin/inquiries", headers, body: { id: "55555555-5555-4555-8555-555555555555", status: "done" } }, res);
+    assert.equal(res.statusCode, 403);
+    assert.equal(res.body.error, "ORIGIN_NOT_ALLOWED");
+  }
+  assert.equal(calls, 0);
 });
 
 test("admin inbox validates status updates before touching storage", async () => {
