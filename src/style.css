@@ -135,3 +135,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .catalogTeamClear{padding:9px 5px;border:0;background:transparent;color:#c5bdca;font-size:10px;cursor:pointer}
 .catalogTeamClear:hover{color:#fff}
 @media(max-width:600px){.catalogTeamDock{bottom:10px;gap:8px;width:calc(100% - 20px);padding:10px;border-radius:12px}.catalogTeamDockInfo>span{font-size:7px}.catalogTeamDockInfo strong{font-size:11px}.catalogTeamDockInfo small{max-width:145px;font-size:8px}.catalogTeamDock>.secondary{min-height:40px;padding:9px 10px;font-size:9px}.catalogTeamClear{font-size:9px}}
+
+
+/* Transparent package pricing note */
+.packagePricing{display:grid;gap:6px;margin:15px 0 13px;padding:12px;border:1px solid #c7ad7b35;border-radius:10px;background:linear-gradient(135deg,#c7ad7b0d,#8b7bd80b)}
+.packagePricing>span{color:#d8bd8b;font-size:8px;letter-spacing:.14em}
+.packagePricing strong{color:#f0eaf2;font-size:12px;line-height:1.45}
+.packagePricing small{color:#a9a2b1;font-size:9px;line-height:1.55}
+.packageCard{display:flex;flex-direction:column}
+.packageCard>.secondary{margin-top:auto;align-self:flex-start}
+@media(max-width:620px){.packagePricing{padding:10px}.packagePricing strong{font-size:11px}}
