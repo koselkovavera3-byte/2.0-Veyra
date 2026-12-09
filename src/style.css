@@ -222,3 +222,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:760px){.marketplaceShowcaseTop{align-items:flex-start;flex-direction:column}.marketplaceStats{width:100%;justify-content:space-between;padding-top:13px;border-top:1px solid #ffffff12}.marketplaceQuickFilters{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}.marketplaceQuickFilters button{min-height:46px}}
 @media(max-width:390px){.marketplaceShowcase{padding:15px}.marketplaceQuickFilters{gap:6px}.marketplaceQuickFilters button{padding:8px;font-size:9px}.marketplaceStats span{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.marketplaceQuickFilters button{transition:none}}
+
+
+/* Premium card hierarchy and distinct VIP tier */
+.employeeCard{position:relative;display:flex;flex-direction:column;min-width:0;background:linear-gradient(155deg,#191722 0%,#111018 58%,#15121d 100%);border-color:#ffffff20;box-shadow:0 12px 30px #00000018}
+.employeeCard:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#8b7bd8aa,transparent);opacity:0;transition:opacity .2s ease;pointer-events:none}
+.employeeCard:hover:before{opacity:1}
+.employeeCardVip{border-color:#c7ad7b66;background:radial-gradient(ellipse at 50% 0%,#c7ad7b16,transparent 58%),linear-gradient(155deg,#211c29,#121019 65%,#191421);box-shadow:0 14px 36px #0003,inset 0 0 0 1px #c7ad7b0a}
+.employeeCardVip:before{opacity:1;background:linear-gradient(90deg,transparent,#e2c995,transparent)}
+.employeeCardVip .portrait{background:radial-gradient(ellipse at 50% 85%,#b49a7030,transparent 68%),linear-gradient(145deg,#292231,#17131e)}
+.employeeCardVip .vip{border:1px solid #d9c29a88;background:#17131dcc;color:#f0d7a4;letter-spacing:.16em}
+.employeeCard .employeeCardMain{width:100%;height:100%;display:flex;flex-direction:column;text-align:left;background:transparent;border:0;padding:0}
+.employeeCard .employeeInfo{display:flex;flex:1;flex-direction:column}
+.employeeCard .employeeDeliverables{margin-top:auto;padding-top:16px}
+.employeeCard .employeeOpenHint{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:13px;border-top:1px solid #ffffff12;color:#cdbb98;font-size:9px;letter-spacing:.04em}
+.employeeCardVip .employeeOpenHint{color:#e5cc98}
+.cardTeamAction{min-height:43px;border-top:1px solid #ffffff12;background:#ffffff05;color:#d4cbd9;font-size:10px;transition:background .18s ease,color .18s ease}
+.employeeCardVip .cardTeamAction{border-top-color:#c7ad7b2c;background:#c7ad7b0a}
+.cardTeamAction:hover:not(:disabled){background:#d9c29a18;color:#f0d7a4}
+.cardTeamAction.added{background:#8b7bd81a;color:#d8caff}
+.cardTeamAction:disabled{opacity:.55;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.employeeCard,.employeeCard:before,.cardTeamAction{transition:none}.employeeCard:hover{transform:none}}
