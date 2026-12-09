@@ -46,6 +46,17 @@ test("developer API rejects requests without a Supabase user token", async () =>
   assert.equal(res.body.error, "UNAUTHORIZED");
 });
 
+test("developer API reports auth provider outages as unavailable, not unauthorized", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  globalThis.fetch = async () => new Response("{}", { status: 503 });
+  const res = responseRecorder();
+  await handler({ method: "GET", url: "/api/developer/keys", headers: { authorization: "Bearer user-session-token" } }, res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error, "AUTH_SERVICE_UNAVAILABLE");
+});
+
 test("key creation requires explicit approval after authentication", async () => {
   process.env.SUPABASE_URL = "https://example.supabase.co";
   process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
