@@ -778,3 +778,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @keyframes veyraHalo{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.035);opacity:1}}
 @media(max-width:700px){.hero{padding-top:38px}.hero:before{left:-40vw;width:90vw;height:90vw}.heroArt{min-height:340px}.heroPanel{animation:none}.halo{width:min(330px,90vw);height:min(330px,90vw);animation:none}.floatTag{animation:none}.ticker{overflow:hidden;white-space:nowrap}.section{scroll-margin-top:82px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Accessibility: keyboard skip navigation */
+.skipLink{position:fixed;z-index:2000;top:10px;left:10px;padding:12px 16px;border:1px solid var(--gold,#dfc79b);border-radius:10px;background:#171321;color:#f5e8d2;font-size:14px;font-weight:700;transform:translateY(-160%);transition:transform .18s ease}
+.skipLink:focus{transform:translateY(0);outline:2px solid #dfc79b;outline-offset:3px}
+#main-content{scroll-margin-top:90px}
+.menubtn:focus-visible{outline:2px solid #dfc79b;outline-offset:4px}
