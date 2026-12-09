@@ -59,3 +59,16 @@
 
 Не менять proxy target в VEYRA 2.0 только на основании существования runtime в другом репозитории. Сначала подтвердить в Vercel, какой проект и commit обслуживают target URL, затем проверить реальные HTTP ответы для `/api/health`, `/api/studio/config` и `/api/ai-sales/status`. Если Express endpoint не принимает вложенные пути, нужен отдельный catch-all route или согласованная конфигурация rewrites в backend-проекте. Любое такое изменение — отдельный PR в backend-репозитории, не изменение frontend proxy вслепую.
 
+
+## Проверка GitHub Actions runtime-репозитория
+
+Проверен текущий `main` репозитория `koselkovavera3-byte/VEYRA`:
+
+- HEAD: `c6fd1c7b15844daf869c0c24aa0205f6a79b4390`.
+- На этот commit найдены три завершённых запуска `VEYRA CI`, все с итогом `failure`.
+- В последнем запуске №1941 завершились ошибкой jobs `test`, `cloudflare-runtime` и `supabase-rls`; Cloudflare Preview был пропущен.
+- Логи завершившихся jobs не удалось получить (GitHub artifact/log endpoint вернул BlobNotFound), поэтому точные причины падения не установлены.
+- Commit status также показывает Vercel `build-rate-limit`.
+
+Это не доказывает неисправность каждого API endpoint, но означает, что runtime repository сейчас нельзя считать CI-verified. Не переносить его backend в VEYRA 2.0 как проверенный production runtime до восстановления зелёного CI и smoke tests.
+
