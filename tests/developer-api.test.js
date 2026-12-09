@@ -517,3 +517,80 @@ test("admin can restore an archived inquiry without changing its status", async 
   assert.equal(updateUrl.searchParams.get("id"), "eq." + targetId);
   assert.equal(updateUrl.searchParams.get("deleted_at"), "not.is.null");
 });
+
+test("API key validation accepts only an active, unexpired stored hash", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const { createHash } = await import("node:crypto");
+  const secret = "vyr_1234abcd." + "A".repeat(43);
+  const expectedHash = createHash("sha256").update(secret, "utf8").digest("hex");
+  let lookup = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname !== "/rest/v1/veyra_api_keys") throw new Error("Unexpected request");
+    lookup = url;
+    return new Response(JSON.stringify([{
+      id: "55555555-5555-4555-8555-555555555555",
+      scopes: ["requests:run"],
+      expires_at: null,
+      revoked_at: null,
+    }]), { status: 200 });
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "GET",
+    url: "/api/v1/validate",
+    headers: { authorization: "Bearer " + secret },
+  }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.valid, true);
+  assert.deepEqual(res.body.scopes, ["requests:run"]);
+  assert.equal(lookup.searchParams.get("key_hash"), "eq." + expectedHash);
+  assert.equal(lookup.searchParams.get("key_prefix"), "eq.vyr_1234abcd");
+  assert.equal(JSON.stringify(res.body).includes(secret), false);
+});
+
+test("API key validation rejects revoked and expired keys", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const secret = "vyr_1234abcd." + "B".repeat(43);
+  const records = [
+    { revoked_at: "2026-12-09T00:00:00.000Z", expires_at: null },
+    { revoked_at: null, expires_at: "2000-01-01T00:00:00.000Z" },
+  ];
+  let index = 0;
+  globalThis.fetch = async () => new Response(JSON.stringify([{
+    id: "66666666-6666-4666-8666-666666666666",
+    scopes: ["requests:run"],
+    ...records[index++],
+  }]), { status: 200 });
+  for (let i = 0; i < records.length; i++) {
+    const res = responseRecorder();
+    await handler({
+      method: "GET",
+      url: "/api/v1/validate",
+      headers: { authorization: "Bearer " + secret },
+    }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.valid, false);
+  }
+});
+
+test("API key validation rejects malformed bearer credentials without a database lookup", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  let called = false;
+  globalThis.fetch = async () => { called = true; throw new Error("Should not query DB"); };
+  const res = responseRecorder();
+  await handler({
+    method: "GET",
+    url: "/api/v1/validate",
+    headers: { authorization: "Bearer not-an-api-key" },
+  }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.valid, false);
+  assert.equal(called, false);
+});
