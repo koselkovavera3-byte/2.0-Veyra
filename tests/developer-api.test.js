@@ -306,7 +306,11 @@ test("public inquiry endpoint rejects missing consent and invalid input", async 
   const noConsent = responseRecorder();
   await inquiryHandler(inquiryRequest({ consent: false }), noConsent);
   assert.equal(noConsent.statusCode, 400);
-  assert.equal(noConsent.body.error, "CONSENT_REQUIRED");\n  const stringConsent = responseRecorder();\n  await inquiryHandler(inquiryRequest({ consent: "false" }), stringConsent);\n  assert.equal(stringConsent.statusCode, 400);\n  assert.equal(stringConsent.body.error, "CONSENT_REQUIRED");
+  assert.equal(noConsent.body.error, "CONSENT_REQUIRED");
+  const stringConsent = responseRecorder();
+  await inquiryHandler(inquiryRequest({ consent: "false" }), stringConsent);
+  assert.equal(stringConsent.statusCode, 400);
+  assert.equal(stringConsent.body.error, "CONSENT_REQUIRED");
   const badContact = responseRecorder();
   await inquiryHandler(inquiryRequest({ contact: "x" }), badContact);
   assert.equal(badContact.statusCode, 400);
