@@ -954,3 +954,22 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .heroVeyraArt{width:calc(100% + 12px);margin:8px -6px 0;aspect-ratio:3 / 2}
   .heroVeyraArt .heroSceneImage{object-fit:contain}
 }
+
+
+/* Marketplace service packages */
+.servicePackages{margin:30px 0}
+.servicePackages>h2{margin:10px 0;color:#f2eaf4;font:500 clamp(20px,3vw,27px) Unbounded}
+.servicePackages>h2 em{color:#d9c29a;font-style:normal}
+.servicePackagesIntro{max-width:680px;color:#aaa2b2;font-size:11px;line-height:1.75}
+.servicePackageGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.servicePackageCard{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:17px;border:1px solid #c7ad7b38;border-radius:13px;background:linear-gradient(155deg,#171321,#100e18)}
+.servicePackageCard.featured{border-color:#b69a6b99;background:linear-gradient(155deg,#282033,#15111e)}
+.servicePackageIndex{color:#d9c29a;font:500 10px Unbounded;letter-spacing:.12em}
+.servicePackageCard h3{margin:12px 0 7px;color:#f5edf6;font:500 17px Unbounded}
+.servicePackageCard>b{color:#d9c29a;font-size:10px;line-height:1.5}
+.servicePackageCard ul{display:grid;gap:9px;margin:17px 0;padding-left:16px;color:#c4bdca;font-size:10px;line-height:1.55}
+.servicePackageCard>strong{margin-top:auto;color:#f0d7a4;font:500 13px Unbounded}
+.servicePackageCard>small{margin:7px 0 14px;color:#91899b;font-size:9px;line-height:1.5}
+.servicePackageCard .secondary{display:flex;align-items:center;gap:8px;width:100%;justify-content:center}
+.legalScopeNote{margin:12px 0;padding:13px 15px;border:1px solid #d9c29a55;border-radius:10px;background:#d9c29a0b;color:#cfc4b2;font-size:10px;line-height:1.65}
+@media(max-width:760px){.servicePackageGrid{grid-template-columns:1fr}.servicePackageCard{padding:16px}.servicePackageCard ul{margin:12px 0}.servicePackages{margin:24px 0}}
