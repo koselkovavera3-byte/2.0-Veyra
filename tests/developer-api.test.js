@@ -749,3 +749,41 @@ test("admin inbox rejects unsupported methods before auth or storage calls", asy
   assert.equal(res.headers.allow, "GET, PATCH, DELETE");
   assert.equal(calls, 0);
 });
+
+test("API key creation maps the database active-key cap to a conflict", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerId = "00000000-0000-4000-8000-000000000001";
+  const workspaceId = "22222222-2222-4222-8222-222222222222";
+  let insertAttempted = false;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: ownerId }), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_workspaces") {
+      assert.equal(url.searchParams.get("owner_id"), "eq." + ownerId);
+      return new Response(JSON.stringify([{ id: workspaceId }]), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_api_keys" && init.method === "POST") {
+      insertAttempted = true;
+      return new Response(JSON.stringify({
+        message: "ACTIVE_API_KEY_LIMIT_REACHED",
+        code: "23514",
+      }), { status: 400 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "POST",
+    url: "/api/developer/keys",
+    headers: { authorization: "Bearer owner-session" },
+    body: { approved: true, label: "Sixth key", scopes: ["requests:run"] },
+  }, res);
+  assert.equal(insertAttempted, true);
+  assert.equal(res.statusCode, 409);
+  assert.equal(res.body.error, "ACTIVE_API_KEY_LIMIT_REACHED");
+  assert.equal(res.body.key, undefined);
+});
