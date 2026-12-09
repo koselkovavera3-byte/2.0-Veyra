@@ -1056,6 +1056,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .serviceMarketplaceBuy strong{font-size:11px}
 .serviceMarketplaceBuy .secondary{justify-content:center;color:var(--gold);border-color:#c7ad7b66}
 .serviceMarketplaceNote{margin:18px 0 0;color:var(--muted);font-size:9px;line-height:1.7}
+.aiEmployeeSubscriptions{background:radial-gradient(circle at 0 0,#7c3aed20,transparent 38%),radial-gradient(circle at 100% 100%,#c7ad7b14,transparent 40%),linear-gradient(135deg,#191622,#101018)}
+.aiEmployeeSubscriptions .serviceMarketplaceCard{border-color:#9b83d044}
+.aiEmployeePrice{display:grid;gap:4px;margin:12px 0 8px}
+.aiEmployeePrice strong{font:500 clamp(23px,2.4vw,30px) Unbounded;color:var(--gold);letter-spacing:-.04em}
+.aiEmployeePrice small{font-size:10px;color:var(--muted)}
+.aiEmployeeSubscriptions .serviceMarketplaceBuy{margin-top:auto}
 @media(max-width:850px){.serviceMarketplaceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.serviceMarketplace{padding:20px 15px;margin:28px 0 38px}.serviceMarketplaceHead{align-items:start;flex-direction:column;gap:14px}.serviceMarketplaceGrid{grid-template-columns:1fr}.serviceMarketplaceCard{padding:18px}.serviceMarketplaceCard>p{min-height:0}.serviceMarketplaceBuy .secondary{width:100%;justify-content:center}}
 
