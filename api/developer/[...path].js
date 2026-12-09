@@ -1,4 +1,4 @@
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 
 const json = (res, status, body) => {
   res.setHeader("Cache-Control", "no-store");
