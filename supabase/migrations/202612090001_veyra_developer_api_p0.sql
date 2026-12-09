@@ -51,17 +51,20 @@ as $
 declare active_key_count integer;
 begin
   -- Empty search_path prevents object shadowing inside this SECURITY DEFINER function.
-  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(new.owner_id::text,0));
-  select count(*)::integer into active_key_count from public.veyra_api_keys
-  where owner_id=new.owner_id and revoked_at is null and (expires_at is null or expires_at>pg_catalog.now());
-  if active_key_count>=5 then
-    raise exception 'ACTIVE_API_KEY_LIMIT_REACHED' using errcode='23514';
+  if new.revoked_at is null and (new.expires_at is null or new.expires_at>pg_catalog.now()) then
+    perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(new.owner_id::text,0));
+    select count(*)::integer into active_key_count from public.veyra_api_keys
+    where owner_id=new.owner_id and id<>new.id
+      and revoked_at is null and (expires_at is null or expires_at>pg_catalog.now());
+    if active_key_count>=5 then
+      raise exception 'ACTIVE_API_KEY_LIMIT_REACHED' using errcode='23514';
+    end if;
   end if;
   return new;
 end;
 $$;
 drop trigger if exists veyra_api_keys_active_limit on public.veyra_api_keys;
-create trigger veyra_api_keys_active_limit before insert on public.veyra_api_keys
+create trigger veyra_api_keys_active_limit before insert or update of owner_id, revoked_at, expires_at on public.veyra_api_keys
 for each row execute function public.enforce_veyra_api_key_active_limit();
 revoke all on function public.enforce_veyra_api_key_active_limit() from public,anon,authenticated;
 
