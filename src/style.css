@@ -585,3 +585,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .employeeComparePanel{margin:28px 0 42px;padding:24px;border:1px solid #b9a2df44;border-radius:18px;background:linear-gradient(145deg,#191522,#100f17);box-shadow:0 18px 55px #0004}
 .employeeCompareHead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}.employeeCompareHead h2{margin:8px 0;font:500 clamp(20px,3vw,29px) Unbounded,Arial;letter-spacing:-.04em}.employeeCompareHead h2 em{color:#d9c29a;font-style:normal}.employeeCompareHead p{margin:0;color:#a9a1b1;font-size:11px;line-height:1.55}.employeeCompareControls{display:grid;justify-items:end;gap:6px;flex-shrink:0}.employeeCompareControls>span{color:#d9c29a;font:10px "JetBrains Mono",monospace}.employeeCompareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.employeeCompareCard{min-width:0;padding:16px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff06}.employeeCompareCardTop{display:flex;align-items:center;justify-content:space-between;color:#d9c29a;font-size:8px;letter-spacing:.13em;text-transform:uppercase}.employeeCompareCardTop button{display:grid;place-items:center;width:27px;height:27px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff08;color:#c8bfd1;cursor:pointer}.employeeCompareCard h3{margin:12px 0 4px;color:#f4edf6;font:500 21px Unbounded,Arial}.employeeCompareCard>b{color:#c8bdd5;font-size:10px}.employeeCompareCard dl{display:grid;gap:11px;margin:17px 0}.employeeCompareCard dl>div{display:grid;gap:4px;padding-top:9px;border-top:1px solid #ffffff12}.employeeCompareCard dt{color:#d9c29a;font-size:8px;letter-spacing:.1em;text-transform:uppercase}.employeeCompareCard dd{margin:0;color:#d4ceda;font-size:10px;line-height:1.55}.employeeCompareCard>.secondary{min-height:36px;font-size:9px}
 @media(max-width:600px){.employeeComparePanel{margin:22px 0 34px;padding:15px}.employeeCompareHead{align-items:flex-start;flex-direction:column}.employeeCompareControls{display:flex;align-items:center;justify-items:initial;width:100%;justify-content:space-between}.employeeCompareGrid{grid-template-columns:1fr}.employeeCompareCard{padding:14px}}
+
+
+/* VEYRA x Vera AI Solutions — two clear ways to work */
+.servicesPage{padding-bottom:72px}
+.servicesBridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:42px 0}
+.servicesBridgeCard{position:relative;display:flex;flex-direction:column;min-width:0;min-height:100%;padding:clamp(20px,3vw,34px);overflow:hidden;border:1px solid #d9c29a30;border-radius:20px;background:linear-gradient(145deg,#191622,#100f17 72%);box-shadow:0 20px 60px #0004}
+.servicesBridgeCard:after{content:"";position:absolute;right:-100px;top:-115px;width:260px;height:260px;border:1px solid #d9c29a20;border-radius:50%;box-shadow:0 0 0 24px #d9c29a08,0 0 0 52px #8b7bd808;pointer-events:none}
+.servicesBridgeStudio{border-color:#8b7bd855;background:linear-gradient(145deg,#211a30,#100f18 72%)}
+.servicesBridgeTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.servicesBridgeMark{display:grid;place-items:center;width:44px;height:44px;border:1px solid #d9c29a66;border-radius:13px;background:#d9c29a12;color:#e8d2a9;font:italic 24px Georgia,serif}
+.servicesBridgeStudio .servicesBridgeMark{border-color:#b9a2df88;background:#8b7bd822;color:#d9c8f4;font:600 14px Unbounded,Arial}
+.servicesBridgeCard h2{position:relative;margin:28px 0 8px;font:500 clamp(25px,3vw,36px) Unbounded,Arial;letter-spacing:-.05em}
+.servicesBridgeLead{position:relative;margin:0 0 12px;color:#e6d3b3;font-size:15px;font-weight:600;line-height:1.45}
+.servicesBridgeCard>p:not(.servicesBridgeLead){position:relative;color:#aaa2b2;font-size:12px;line-height:1.75}
+.servicesBridgeCard ul{position:relative;display:grid;gap:11px;margin:18px 0 26px;padding:0;list-style:none}
+.servicesBridgeCard li{display:flex;align-items:flex-start;gap:10px;color:#e1d9e8;font-size:11px;line-height:1.5}
+.servicesBridgeCard li:before{content:"✦";color:#d9c29a}
+.servicesBridgeStudio li:before{color:#b9a2df}
+.servicesBridgeCard>.primary{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;align-self:flex-start;margin-top:auto;text-decoration:none}
+.servicesBridgeNote{position:relative;margin-top:12px;color:#91899b;font-size:9px;line-height:1.5}
+.servicesProcess{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;padding:30px 0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18}
+.servicesProcess h2{margin:12px 0;font:500 clamp(22px,3vw,31px) Unbounded,Arial;letter-spacing:-.04em}
+.servicesProcess h2 em{color:#d9c29a;font-style:normal}
+.servicesProcessSteps{display:grid;gap:15px}
+.servicesProcessSteps>div{display:flex;gap:15px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #ffffff12}
+.servicesProcessSteps>div>b{color:#d9c29a;font:11px "JetBrains Mono",monospace}
+.servicesProcessSteps>div>span{display:grid;gap:5px}
+.servicesProcessSteps strong{color:#eee6f0;font-size:12px}
+.servicesProcessSteps small{color:#a49aaa;font-size:10px;line-height:1.5}
+.servicesContact{margin-top:30px}
+.servicesContact .secondary{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+@media(max-width:720px){.servicesBridge{grid-template-columns:1fr;margin:28px 0}.servicesBridgeCard{padding:22px;min-height:0}.servicesProcess{grid-template-columns:1fr;gap:12px}.servicesContact{align-items:flex-start;flex-direction:column}}
