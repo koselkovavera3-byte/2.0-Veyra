@@ -560,3 +560,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .viPanel{position:absolute;right:0;bottom:66px;width:min(360px,calc(100vw - 28px));overflow:hidden;border:1px solid #d9c29a55;border-radius:20px;background:#11101a;color:#f4eee5;box-shadow:0 24px 80px #000b}
 .viHead{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #ffffff16;background:linear-gradient(110deg,#282039,#15131e)}.viAvatar{width:38px;height:38px;flex:0 0 auto}.viHead>div:nth-child(2){display:grid;gap:4px;flex:1}.viHead b{font-size:12px}.viHead small{font-size:10px;color:#b9ad9e}.viHead>button{border:0;background:none;color:#d9cdbd;cursor:pointer}.viBody{padding:14px}.viIntro{margin:0 0 10px;font-size:12px;line-height:1.55;color:#d9cdbd}.viReply{padding:11px 12px;border:1px solid #8b7bd844;border-radius:12px;background:#8b7bd812;font-size:12px;line-height:1.55}.viQuick{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.viQuick button{min-height:38px;padding:8px;border:1px solid #d9c29a30;border-radius:10px;background:#ffffff08;color:#eee3d4;font-size:10px;text-align:left;cursor:pointer}.viQuick button:hover{border-color:#d9c29a99;background:#d9c29a12}.viAsk{display:flex;gap:7px}.viAsk input{min-width:0;flex:1;padding:11px;border:1px solid #ffffff25;border-radius:10px;background:#090911;color:#fff;font-size:12px}.viAsk button{width:40px;border:0;border-radius:10px;background:#d9c29a;color:#17131d;cursor:pointer}.viDisclaimer{display:block;margin-top:10px;color:#938a9c;font-size:9px;line-height:1.5}
 @media(max-width:620px){.viWidget{right:12px;bottom:12px}.viPanel{bottom:62px}.viLauncher{padding-right:12px}}
+
+
+/* VI contextual walkthrough */
+.viGuideToggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:9px;padding:10px 11px;border:1px solid #b9a2df55;border-radius:10px;background:linear-gradient(100deg,#8b7bd817,#d9c29a0b);color:#e8d8ba;font-size:11px;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.viGuideToggle:hover{border-color:#d9c29a99;background:#d9c29a12}
+.viGuideToggle span{font-size:16px;line-height:1}
+.viGuideSteps{display:grid;gap:8px;margin:9px 0 2px;padding:11px;list-style:none;border:1px solid #ffffff16;border-radius:11px;background:#ffffff05}
+.viGuideSteps li{display:flex;align-items:flex-start;gap:9px;color:#d9d0c4;font-size:10px;line-height:1.55}
+.viGuideSteps li b{display:grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border:1px solid #d9c29a66;border-radius:50%;color:#e7d2a9;font:500 10px "JetBrains Mono",monospace}
+@media(prefers-reduced-motion:reduce){.viGuideToggle{transition:none}}
