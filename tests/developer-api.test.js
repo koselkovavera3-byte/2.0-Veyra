@@ -480,3 +480,40 @@ test("admin inbox archives only the explicitly confirmed inquiry UUID", async ()
   assert.equal(deleteUrl.searchParams.get("id"), "eq." + targetId);
   assert.equal(deleteUrl.searchParams.get("deleted_at"), "is.null");
 });
+
+
+test("admin inbox archive view filters only archived records", async () => {
+  configureAdmin();
+  let query = null;
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+    query = url.searchParams;
+    return new Response(JSON.stringify([]), { status: 200 });
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler({ ...adminRequest(), url: "/api/admin/inquiries?archived=true" }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(query.get("deleted_at"), "not.is.null");
+});
+
+test("admin can restore an archived inquiry without changing its status", async () => {
+  configureAdmin();
+  const targetId = "55555555-5555-4555-8555-555555555555";
+  let updateUrl = null;
+  let updateBody = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") return new Response(JSON.stringify({ id: "11111111-1111-4111-8111-111111111111" }), { status: 200 });
+    updateUrl = url;
+    updateBody = JSON.parse(init.body);
+    return new Response(JSON.stringify([{ id: targetId, status: "done" }]), { status: 200 });
+  };
+  const res = responseRecorder();
+  await adminInquiryHandler(adminRequest("PATCH", { id: targetId, action: "restore" }), res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.restored, true);
+  assert.deepEqual(updateBody, { deleted_at: null });
+  assert.equal(updateUrl.searchParams.get("id"), "eq." + targetId);
+  assert.equal(updateUrl.searchParams.get("deleted_at"), "not.is.null");
+});
