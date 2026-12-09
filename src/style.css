@@ -1062,6 +1062,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .aiEmployeePrice strong{font:500 clamp(23px,2.4vw,30px) Unbounded;color:var(--gold);letter-spacing:-.04em}
 .aiEmployeePrice small{font-size:10px;color:var(--muted)}
 .aiEmployeeSubscriptions .serviceMarketplaceBuy{margin-top:auto}
+.profileSubscriptionChoice{margin:28px 0;padding:22px;border:1px solid #9b83d044;border-radius:18px;background:linear-gradient(135deg,#7c3aed12,transparent 65%)}
+.profileSubscriptionChoice h2{margin:8px 0;font-size:clamp(20px,3vw,28px)}
+.profileSubscriptionChoice>div:first-child p{color:var(--muted);font-size:12px;line-height:1.6}
+.profileSubscriptionTerms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.profileSubscriptionTerms button{display:grid;gap:7px;justify-items:start;text-align:left;min-height:94px}
+.profileSubscriptionTerms button span{font-size:11px;color:var(--muted)}
+.profileSubscriptionTerms button strong{font:500 17px Unbounded;color:var(--gold)}
+.profileSubscriptionTerms button small{display:flex;align-items:center;gap:5px;font-size:10px}
+@media(max-width:620px){.profileSubscriptionChoice{padding:16px}.profileSubscriptionTerms{grid-template-columns:1fr}.profileSubscriptionTerms button{min-height:0;grid-template-columns:1fr auto;align-items:center}.profileSubscriptionTerms button small{grid-column:1/-1}}
 @media(max-width:850px){.serviceMarketplaceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.serviceMarketplace{padding:20px 15px;margin:28px 0 38px}.serviceMarketplaceHead{align-items:start;flex-direction:column;gap:14px}.serviceMarketplaceGrid{grid-template-columns:1fr}.serviceMarketplaceCard{padding:18px}.serviceMarketplaceCard>p{min-height:0}.serviceMarketplaceBuy .secondary{width:100%;justify-content:center}}
 
