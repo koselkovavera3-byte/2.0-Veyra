@@ -2,6 +2,10 @@
 
 Новая версия сайта на React + Vite + TypeScript. Старый репозиторий `VEYRA` не изменяется.
 
+## Технические документы
+
+- [Карта интеграции API](docs/VEYRA_API_INTEGRATION_AUDIT.md)
+
 ## Запуск локально
 ```bash
 npm install
