@@ -44,7 +44,8 @@ export default async function handler(req, res) {
   if (contact.length < 3 || contact.length > 200) return json(res, 400, { error: "INVALID_CONTACT" });
   if (task.length < 5 || task.length > 3000) return json(res, 400, { error: "INVALID_TASK" });
 
-  // Vercel supplies x-real-ip. Do not trust client-controlled x-forwarded-for as a fallback.\n  const ip = req.headers["x-real-ip"];
+  // Vercel supplies x-real-ip. Do not trust client-controlled x-forwarded-for as a fallback.
+  const ip = req.headers["x-real-ip"];
   if (!ip || ip.length > 128) return json(res, 503, { error: "CLIENT_ADDRESS_UNAVAILABLE" });
   const ipHash = createHmac("sha256", rateSalt).update(ip).digest("hex");
 
