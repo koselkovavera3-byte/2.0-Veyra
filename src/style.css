@@ -617,3 +617,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .servicesContact{margin-top:30px}
 .servicesContact .secondary{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 @media(max-width:720px){.servicesBridge{grid-template-columns:1fr;margin:28px 0}.servicesBridgeCard{padding:22px;min-height:0}.servicesProcess{grid-template-columns:1fr;gap:12px}.servicesContact{align-items:flex-start;flex-direction:column}}
+
+
+/* Homepage bridge to Vera AI Solutions */
+.studioBridgeHome{padding-top:10px;padding-bottom:24px}
+.studioBridgeHomeInner{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:30px;align-items:center;overflow:hidden;padding:clamp(24px,4vw,46px);border:1px solid #8b7bd855;border-radius:22px;background:radial-gradient(ellipse at 85% 15%,#8b7bd820,transparent 42%),linear-gradient(115deg,#1b1726,#100f18 70%);box-shadow:0 22px 65px #0005}
+.studioBridgeHomeCopy{position:relative;z-index:1;max-width:680px}
+.studioBridgeHomeCopy h2{margin:15px 0;font:500 clamp(24px,3.8vw,40px) Unbounded,Arial;letter-spacing:-.05em;line-height:1.2}
+.studioBridgeHomeCopy h2 em{color:#d9c29a;font-style:normal}
+.studioBridgeHomeCopy>p{max-width:600px;color:#b5acbd;font-size:12px;line-height:1.8}
+.studioBridgeHomeActions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:24px}
+.studioBridgeHomeActions .primary{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.studioBridgeHomeActions .textlink{display:inline-flex;align-items:center;gap:7px}
+.studioBridgeHomeAside{position:relative;display:grid;justify-items:start;gap:12px;min-height:190px;align-content:center;padding:24px;border-left:1px solid #ffffff1c}
+.studioBridgeMonogram{display:grid;place-items:center;width:68px;height:68px;border:1px solid #b9a2df88;border-radius:20px;background:linear-gradient(145deg,#8b7bd82b,#d9c29a12);color:#e4d4f7;font:600 22px Unbounded,Arial;box-shadow:0 0 42px #8b7bd822}
+.studioBridgeHomeAside small{color:#b9a2df;font:9px "JetBrains Mono",monospace;letter-spacing:.13em}
+.studioBridgeHomeAside strong{color:#f0e9f4;font-size:13px;line-height:1.6}
+.studioBridgeHomeAside>span:last-child{color:#8e8798;font:8px "JetBrains Mono",monospace;letter-spacing:.08em}
+@media(max-width:700px){.studioBridgeHomeInner{grid-template-columns:1fr;gap:22px;padding:22px}.studioBridgeHomeAside{grid-template-columns:58px 1fr;column-gap:13px;min-height:0;padding:16px 0 0;border-left:0;border-top:1px solid #ffffff1c}.studioBridgeMonogram{grid-row:span 3;width:54px;height:54px;border-radius:15px;font-size:18px}.studioBridgeHomeAside strong{font-size:11px}}
