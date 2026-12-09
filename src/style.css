@@ -1283,3 +1283,7 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .salesDeskFoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 4px;color:#9e94a9;font:9px ui-monospace,monospace;letter-spacing:.04em}
 @media(max-width:720px){.salesDeskIntro{grid-template-columns:1fr;gap:16px}.salesDeskMetric{justify-items:start;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;padding:12px 15px}.salesDeskMetric small{grid-column:1/-1}.salesDeskMetric strong{font-size:31px}.salesDeskMetric i{grid-column:2}.salesDeskLayout{grid-template-columns:1fr}.salesDeskList{border-right:0;border-bottom:1px solid #ffffff12}.salesDeskRequest{grid-template-columns:1fr 1fr;align-items:center}.salesDeskRequestTop{grid-column:1/-1}.salesDeskRequest>strong{grid-column:1}.salesDeskRequest>span{grid-column:2;grid-row:2;text-align:right}.salesDeskRequest>i{grid-column:1/-1}.salesDeskDetail{padding:17px}.salesDeskFoot{font-size:8px}}
 @media(max-width:420px){.salesDeskPills{gap:6px}.salesDeskPills span{font-size:8px;padding:7px 8px}.salesDeskFlow{gap:3px}.salesDeskFlowStep{padding:8px 5px}.salesDeskFlowStep span{font-size:8px}.salesDeskDraft>div span{margin-left:0;width:100%}.salesDeskRequest{padding:11px}}
+
+
+/* Quiet anti-bot honeypot: invisible to people, still present for basic form bots. */
+.inquiryHoneypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
