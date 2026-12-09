@@ -401,3 +401,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .solutionsFoot .eyebrow{grid-column:1/-1}
 .solutionsFoot p{margin:0;color:var(--muted);font-size:10px;line-height:1.8}
 @media(max-width:680px){.solutionsIntro{grid-template-columns:1fr}.solutionsIntroStat{grid-template-columns:auto 1fr;border-left:0;border-top:1px solid #d9c29a4a;padding:15px 0 0}.solutionsIntroStat strong{grid-row:span 2;font-size:36px}.solutionsGrid{grid-template-columns:1fr}.solutionsFoot{grid-template-columns:1fr}.solutionsFoot .eyebrow{grid-column:auto}}
+
+
+/* Expandable business blueprint workflow details */
+.solutionDetailsToggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:2px 0 12px;padding:11px 12px;border:1px solid #d9c29a45;border-radius:9px;background:#ffffff04;color:#e5d1a9;font:inherit;font-size:10px;cursor:pointer;transition:background .2s,border-color .2s}
+.solutionDetailsToggle:hover{background:#d9c29a12;border-color:#d9c29a88}
+.solutionDetails{margin:0 0 15px;padding:16px;border:1px solid #d9c29a38;border-radius:12px;background:linear-gradient(145deg,#211c2b,#121018)}
+.solutionDetails h4{margin:13px 0 10px;font:500 12px Unbounded;color:#eadbbd}
+.solutionDetailRoles{display:grid;gap:8px}
+.solutionDetailRoles article{padding:10px;border:1px solid #ffffff17;border-radius:8px;background:#ffffff04}
+.solutionDetailRoles article>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.solutionDetailRoles strong{font-size:10px}.solutionDetailRoles article>div small{font-size:9px;color:#d9c29a;text-align:right}
+.solutionDetailRoles p{margin:7px 0;color:#d5cbbb;font-size:9px;line-height:1.7}
+.solutionDetailRoles .solutionExample{display:block;color:var(--muted);font-size:9px;line-height:1.7}
+.solutionDetails ol{display:grid;gap:8px;padding-left:19px;color:#dfd3bf;font-size:10px;line-height:1.7}
+.solutionDetails li{padding-left:3px}
+.solutionDetailsNote{margin:12px 0 0;padding-top:10px;border-top:1px solid #ffffff18;color:var(--muted);font-size:9px;line-height:1.8}
