@@ -524,3 +524,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .employeeExample>*{position:relative}
 @media(max-width:720px){.employeeCompetencies>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.employeeCompetencies>div{grid-template-columns:1fr}.employeeCompetencies>div>span{padding:10px 12px}}
+
+
+/* Compact skill signatures on employee cards */
+.employeeSkillTags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px;min-width:0}
+.employeeSkillTags span{display:inline-flex;align-items:center;max-width:100%;padding:5px 8px;border:1px solid #d9c29a2b;border-radius:99px;background:linear-gradient(110deg,#d9c29a0c,#8b7bd80d);color:#e4d7c4;font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+.employeeCardVip .employeeSkillTags span{border-color:#d9c29a55;background:#d9c29a12;color:#f0dfc0}
+@media(max-width:620px){.employeeSkillTags{gap:4px;margin:7px 0 1px}.employeeSkillTags span{padding:4px 6px;font-size:8px}}
+@media(max-width:380px){.employeeSkillTags span:nth-child(2){display:none}}
