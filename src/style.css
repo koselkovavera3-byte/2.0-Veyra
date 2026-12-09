@@ -117,3 +117,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(min-width:621px){.employeeCard{min-height:100%}.employeeCardMain{flex:1}.employeeCardMain .employeeInfo{height:100%}}
 @media(max-width:620px){.employeeInfo .employeeSummary{-webkit-line-clamp:2;font-size:9px}.employeeDeliverables{margin-top:10px}.employeeDeliverables i{font-size:8px}.employeeOpenHint{margin-top:10px;font-size:8px!important}}
 @media(max-width:390px){.employeeInfo .employeeSummary{font-size:8px}.employeeDeliverables i{font-size:7px}.employeeOpenHint{font-size:7px!important}}
+
+/* Compact result counts in marketplace category filters */
+.catalogControls .chips button{display:inline-flex;align-items:center;gap:7px}
+.catalogControls .chips button small{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#ffffff12;color:#b9b1c2;font-size:8px;line-height:1}
+.catalogControls .chips button.chosen small{background:#17131b20;color:#17131b}
+@media(max-width:620px){.catalogControls .chips button{min-height:34px}.catalogControls .chips button small{min-width:15px;height:15px}}
