@@ -785,3 +785,60 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .skipLink:focus{transform:translateY(0);outline:2px solid #dfc79b;outline-offset:3px}
 #main-content{scroll-margin-top:90px}
 .menubtn:focus-visible{outline:2px solid #dfc79b;outline-offset:4px}
+
+
+/* Marketplace visual direction — aligned with the supplied VEYRA reference */
+.catalogTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin:34px 0 16px}
+.catalogTools .search{min-height:58px;border:1px solid #ffffff20;border-radius:18px;background:#17151f;padding:0 18px}
+.catalogTools .search input{font-size:14px}
+.catalogTools .search input::placeholder{color:#898294}
+.catalogTools .resultCount{font-size:12px;white-space:nowrap}
+.catalogControls{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 24px}
+.catalogControls .chips{flex:1;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.catalogControls .chips button{white-space:nowrap;border-radius:14px;padding:10px 13px;background:#17151f}
+.catalogControls .chips button.chosen{background:linear-gradient(110deg,#e3cda9,#bba6ee);color:#17131b;border-color:transparent}
+.sortControl{display:grid;gap:6px;color:#a49baa;font-size:10px;white-space:nowrap}
+.sortControl select{min-height:42px;padding:0 30px 0 12px;border:1px solid #ffffff20;border-radius:12px;background:#17151f;color:#eee8f3;font:inherit}
+.employeeGrid{gap:16px}
+.employeeCard{border:1px solid #ffffff20;border-radius:26px;background:linear-gradient(145deg,#191622,#101018);overflow:hidden;box-shadow:0 12px 35px #0003}
+.employeeCard:hover{border-color:#cdb58c88;transform:translateY(-3px)}
+.employeeCardMain{display:block;width:100%;padding:0;text-align:left;background:transparent;border:0;color:inherit}
+.portrait{height:clamp(170px,24vw,300px);border-radius:0;background:radial-gradient(ellipse at 50% 35%,#594775 0%,#282137 48%,#15131c 82%);overflow:hidden}
+.portraitOrbOne{width:75%;height:75%;left:12%;top:12%;background:radial-gradient(circle,#9b82c94d,transparent 70%)}
+.portraitOrbTwo{width:60%;height:75%;right:-18%;bottom:-35%;background:radial-gradient(circle,#d9c29a26,transparent 68%)}
+.portraitMonogram,.portraitFallback{font:500 78px Unbounded;color:#e8d8ba55}
+.portraitRoleMark{position:absolute;left:18px;bottom:15px;color:#e4d4b8;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.vip{left:16px;top:15px;padding:7px 12px;border:1px solid #d8bd8b88;border-radius:30px;background:#17131b;color:#e5ca9b;font-size:8px;letter-spacing:.16em}
+.employeeInfo{padding:20px 19px 18px}
+.employeeInfo>span:first-child{color:#83d6c3;font-size:10px;font-weight:700;letter-spacing:.16em}
+.employeeInfo h3{font:600 clamp(14px,1.35vw,19px)/1.4 'DM Sans',sans-serif;margin:12px 0 4px;color:#f5f0fa}
+.employeeInfo>b{display:block;font-size:14px;line-height:1.45;color:#f5f0fa}
+.employeeInfo>small{display:none}
+.employeeSummary{margin:14px 0 0;color:#a49baa;font-size:12px;line-height:1.75}
+.employeeSkillTags,.employeeDeliverables,.employeeOpenHint{display:none}
+.cardTeamAction,.cardCompareAction{margin:0 14px 10px;width:calc(100% - 28px);min-height:38px;border:1px solid #cdb58c55;border-radius:12px;background:#ffffff05;color:#d9c29a;font-size:10px}
+.cardCompareAction{margin-bottom:14px;border-color:#ffffff20;color:#b9b1c2}
+.employeeCardVip{border-color:#cdb58c66;background:radial-gradient(circle at 50% 0,#71569b24,transparent 48%),linear-gradient(145deg,#201a2a,#111018)}
+.employeeCardVip .portrait{background:radial-gradient(ellipse at 50% 30%,#715b72 0%,#302638 50%,#17131d 85%)}
+.employeeComparePanel{margin-top:42px}
+@media(max-width:850px){.employeeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .catalogTools{grid-template-columns:1fr;gap:12px;margin:26px 0 14px}
+ .catalogTools .search{min-height:56px}
+ .catalogTools .resultCount{padding-left:6px}
+ .catalogControls{display:block;margin-bottom:18px}
+ .catalogControls .chips{margin-bottom:8px}
+ .sortControl{width:100%;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ .sortControl select{width:100%;min-height:48px}
+ .employeeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .employeeCard{border-radius:22px}
+ .portrait{height:clamp(150px,42vw,220px)}
+ .employeeInfo{padding:14px 12px 15px}
+ .employeeInfo h3{font-size:14px;margin:9px 0 4px}
+ .employeeInfo>b{font-size:11px}
+ .employeeSummary{font-size:10px;line-height:1.65;margin-top:10px}
+ .vip{left:10px;top:10px;padding:6px 9px}
+ .portraitRoleMark{left:12px;bottom:10px;font-size:8px}
+ .cardTeamAction,.cardCompareAction{width:calc(100% - 20px);margin:0 10px 8px;min-height:34px;font-size:9px}
+ .cardCompareAction{margin-bottom:11px}
+}
