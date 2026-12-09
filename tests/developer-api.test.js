@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import handler from "../api/developer/[...path].js";
+import inquiryHandler from "../api/inquiries.js";
 
 function responseRecorder() {
   return {
@@ -18,7 +19,7 @@ const originalFetch = globalThis.fetch;
 const originalEnv = { ...process.env };
 test.afterEach(() => {
   globalThis.fetch = originalFetch;
-  for (const key of ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY"]) {
+  for (const key of ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "VEYRA_INQUIRIES_ENABLED", "VEYRA_INQUIRY_RATE_SALT"]) {
     if (originalEnv[key] === undefined) delete process.env[key];
     else process.env[key] = originalEnv[key];
   }
@@ -269,4 +270,80 @@ test("developer API maps non-auth Supabase 5xx failures to service unavailable",
   }, res);
   assert.equal(res.statusCode, 503);
   assert.equal(res.body.error, "AUTH_SERVICE_UNAVAILABLE");
+});
+
+
+function inquiryRequest(body = {}) {
+  return {
+    method: "POST",
+    url: "/api/inquiries",
+    headers: { host: "veyra.test", origin: "https://veyra.test", "x-real-ip": "203.0.113.10" },
+    body: {
+      format: "Пакеты услуг VEYRA",
+      name: "Тест",
+      contact: "test@example.com",
+      task: "Нужен сайт для бизнеса",
+      consent: true,
+      ...body,
+    },
+  };
+}
+
+test("public inquiry endpoint fails closed until explicitly enabled", async () => {
+  delete process.env.VEYRA_INQUIRIES_ENABLED;
+  const res = responseRecorder();
+  await inquiryHandler(inquiryRequest(), res);
+  assert.equal(res.statusCode, 503);
+  assert.equal(res.body.error, "INQUIRIES_NOT_CONFIGURED");
+});
+
+test("public inquiry endpoint rejects missing consent and invalid input", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  const noConsent = responseRecorder();
+  await inquiryHandler(inquiryRequest({ consent: false }), noConsent);
+  assert.equal(noConsent.statusCode, 400);
+  assert.equal(noConsent.body.error, "CONSENT_REQUIRED");
+  const badContact = responseRecorder();
+  await inquiryHandler(inquiryRequest({ contact: "x" }), badContact);
+  assert.equal(badContact.statusCode, 400);
+  assert.equal(badContact.body.error, "INVALID_CONTACT");
+});
+
+test("public inquiry endpoint stores only validated data and sends an HMAC IP fingerprint", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  let requestUrl = null;
+  let inserted = null;
+  globalThis.fetch = async (input, init = {}) => {
+    requestUrl = new URL(String(input));
+    inserted = JSON.parse(init.body);
+    return new Response(JSON.stringify("55555555-5555-4555-8555-555555555555"), { status: 200 });
+  };
+  const res = responseRecorder();
+  await inquiryHandler(inquiryRequest(), res);
+  assert.equal(res.statusCode, 201);
+  assert.equal(res.body.ok, true);
+  assert.equal(requestUrl.pathname, "/rest/v1/rpc/veyra_submit_inquiry");
+  assert.equal(inserted.p_contact, "test@example.com");
+  assert.equal(inserted.p_task, "Нужен сайт для бизнеса");
+  assert.equal(inserted.p_ip_hash.length, 64);
+  assert.equal(inserted.p_ip_hash.includes("203.0.113.10"), false);
+});
+
+test("public inquiry endpoint rejects cross-origin requests", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  const res = responseRecorder();
+  const req = inquiryRequest();
+  req.headers.origin = "https://attacker.example";
+  await inquiryHandler(req, res);
+  assert.equal(res.statusCode, 403);
+  assert.equal(res.body.error, "ORIGIN_NOT_ALLOWED");
 });
