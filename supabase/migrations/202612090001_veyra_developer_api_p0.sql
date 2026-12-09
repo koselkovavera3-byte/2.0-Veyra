@@ -6,7 +6,8 @@ create table if not exists public.veyra_workspaces (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null unique references auth.users(id) on delete cascade,
   name text not null default 'Моё пространство',
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  unique(id, owner_id)
 );
 
 create or replace function public.veyra_create_workspace_for_user()
@@ -27,8 +28,10 @@ revoke all on function public.veyra_create_workspace_for_user() from public, ano
 
 create table if not exists public.veyra_api_keys (
   id uuid primary key default gen_random_uuid(),
-  workspace_id uuid not null references public.veyra_workspaces(id) on delete cascade,
+  workspace_id uuid not null,
   owner_id uuid not null references auth.users(id) on delete cascade,
+  foreign key(workspace_id, owner_id)
+    references public.veyra_workspaces(id, owner_id) on delete cascade,
   label text not null check(char_length(label) between 1 and 80),
   key_prefix text not null check(key_prefix ~ '^vyr_[A-Za-z0-9]{8}$'),
   key_hash char(64) not null unique check(key_hash ~ '^[a-f0-9]{64}$'),
