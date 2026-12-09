@@ -18,7 +18,7 @@
 <article class="card"><div class="num">02 / REQUESTS</div><h3>Выполнение запросов</h3><p>Единый endpoint для текстовой AI-задачи. В P0 поддерживается только scope <code>requests:run</code>.</p></article>
 <article class="card"><div class="num">03 / TRACE</div><h3>История и трассировка</h3><p>Метаданные использования и trace ID. Текст пользовательского запроса не должен попадать в журнал usage.</p></article></div></section>
 <section class="section" id="quickstart"><div class="sectionhead"><div class="eyebrow">QUICK START</div><h2>Как будет выглядеть запрос</h2><p>Пример ниже — документация интерфейса API, а не работающий ключ. Сначала владелец аккаунта должен получить ключ через подключённый кабинет.</p></div>
-<div class="code"><div class="codehead"><span>HTTP · POST /api/v1/requests/run</span><button class="copy" data-copy="curl">Копировать</button></div><pre id="curl">curl -X POST https://YOUR_VEYRA_DOMAIN/api/v1/requests/run \
+<div class="code"><div class="codehead"><span>HTTP · POST /api/v1/requests/run</span><button type="button" class="copy" data-copy="curl">Копировать</button></div><pre id="curl">curl -X POST https://YOUR_VEYRA_DOMAIN/api/v1/requests/run \
   -H "Authorization: Bearer vyr_YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
