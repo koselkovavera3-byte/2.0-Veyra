@@ -243,3 +243,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .cardTeamAction.added{background:#8b7bd81a;color:#d8caff}
 .cardTeamAction:disabled{opacity:.55;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){.employeeCard,.employeeCard:before,.cardTeamAction{transition:none}.employeeCard:hover{transform:none}}
+
+
+/* VIP private-office showcase: clearer role preview and selection state */
+.vipShowcase{position:relative}
+.vipShowcase:before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:linear-gradient(90deg,transparent,#d9c29a55,transparent)}
+.vipTeamCard{position:relative;min-height:154px;grid-template-columns:112px minmax(0,1fr);background:radial-gradient(ellipse at 0 0,#c7ad7b17,transparent 58%),linear-gradient(135deg,#211b2a,#111018 72%);box-shadow:0 12px 32px #0003}
+.vipTeamCard:focus-visible{outline:2px solid #e5cc98;outline-offset:3px}
+.vipTeamCardSelected{border-color:#e4c990;background:radial-gradient(ellipse at 0 0,#c7ad7b2b,transparent 62%),linear-gradient(135deg,#292132,#14111a);box-shadow:0 0 0 1px #d9c29a24,0 15px 38px #0005}
+.vipTeamTask{color:#d8c29a!important;font-size:9px!important;line-height:1.55!important}
+.vipSelectedStamp{position:absolute;left:7px;right:7px;bottom:7px;padding:6px 5px;border:1px solid #d9c29a99;border-radius:6px;background:#100e18eF;color:#f0d7a4;font-size:7px;letter-spacing:.13em;text-align:center}
+.vipTeamInfo i{justify-content:space-between;padding-top:8px;border-top:1px solid #d9c29a24}
+.vipTeamCard:hover .vipTeamInfo i{color:#f3d9a5}
+@media(max-width:620px){.vipTeamCard{min-height:140px}.vipTeamTask{font-size:8px!important}}
