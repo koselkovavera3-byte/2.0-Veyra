@@ -661,3 +661,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .inquiryForm>small{color:#948a9f;font-size:10px;line-height:1.6}
 @media(max-width:760px){.inquirySection{grid-template-columns:1fr;gap:22px;margin:38px 0;padding:22px}.inquiryIntro p{max-width:none}}
 @media(max-width:480px){.inquiryTwo{grid-template-columns:1fr}}
+
+
+/* Saved inquiry confirmation and cabinet history */
+.inquirySuccess{display:grid;gap:8px;padding:15px;border:1px solid #8cc9a744;border-radius:12px;background:#8cc9a710}
+.inquirySuccess strong{display:flex;align-items:center;gap:8px;color:#bce6c8;font-size:12px}
+.inquirySuccess>span{color:#aaa0b5;font-size:10px}
+.inquirySuccess .secondary{justify-self:start;text-decoration:none}
+.inquirySuccess .textlink{justify-self:start}
+.inquiryHistory .cabOrderItem p{max-width:680px;margin:8px 0 0;color:#b9b1c2;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.inquiryHistory .cabOrderActions{align-items:flex-start}
+.inquiryHistory .cabOrderActions a{font-size:10px;text-decoration:none;white-space:nowrap}
+@media(max-width:620px){.inquiryHistory .cabOrderItem{align-items:stretch}.inquiryHistory .cabOrderActions{justify-content:flex-start;flex-wrap:wrap}}
