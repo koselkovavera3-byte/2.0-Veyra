@@ -511,3 +511,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  .employeeSummary{display:none}
 }
 @media(prefers-reduced-motion:reduce){.employeeCard{transition:none}.employeeCard:hover{transform:none}}
+
+/* Employee profile competency strip */
+.employeeCompetencies{margin:22px 0 26px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.employeeCompetencies>.eyebrow{display:block;margin-bottom:13px}
+.employeeCompetencies>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.employeeCompetencies>div>span{display:flex;align-items:flex-start;gap:9px;min-width:0;padding:12px;border:1px solid #d9c29a24;border-radius:11px;background:linear-gradient(145deg,#d9c29a0b,#8b7bd80b);font-size:11px;line-height:1.5;color:#e8e1d8}
+.employeeCompetencies b{flex:0 0 auto;color:var(--gold);font:500 10px "JetBrains Mono",monospace}
+.employeeProfileOutputs article{min-width:0}
+.employeeExample{position:relative;overflow:hidden}
+.employeeExample:before{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border:1px solid #d9c29a20;border-radius:50%;box-shadow:0 0 0 18px #d9c29a08,0 0 0 38px #d9c29a05;pointer-events:none}
+.employeeExample>*{position:relative}
+@media(max-width:720px){.employeeCompetencies>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.employeeCompetencies>div{grid-template-columns:1fr}.employeeCompetencies>div>span{padding:10px 12px}}
