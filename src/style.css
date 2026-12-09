@@ -635,3 +635,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .studioBridgeHomeAside strong{color:#f0e9f4;font-size:13px;line-height:1.6}
 .studioBridgeHomeAside>span:last-child{color:#8e8798;font:8px "JetBrains Mono",monospace;letter-spacing:.08em}
 @media(max-width:700px){.studioBridgeHomeInner{grid-template-columns:1fr;gap:22px;padding:22px}.studioBridgeHomeAside{grid-template-columns:58px 1fr;column-gap:13px;min-height:0;padding:16px 0 0;border-left:0;border-top:1px solid #ffffff1c}.studioBridgeMonogram{grid-row:span 3;width:54px;height:54px;border-radius:15px;font-size:18px}.studioBridgeHomeAside strong{font-size:11px}}
+
+
+/* Cross-link to the custom corporate development studio */
+.top nav .navExternal{display:inline-flex;align-items:center;gap:4px;padding:0 2px;color:#d9c29a;font-size:11px;text-decoration:none;white-space:nowrap}
+.top nav .navExternal:hover{color:#f3e5c7}
+.mobileNav .navExternal{display:flex;align-items:center;gap:7px;padding:12px 0;border-top:1px solid #ffffff12;color:#d9c29a;font-size:12px;text-decoration:none}
+.viQuick>a{display:flex;align-items:center;justify-content:center;grid-column:1/-1;min-height:36px;padding:8px;border:1px solid #b9a2df55;border-radius:10px;background:#8b7bd814;color:#d9c8f4;font-size:10px;text-decoration:none}
+.viQuick>a:hover{border-color:#b9a2df;background:#8b7bd826}
