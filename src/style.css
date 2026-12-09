@@ -910,3 +910,47 @@ button:disabled{opacity:.45;cursor:not-allowed}
  .heroVeyra .proof{font-size:9px;gap:8px}
  .heroVeyra .proof span{padding-right:8px}
 }
+
+
+/* Cinematic VEYRA hero artwork — full Vera + VI scene */
+.heroVeyraArt{
+  position:relative;
+  height:auto;
+  min-height:0;
+  aspect-ratio:3 / 2;
+  align-self:center;
+  overflow:visible;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 58% 48%,#57207855,transparent 68%);
+}
+.heroVeyraArt .heroSceneImage{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 18px 38px #000b);
+}
+.heroVeyraArt .heroDevCard{z-index:3;right:-1%;top:48%}
+.heroVeyraArt .heroArtCaption{z-index:3}
+@media(max-width:850px){
+  .heroVeyra{grid-template-columns:minmax(0,1fr);gap:0;padding-top:30px}
+  .heroVeyraArt{
+    width:100%;
+    height:auto;
+    aspect-ratio:3 / 2;
+    margin:10px auto 0;
+    overflow:hidden;
+  }
+  .heroVeyraArt .heroSceneImage{object-fit:contain;object-position:center}
+  .heroVeyraArt .heroDevCard{display:none}
+  .heroVeyraArt .heroArtCaption{display:none}
+}
+@media(max-width:480px){
+  .heroVeyra{padding-top:22px}
+  .heroVeyraArt{width:calc(100% + 12px);margin:8px -6px 0;aspect-ratio:3 / 2}
+  .heroVeyraArt .heroSceneImage{object-fit:contain}
+}
