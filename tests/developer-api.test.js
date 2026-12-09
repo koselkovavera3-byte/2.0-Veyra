@@ -367,6 +367,38 @@ test("public inquiry endpoint rejects cross-origin requests", async () => {
   assert.equal(res.body.error, "ORIGIN_NOT_ALLOWED");
 });
 
+test("public inquiry endpoint rejects missing Origin before storage access", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("Storage must not be called"); };
+  const req = inquiryRequest();
+  delete req.headers.origin;
+  const res = responseRecorder();
+  await inquiryHandler(req, res);
+  assert.equal(res.statusCode, 403);
+  assert.equal(res.body.error, "ORIGIN_NOT_ALLOWED");
+  assert.equal(calls, 0);
+});
+
+test("public inquiry endpoint rejects missing Host and malformed Origin", async () => {
+  process.env.VEYRA_INQUIRIES_ENABLED = "true";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  process.env.VEYRA_INQUIRY_RATE_SALT = "test-rate-salt-that-is-long-enough-123456";
+  for (const header of ["host", "origin"]) {
+    const req = inquiryRequest();
+    if (header === "host") delete req.headers.host;
+    else req.headers.origin = "not-a-valid-origin";
+    const res = responseRecorder();
+    await inquiryHandler(req, res);
+    assert.equal(res.statusCode, 403);
+    assert.equal(res.body.error, "ORIGIN_NOT_ALLOWED");
+  }
+});
+
 
 function adminRequest(method = "GET", body) {
   return {
