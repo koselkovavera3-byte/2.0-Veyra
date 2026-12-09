@@ -738,3 +738,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Local multi-workspace switcher */
 .workspaceManager{display:grid;gap:12px;margin:18px 0;padding:15px;border:1px solid #8b7bd844;border-radius:13px;background:#8b7bd80b}.workspaceCurrent{display:flex;align-items:end;justify-content:space-between;gap:12px}.workspaceCurrent label{display:grid;gap:7px;flex:1;color:#d8d0df;font-size:10px}.workspaceCurrent select,.workspaceCreate input{width:100%;min-width:0;padding:12px;border:1px solid #ffffff20;border-radius:9px;background:#0b0a12;color:#f5f0f8;font:inherit;font-size:11px}.workspaceCurrent>span{color:#b9a2df;font:9px "JetBrains Mono",monospace;white-space:nowrap}.workspaceCreate{display:flex;gap:9px}.workspaceCreate input{flex:1}.workspaceCreate button{white-space:nowrap}@media(max-width:620px){.workspaceCurrent{align-items:stretch;flex-direction:column}.workspaceCreate{flex-direction:column}.workspaceCreate button{justify-content:center}}
+
+
+/* VEYRA finish pass — depth, motion, focus and responsive polish */
+:root{scroll-behavior:smooth;--gold:#dfc79b;--violet:#9b83df;--surface:#12101b;--surface-2:#191523}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 82% 4%,#3023472b,transparent 34%),radial-gradient(ellipse at 5% 34%,#29204420,transparent 30%),#090910}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,#000 0%,transparent 72%)}
+::selection{background:#9b83df66;color:#fff}
+:focus-visible{outline:2px solid #dfc79b!important;outline-offset:4px}
+.top{border-bottom-color:#dfc79b20;box-shadow:0 10px 40px #00000018}
+.brand{letter-spacing:-.06em;transition:opacity .2s}
+.brand:hover{opacity:.78}
+.top nav button,.mobileNav button{transition:color .2s}
+.top nav button:hover,.mobileNav button:hover{color:#f1d8aa}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;left:-18vw;top:8%;width:48vw;height:48vw;max-width:620px;max-height:620px;border-radius:50%;background:radial-gradient(circle,#7356a51a,transparent 68%);pointer-events:none}
+.hero h1{letter-spacing:-.065em}
+.hero h1 em,.pageTitle em,h2 em{background:linear-gradient(105deg,#f0dcb5 5%,#c4a8e8 58%,#e8d4aa 96%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.heroPanel{border-color:#dfc79b55;box-shadow:0 28px 90px #0009,0 0 70px #8b70c51a,inset 0 1px #ffffff12;backdrop-filter:blur(14px);animation:veyraPanelFloat 7s ease-in-out infinite}
+.halo{border-color:#c5a6e52b;box-shadow:0 0 90px #7857b51a;animation:veyraHalo 9s ease-in-out infinite}
+.floatTag{box-shadow:0 12px 40px #0008;backdrop-filter:blur(12px);animation:veyraTagFloat 6s ease-in-out infinite}
+.taskline{transition:background .2s,transform .2s}
+.taskline:hover{background:#ffffff0b;transform:translateX(4px)}
+.primary{box-shadow:0 8px 26px #d8bd8b18;transition:transform .2s,box-shadow .2s,background .2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px #d8bd8b35;background:#ead4ae}
+.secondary,.outline{transition:border-color .2s,background .2s,transform .2s}
+.secondary:hover,.outline:hover{border-color:#c6a9e77a;background:#ffffff08;transform:translateY(-1px)}
+.feature,.featuredEmployee,.vipTeamCard{transition:transform .25s,border-color .25s,box-shadow .25s}
+.feature:hover,.featuredEmployee:hover,.vipTeamCard:hover{transform:translateY(-4px);border-color:#c5a6e57a;box-shadow:0 18px 45px #0005,0 0 30px #8b70c512}
+.featuredPortrait,.vipTeamPortrait{isolation:isolate}
+.featuredPortrait:after,.vipTeamPortrait:after{content:"";position:absolute;inset:12% 12% 0;border-radius:50% 50% 18% 18%;background:linear-gradient(145deg,#8b7bd825,#dfc79b12);z-index:-1}
+.ticker{border-color:#dfc79b24;background:linear-gradient(90deg,#171321,#100f17,#171321)}
+.studioBridgeHomeInner,.finalCta,.solutionsIntro{box-shadow:0 24px 70px #0003}
+.section{position:relative}
+.footer{border-top:1px solid #dfc79b20}
+button:disabled{opacity:.45;cursor:not-allowed}
+@keyframes veyraPanelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes veyraTagFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(0)}}
+@keyframes veyraHalo{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.035);opacity:1}}
+@media(max-width:700px){.hero{padding-top:38px}.hero:before{left:-40vw;width:90vw;height:90vw}.heroArt{min-height:340px}.heroPanel{animation:none}.halo{width:min(330px,90vw);height:min(330px,90vw);animation:none}.floatTag{animation:none}.ticker{overflow:hidden;white-space:nowrap}.section{scroll-margin-top:82px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
