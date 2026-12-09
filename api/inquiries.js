@@ -32,7 +32,7 @@ export default async function handler(req, res) {
 
   const body = req.body && typeof req.body === "object" ? req.body : {};
   if (typeof body.website === "string" && body.website.trim()) {
-    return json(res, 202, { ok: true });
+    return json(res, 202, { ok: true, spam: true });
   }
   const format = typeof body.format === "string" ? body.format.trim() : "";
   const name = typeof body.name === "string" ? body.name.trim() : "";
