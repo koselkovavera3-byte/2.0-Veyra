@@ -1083,7 +1083,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .profileSubscriptionTerms button small{display:flex;align-items:center;gap:5px;font-size:10px}
 .profileSubscriptionTerms button ul{grid-column:1/-1;margin:4px 0 0;padding-left:16px;color:var(--muted);font-size:10px;line-height:1.55}
 .profileSubscriptionTerms button li+li{margin-top:3px}
-.aiSubscriptionFeatureList{margin:4px 0 8px;padding:12px 12px 12px 28px;border-radius:12px;background:rgba(255,255,255,.025);color:var(--muted);font-size:12px;line-height:1.65}
+.aiEmployeeLocalTools{display:grid;gap:12px;margin:12px 0;padding:16px;border:1px solid rgba(155,131,208,.25);border-radius:14px;background:rgba(124,58,237,.045)}
+.aiEmployeeToolsHead{display:grid;gap:4px}
+.aiEmployeeToolsHead strong{font-size:15px}
+.aiEmployeeLocalTools label{display:grid;gap:6px;color:var(--muted);font-size:12px}
+.aiEmployeeLocalTools textarea{width:100%;min-height:76px;padding:11px 12px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:10px;background:rgba(0,0,0,.18);color:inherit;font:inherit;font-size:13px;line-height:1.5;resize:vertical}
+.aiEmployeeLocalTools textarea:focus{outline:2px solid rgba(155,131,208,.65);outline-offset:2px}
+.aiEmployeeLocalTools>small{color:var(--muted);font-size:11px;line-height:1.55}.aiSubscriptionFeatureList{margin:4px 0 8px;padding:12px 12px 12px 28px;border-radius:12px;background:rgba(255,255,255,.025);color:var(--muted);font-size:12px;line-height:1.65}
 .aiSubscriptionFeatureList li+li{margin-top:4px}
 @media(max-width:620px){.profileSubscriptionChoice{padding:16px}.profileSubscriptionTerms{grid-template-columns:1fr}.profileSubscriptionTerms button{min-height:0;grid-template-columns:1fr auto;align-items:center}.profileSubscriptionTerms button small{grid-column:1/-1}}
 @media(max-width:850px){.serviceMarketplaceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
