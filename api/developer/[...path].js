@@ -69,7 +69,12 @@ export default async function handler(req, res) {
   }
 
   if (pathname.startsWith("/api/developer/")) {
-    const user = await authUser(req, config).catch(() => null);
+    let user;
+    try {
+      user = await authUser(req, config);
+    } catch {
+      return json(res, 503, { error: "AUTH_SERVICE_UNAVAILABLE" });
+    }
     if (!user) return json(res, 401, { error: "UNAUTHORIZED" });
 
     try {
