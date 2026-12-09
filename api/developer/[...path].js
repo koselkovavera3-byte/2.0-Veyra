@@ -1,0 +1,189 @@
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+
+const json = (res, status, body) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  return res.status(status).json(body);
+};
+const env = () => ({
+  url: process.env.SUPABASE_URL || "",
+  publicKey: process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || "",
+  serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
+});
+const digest = value => createHash("sha256").update(value, "utf8").digest("hex");
+const isUuid = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+
+async function authUser(req, config) {
+  const authorization = req.headers.authorization || "";
+  if (!authorization.startsWith("Bearer ") || !config.url || !config.publicKey) return null;
+  const response = await fetch(new URL("/auth/v1/user", config.url), {
+    headers: { apikey: config.publicKey, authorization },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) return null;
+  const user = await response.json();
+  return user?.id ? user : null;
+}
+
+async function db(config, path, options = {}) {
+  if (!config.url || !config.serviceKey) {
+    const error = new Error("SUPABASE_ADMIN_NOT_CONFIGURED");
+    error.code = "SUPABASE_ADMIN_NOT_CONFIGURED";
+    throw error;
+  }
+  const response = await fetch(new URL(path, config.url), {
+    ...options,
+    headers: {
+      apikey: config.serviceKey,
+      authorization: `Bearer ${config.serviceKey}`,
+      "content-type": "application/json",
+      ...(options.headers || {}),
+    },
+    signal: AbortSignal.timeout(8000),
+  });
+  const raw = await response.text();
+  let payload = null;
+  try { payload = raw ? JSON.parse(raw) : null; } catch { payload = null; }
+  if (!response.ok) {
+    const error = new Error(payload?.message || "SUPABASE_REQUEST_FAILED");
+    error.code = payload?.message === "ACTIVE_API_KEY_LIMIT_REACHED"
+      ? "ACTIVE_API_KEY_LIMIT_REACHED"
+      : "SUPABASE_REQUEST_FAILED";
+    error.status = response.status;
+    throw error;
+  }
+  return payload;
+}
+
+export default async function handler(req, res) {
+  const config = env();
+  const pathname = new URL(req.url, "https://veyra.invalid").pathname;
+  const route = pathname.replace(/^\/api\/(?:developer|v1)\/?/, "");
+  if (!config.url || !config.publicKey || !config.serviceKey) {
+    return json(res, 503, { error: "DEVELOPER_API_NOT_CONFIGURED" });
+  }
+  if (req.method === "OPTIONS") {
+    res.setHeader("Allow", "GET, POST, OPTIONS");
+    return res.status(204).end();
+  }
+
+  if (pathname.startsWith("/api/developer/")) {
+    const user = await authUser(req, config).catch(() => null);
+    if (!user) return json(res, 401, { error: "UNAUTHORIZED" });
+
+    try {
+      if (route === "keys" && req.method === "GET") {
+        const query = new URLSearchParams({
+          select: "id,label,key_prefix,scopes,created_at,last_used_at,expires_at,revoked_at",
+          owner_id: `eq.${user.id}`,
+          order: "created_at.desc",
+        });
+        return json(res, 200, { keys: await db(config, `/rest/v1/veyra_api_keys?${query}`) || [] });
+      }
+
+      if (route === "keys" && req.method === "POST") {
+        if (req.body?.approved !== true) return json(res, 403, { error: "APPROVAL_REQUIRED" });
+        const label = typeof req.body?.label === "string" ? req.body.label.trim() : "";
+        const scopes = req.body?.scopes ?? ["requests:run"];
+        const expiresAt = req.body?.expires_at ?? null;
+        if (!label || label.length > 80) return json(res, 400, { error: "INVALID_LABEL" });
+        if (!Array.isArray(scopes) || scopes.length !== 1 || scopes[0] !== "requests:run") {
+          return json(res, 400, { error: "INVALID_SCOPES" });
+        }
+        if (expiresAt !== null && (!Number.isFinite(Date.parse(expiresAt)) || Date.parse(expiresAt) <= Date.now())) {
+          return json(res, 400, { error: "INVALID_EXPIRY" });
+        }
+        const workspacesQuery = new URLSearchParams({ select: "id", owner_id: `eq.${user.id}`, limit: "1" });
+        const workspaces = await db(config, `/rest/v1/veyra_workspaces?${workspacesQuery}`);
+        const workspaceId = workspaces?.[0]?.id;
+        if (!workspaceId) return json(res, 409, { error: "WORKSPACE_NOT_FOUND" });
+        const secret = `vyr_${randomBytes(4).toString("hex")}.${randomBytes(32).toString("base64url")}`;
+        const keyPrefix = secret.slice(0, 12);
+        const rows = await db(config, "/rest/v1/veyra_api_keys", {
+          method: "POST",
+          headers: { Prefer: "return=representation" },
+          body: JSON.stringify({
+            workspace_id: workspaceId,
+            owner_id: user.id,
+            label,
+            key_prefix: keyPrefix,
+            key_hash: digest(secret),
+            scopes,
+            expires_at: expiresAt,
+          }),
+        });
+        const row = rows?.[0];
+        if (!row?.id) return json(res, 502, { error: "API_KEY_CREATE_FAILED" });
+        return json(res, 201, {
+          key: secret,
+          key_record: {
+            id: row.id, label: row.label, key_prefix: row.key_prefix,
+            scopes: row.scopes, created_at: row.created_at, expires_at: row.expires_at,
+          },
+          warning: "Секрет показывается только один раз. Сохраните его в безопасном хранилище.",
+        });
+      }
+
+      const revokeMatch = route.match(/^keys\/([0-9a-f-]+)\/revoke$/i);
+      if (revokeMatch && req.method === "POST") {
+        if (req.body?.approved !== true) return json(res, 403, { error: "APPROVAL_REQUIRED" });
+        if (!isUuid(revokeMatch[1])) return json(res, 400, { error: "INVALID_KEY_ID" });
+        const query = new URLSearchParams({
+          id: `eq.${revokeMatch[1]}`, owner_id: `eq.${user.id}`,
+          revoked_at: "is.null", select: "id,label,revoked_at",
+        });
+        const rows = await db(config, `/rest/v1/veyra_api_keys?${query}`, {
+          method: "PATCH", headers: { Prefer: "return=representation" },
+          body: JSON.stringify({ revoked_at: new Date().toISOString() }),
+        });
+        return rows?.[0]
+          ? json(res, 200, { key: rows[0] })
+          : json(res, 404, { error: "API_KEY_NOT_FOUND" });
+      }
+
+      if (route === "usage" && req.method === "GET") {
+        const query = new URLSearchParams({
+          select: "id,api_key_id,request_id,trace_id,endpoint,status_code,units,created_at",
+          owner_id: `eq.${user.id}`, order: "created_at.desc", limit: "50",
+        });
+        return json(res, 200, { usage: await db(config, `/rest/v1/veyra_api_usage?${query}`) || [] });
+      }
+      return json(res, 404, { error: "NOT_FOUND" });
+    } catch (error) {
+      const code = error?.code || "DEVELOPER_API_FAILED";
+      const status = code === "ACTIVE_API_KEY_LIMIT_REACHED" ? 409 :
+        code === "SUPABASE_ADMIN_NOT_CONFIGURED" ? 503 : 502;
+      return json(res, status, { error: code });
+    }
+  }
+
+  if (pathname === "/api/v1/validate" && req.method === "GET") {
+    const supplied = req.headers.authorization || "";
+    const match = supplied.match(/^Bearer (vyr_[A-Za-z0-9]{8}\.[A-Za-z0-9_-]{40,48})$/);
+    if (!match) return json(res, 200, { valid: false });
+    const secret = match[1];
+    const query = new URLSearchParams({
+      select: "id,workspace_id,owner_id,scopes,expires_at,revoked_at",
+      key_hash: `eq.${digest(secret)}`, key_prefix: `eq.${secret.slice(0, 12)}`, limit: "1",
+    });
+    try {
+      const rows = await db(config, `/rest/v1/veyra_api_keys?${query}`);
+      const row = rows?.[0];
+      if (!row || row.revoked_at || (row.expires_at && Date.parse(row.expires_at) <= Date.now())) {
+        return json(res, 200, { valid: false });
+      }
+      return json(res, 200, { valid: true, scopes: row.scopes, key_id: row.id });
+    } catch {
+      return json(res, 503, { error: "API_KEY_VALIDATION_UNAVAILABLE" });
+    }
+  }
+
+  if (pathname === "/api/v1/requests/run") {
+    return json(res, 503, {
+      error: "LIVE_REQUESTS_NOT_ENABLED",
+      message: "Запуск AI через API будет включён после подключения проверенного rate limiter, provider и trace runtime.",
+    });
+  }
+  return json(res, 404, { error: "NOT_FOUND" });
+}
