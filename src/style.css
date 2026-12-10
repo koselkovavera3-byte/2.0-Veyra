@@ -376,3 +376,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .faqContact>div:last-child{display:flex;flex-wrap:wrap;gap:9px}
 @media(max-width:720px){.faqPage{padding-top:18px}.faqGroups{grid-template-columns:1fr;gap:25px;margin:28px 0}.faqContact{align-items:flex-start;flex-direction:column;padding:20px}.faqContact>div:last-child{width:100%}.faqContact>div:last-child>*{flex:1;justify-content:center}.faqHero{padding:24px 19px}.faqHero .lead{font-size:12px}.faqItem summary{font-size:12px;padding:14px 2px}}
 @media(prefers-reduced-motion:reduce){.faqItem summary b{transition:none}}
+
+
+/* TEAM BUNDLE PRICE PREVIEW */
+.teamPricePanel{margin:14px 0 28px;padding:22px;border:1px solid #c69cff38;border-radius:18px;background:radial-gradient(ellipse at 90% 0%,#9b5cff18,transparent 45%),linear-gradient(125deg,#191321,#100d17);box-shadow:0 16px 42px #0003}
+.teamPriceHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.teamPriceHead h3{margin:7px 0 0;font:500 19px Unbounded;color:#f1eaf7}
+.teamPriceCount{padding:7px 10px;border:1px solid #d9c29a40;border-radius:30px;color:#e5d1a5;font-size:11px}
+.teamPriceMembers{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}
+.teamPriceMembers span{padding:6px 10px;border:1px solid #ffffff1a;border-radius:30px;background:#ffffff08;color:#d9d0e0;font-size:11px}
+.teamPriceTotals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.teamPriceTotals>div{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff06}
+.teamPriceTotals small{color:#a99fb4;font-size:10px;line-height:1.5}
+.teamPriceTotals b{color:#f0e9f5;font-size:14px;line-height:1.4}
+.teamPriceTotals .teamPriceFinal{border-color:#d9c29a55;background:#d9c29a0c}
+.teamPriceTotals .teamPriceFinal b{color:#f0d7a4;font-size:18px}
+.teamPricePanel>p{margin:14px 0;color:#a99fb4;font-size:11px;line-height:1.7}
+.teamPricePanel>.primary{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:720px){.teamPricePanel{padding:17px}.teamPriceHead h3{font-size:16px}.teamPriceTotals{grid-template-columns:1fr 1fr}.teamPriceTotals b{font-size:13px}.teamPriceTotals .teamPriceFinal b{font-size:16px}}
