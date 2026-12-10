@@ -1,5 +1,5 @@
 export type ServicePackage = { name:string; format:string; includes:string[]; priceLabel:string };
-export type Employee = { id:string; name:string; role:string; task:string; category:string; vip:boolean; avatar:string; summary:string; deliverables:string[]; firstSteps:string[]; needs:string[]; exampleTask:string; exampleResult:string[]; competencies:string[]; priceNote:string; packages:ServicePackage[] };
+export type Employee = { id:string; name:string; role:string; task:string; category:string; vip:boolean; avatar:string; summary:string; deliverables:string[]; firstSteps:string[]; needs:string[]; exampleTask:string; exampleResult:string[]; competencies:string[]; priceNote:string; monthlyPrice:number; packages:ServicePackage[] };
 const rows = [
 ["vera","Вера","Координатор AI-команды","Управление задачами","VIP",true],["vasya","Вася","Менеджер продаж","Лиды и обращения","Продажи",false],["vanya","Миша","Бизнес-ассистент","Планирование и контроль","Офис",false],["dasha","Аля","Контент-менеджер","Публикации и контент-планы","Маркетинг",false],["lena","Таня","HR-ассистент","Подбор и адаптация","HR",false],["yulya","Катя","SMM-специалист","Соцсети и коммуникации","Маркетинг",false],["alya","Уля","Креативный продюсер","Идеи и сценарии","Креатив",false],["egor","Варя","Аналитик","Отчёты и показатели","Аналитика",false],["anya","Наташа","Клиентский менеджер","Поддержка клиентов","Сервис",false],["kirill","Олег","Разработчик","Сайты и интеграции","Разработка",false],["sonya","Ваня","Дизайнер","Визуалы и презентации","Дизайн",false],["maxim","Саша","Финансовый помощник","Таблицы и финансы","Финансы",false],["mariya","Даша","Эксперт по документам","Документы и регламенты","Офис",false],["katya","Артём","Редактор","Тексты и редактура","Контент",false],["dmitry","Егор","Руководитель проектов","Сроки и процессы","Управление",false],["natalya","Лиза","Бизнес-консультант","Исследования и решения","VIP",true],["pavel","Макс","Юрист по документам","Договорные шаблоны и правовая проверка материалов","Право",false],["tatyana","Маша","Персональный ассистент","Календарь и поручения","Офис",false],["sergey","Дима","Архитектор решений","Системы и процессы","VIP",true],["ekaterina","Полина","Бренд-стратег","Позиционирование","VIP",true],["vladimir","Соня","Операционный директор","Операционные процессы","VIP",true],["alisa","Глеб","AI-стратег","Архитектура AI-сценариев","VIP",true],
 ["roman","Женя","Менеджер интернет-магазина","Каталог, заказы и карточки товаров","E-commerce",false],
@@ -143,6 +143,7 @@ const examples:Record<string,{task:string,result:string[]}> = {
 "Блогинг":{task:"Подготовить контент-план и сценарии коротких видео для выбранной площадки.",result:["План публикаций на неделю","Черновики сценариев с хуками и призывами","Идеи рубрик и метрики для оценки"]},
 "Право":{task:"Провести первичную структурную проверку проекта договора и подготовить вопросы юристу.",result:["Список ключевых условий договора","Пункты, требующие профессиональной правовой проверки","Вопросы для консультации с квалифицированным юристом"]}
 };
+const monthlySubscriptionPrices:Record<string,number>={"vera":29990,"vasya":24990,"vanya":14990,"dasha":14990,"lena":14990,"yulya":14990,"alya":19990,"egor":24990,"anya":19990,"kirill":29990,"sonya":19990,"maxim":24990,"mariya":19990,"katya":9900,"dmitry":24990,"natalya":29990,"pavel":24990,"tatyana":9900,"sergey":29990,"ekaterina":24990,"vladimir":29990,"alisa":29990,"roman":19990,"polina":24990,"mila":14990,"artem":19990,"sveta":19990,"nikita":19990,"sasha":14990,"gleb":29990,"zhenya":29990,"rita":29990};
 export const employees:Employee[]=rows.map(([id,name,role,task,category,vip])=>({
   id,name,role,task,category,vip,avatar:"",
   summary:`${role} помогает организовать работу по направлению «${task.toLowerCase()}» и подготовить материалы для проверки человеком.`,
@@ -152,7 +153,8 @@ export const employees:Employee[]=rows.map(([id,name,role,task,category,vip])=>(
   exampleTask:examples[category]?.task||"Подготовить структурированный черновик по описанной задаче.",
   exampleResult:examples[category]?.result||["Структурированный черновик","Список вопросов для уточнения","Рекомендации для проверки человеком"],
   competencies:competencies[category]||["Структурирование задачи","Подготовка материалов","Контроль качества"],
-  priceNote:"Доступны шесть уровней пакетов. Итоговая стоимость зависит от объёма задач и согласуется до начала работ.",
+  priceNote:"Разовые пакеты услуг оплачиваются отдельно от месячной подписки.",
+  monthlyPrice:monthlySubscriptionPrices[id],
   packages:category==="Веб-разработка"?[
     {name:"Экспресс",format:"Разбор идеи сайта",includes:["Краткий бриф и цели сайта","Карта основных блоков","Список вопросов до начала разработки"],priceLabel:"от 1 490 ₽"},
     {name:"Старт",format:"Прототип одной страницы",includes:["Структура лендинга","Черновой адаптивный интерфейс","Критерии приёмки"],priceLabel:"от 2 900 ₽"},
