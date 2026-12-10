@@ -460,3 +460,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .subscriptionReminderChannels{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid #ffffff12}
 .subscriptionReminderChannels b{font-size:10px;color:#e9e1ed}
 @media(max-width:650px){.subscriptionReminderBlock{grid-template-columns:1fr}.subscriptionReminderSteps{gap:5px}.subscriptionReminderSteps article{padding:10px 7px}.subscriptionReminderSteps b{font-size:11px}.subscriptionReminderSteps span{font-size:9px}}
+
+
+/* SUBSCRIPTION NOTIFICATION PREFERENCES */
+.subscriptionPreferencePanel{grid-column:1/-1;display:grid;gap:10px;padding-top:12px;border-top:1px solid #ffffff12}
+.subscriptionPreferencePanel>b{font-size:11px;color:#eee7f2}
+.subscriptionPreferenceOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.subscriptionPreferenceOptions label{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #ffffff18;border-radius:10px;background:#09081066;cursor:pointer}
+.subscriptionPreferenceOptions input{width:16px;height:16px;accent-color:#b69bda;flex:0 0 auto}
+.subscriptionPreferenceOptions label span{display:grid;gap:3px}
+.subscriptionPreferenceOptions strong{font-size:11px;color:#eee7f2}
+.subscriptionPreferenceOptions small{font-size:9px;color:#aaa1b5}
+.subscriptionPreferencePanel>p{font-size:10px;line-height:1.5;color:#aaa1b5;margin:0}
+@media(max-width:420px){.subscriptionPreferenceOptions{grid-template-columns:1fr}}
