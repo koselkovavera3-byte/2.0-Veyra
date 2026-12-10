@@ -269,3 +269,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .workspaceStats>div{padding:11px}.cabCard{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){.cabinetWelcomeOrb:before,.cabinetWelcomeOrb:after{animation:none}.projectCard{transition:none}}
+
+
+/* VI — SITE NAVIGATION ASSISTANT */
+.viLauncher{position:fixed;z-index:90;right:24px;bottom:22px;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 9px;border:1px solid #d5b77a88;border-radius:999px;background:linear-gradient(120deg,#241831,#100d18);color:#f4e8d2;font:600 11px Inter,sans-serif;letter-spacing:.02em;box-shadow:0 12px 40px #0008,0 0 28px #9b5cff25;cursor:pointer;transition:transform .2s,border-color .2s}
+.viLauncher:hover{transform:translateY(-3px);border-color:#f0d49a}
+.viLauncherIcon{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;color:#efd49a;background:radial-gradient(circle at 35% 25%,#68458b,#20142e 75%);border:1px solid #d5b77a88}
+.viLauncher i,.viAvatar i{position:absolute;width:8px;height:8px;border-radius:50%;background:#76d6a5;box-shadow:0 0 10px #76d6a5}
+.viLauncher i{right:13px;top:10px}
+.viLauncherActive{border-color:#b78aeb}
+.viPanel{position:fixed;z-index:89;right:24px;bottom:86px;width:min(350px,calc(100vw - 32px));padding:17px;border:1px solid #b78aeb66;border-radius:19px;background:radial-gradient(ellipse at 100% 0%,#8d35c729,transparent 45%),linear-gradient(145deg,#1d1629,#0d0b14);box-shadow:0 25px 80px #000b,inset 0 1px #ffffff12;animation:viPanelIn .22s ease-out}
+@keyframes viPanelIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.viPanelHead{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid #ffffff16}
+.viAvatar{position:relative;width:39px;height:39px;display:grid;place-items:center;border-radius:13px;color:#efd49a;background:#382449;border:1px solid #c7a6fa55}
+.viAvatar i{right:-2px;bottom:-2px;border:2px solid #171020}
+.viPanelHead>div:nth-child(2){display:grid;gap:4px;flex:1}
+.viPanelHead b{font:600 14px Unbounded;color:#f1d9a8}
+.viPanelHead span{font-size:8px;letter-spacing:.12em;color:#a99bb8}
+.viPanelHead>button{width:31px;height:31px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff08;color:#d7c9e2;cursor:pointer}
+.viGreeting{padding:16px 2px 12px}
+.viGreeting>span{font:500 14px Unbounded;color:#fff}
+.viGreeting p{margin:8px 0 0;color:#bdb2c9;font-size:11px;line-height:1.7}
+.viActions{display:grid;gap:7px}
+.viActions button{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:1px solid #ffffff18;border-radius:10px;background:#ffffff06;color:#eee4f4;text-align:left;font:500 11px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.viActions button:hover{border-color:#c7a6fa77;background:#9b5cff15}
+.viActions button svg:last-child{margin-left:auto;color:#d7bd8c}
+.viFoot{display:flex;align-items:flex-start;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid #ffffff14;color:#9d91a9;font-size:9px;line-height:1.55}
+.viPulse{flex:none;width:7px;height:7px;margin-top:3px;border-radius:50%;background:#d7bd8c;box-shadow:0 0 9px #d7bd8c}
+@media(max-width:620px){.viLauncher{right:14px;bottom:14px}.viPanel{right:12px;bottom:76px}}
+@media(prefers-reduced-motion:reduce){.viPanel{animation:none}.viLauncher{transition:none}}
