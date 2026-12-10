@@ -175,3 +175,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .hero2:before,.signalPulse{animation:none}
  .heroWidget,.feature,.service,.cabCard,.primary,.secondary{transition:none}
 }
+
+
+/* MARKETPLACE + SERVICE PACKAGES — SECOND WOW PASS */
+.marketHero{
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:24px;
+ min-height:310px;margin:12px 0 34px;padding:clamp(25px,5vw,52px);
+ overflow:hidden;border:1px solid #b78aeb35;border-radius:26px;
+ background:radial-gradient(ellipse at 82% 50%,#8c48d72a,transparent 37%),linear-gradient(125deg,#171020 0%,#0d0a15 65%,#171025 100%);
+ box-shadow:0 25px 75px #0005,inset 0 1px #ffffff0b;
+}
+.marketHero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff04 50%,transparent 75%)}
+.marketHeroCopy{position:relative;z-index:2;max-width:680px}
+.marketHero .eyebrow{display:flex;align-items:center;gap:9px;color:#d7bdff}
+.marketHero .pageTitle{font-size:clamp(34px,5vw,58px);margin:18px 0 13px;letter-spacing:-.07em}
+.marketHero .pageTitle em{background:linear-gradient(100deg,#efd49a,#c69cff 65%,#efd49a);background-clip:text;-webkit-background-clip:text;color:transparent}
+.marketHero .lead{max-width:590px;margin:0;color:#c9bfd4;font-size:14px;line-height:1.8}
+.marketHeroTags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.marketHeroTags span{padding:8px 12px;border:1px solid #b78aeb3d;border-radius:30px;background:#ffffff06;color:#dfd3ed;font-size:10px;letter-spacing:.04em}
+.marketHeroOrb{position:relative;width:260px;height:260px;justify-self:center;display:grid;place-items:center}
+.orbCore{z-index:2;width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#f1d8a2;background:radial-gradient(circle at 35% 25%,#553b75,#171020 70%);border:1px solid #efd49a88;box-shadow:0 0 45px #9b5cff55,inset 0 0 24px #d8bd8b18}
+.orbCore b{font:600 12px Unbounded;letter-spacing:.15em}.orbCore small{font-size:7px;letter-spacing:.2em;color:#c5b3d9}
+.orbRing{position:absolute;display:block;border:1px solid #c69aff40;border-radius:50%;transform:rotate(-25deg)}
+.ringOne{width:160px;height:220px;box-shadow:0 0 22px #a65cff13}
+.ringTwo{width:220px;height:160px;transform:rotate(38deg);border-color:#efd49a44}
+.ringThree{width:250px;height:250px;border-style:dashed;border-color:#c69aff25;animation:marketOrbit 35s linear infinite}
+@keyframes marketOrbit{to{transform:rotate(335deg)}}
+.servicePackages{margin:60px 0 45px;padding:clamp(22px,4vw,40px);border:1px solid #b78aeb35;border-radius:24px;background:radial-gradient(ellipse at 50% 0%,#a65cff16,transparent 55%),linear-gradient(145deg,#15101e,#0b0912)}
+.servicePackages>h2{font:500 clamp(25px,4vw,38px) Unbounded;margin:13px 0}
+.servicePackages>h2 em{font-style:normal;color:var(--gold)}
+.packageLead{max-width:600px;color:#bdb2ca;font-size:13px;line-height:1.7}
+.servicePackageGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.servicePackage{display:flex;flex-direction:column;align-items:flex-start;min-height:320px;padding:23px;border:1px solid #ffffff19;border-radius:17px;background:linear-gradient(150deg,#20172b,#100d18);transition:transform .28s,border-color .28s,box-shadow .28s}
+.servicePackage:hover{transform:translateY(-5px);border-color:#c5a1ff77;box-shadow:0 20px 55px #0006,0 0 30px #9b5cff18}
+.servicePackage>span{font-size:9px;letter-spacing:.17em;color:#d5b77d}
+.servicePackage h3{font:500 19px Unbounded;margin:18px 0 10px;color:#f4edf9}
+.servicePackage p{font-size:12px;line-height:1.7;color:#bcb2c8;margin:0 0 12px}
+.servicePackage ul{padding-left:17px;margin:4px 0 22px;color:#d8cfe1;font-size:11px;line-height:2}
+.servicePackage button{margin-top:auto}
+.packageFeatured{border-color:#c7a2ff80;background:linear-gradient(150deg,#2b1d3d,#151020);box-shadow:0 0 35px #9b5cff18}
+.packageFootnote{margin:18px 0 0;color:#8f849c;font-size:10px;line-height:1.6}
+@media(max-width:850px){.marketHero{grid-template-columns:minmax(0,1fr) 210px}.marketHeroOrb{transform:scale(.8)}.servicePackageGrid{grid-template-columns:1fr 1fr}.servicePackage:last-child{grid-column:1/-1}}
+@media(max-width:620px){.marketHero{grid-template-columns:1fr;min-height:unset;padding:25px 21px}.marketHeroOrb{position:absolute;right:-84px;top:15px;opacity:.28;transform:scale(.82)}.marketHeroCopy{max-width:100%}.marketHero .pageTitle{font-size:clamp(34px,10vw,46px);max-width:330px}.marketHero .lead{font-size:12px;max-width:320px}.marketHeroTags{max-width:300px}.servicePackages{margin:42px 0 30px;padding:22px 16px}.servicePackageGrid{grid-template-columns:1fr}.servicePackage:last-child{grid-column:auto}.servicePackage{min-height:unset;padding:21px}.servicePackage button{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.ringThree{animation:none}.servicePackage{transition:none}}
