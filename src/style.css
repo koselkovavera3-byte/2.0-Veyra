@@ -421,3 +421,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .subscriptionFeature b{color:#e8dfef;font-size:11px}
 .subscriptionFeature.active b{color:#f0d7a4}
 .subscriptionFeature span{color:#aaa1b5;font-size:10px;line-height:1.55}
+
+
+/* ROLE-SPECIFIC SUBSCRIPTION CATALOG */
+.subscriptionFeatureList .subscriptionFeature ul{display:grid;gap:4px;margin:2px 0 0;padding-left:16px}
+.subscriptionFeatureList .subscriptionFeature li{color:#aaa1b5;font-size:10px;line-height:1.5}
+.subscriptionFeatureList .subscriptionFeature.active li{color:#d8cfdf}
