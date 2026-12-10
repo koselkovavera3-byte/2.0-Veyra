@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feat/employee-profiles-p1
+      - feat/veyra-learn-p0
   pull_request:
     branches:
       - main
