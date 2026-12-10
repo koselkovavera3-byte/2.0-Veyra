@@ -326,3 +326,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* INDIVIDUAL AI EMPLOYEE PRICING — DEMO LABELS */
 .employeePrice{display:block!important;margin-top:8px;color:#d9c29a!important;font-weight:700;letter-spacing:.01em}.employeePriceLine{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}.employeePriceLine b{color:#d9c29a;font-size:18px}.employeePriceLine span{color:#aaa3b8;font-size:12px}
+
+
+/* COMPACT COLLAPSIBLE EXPERTISE NAVIGATION */
+.expertiseSection{margin:18px 0 28px;padding:0;border:1px solid rgba(217,194,154,.16);border-radius:16px;background:rgba(18,15,28,.62);overflow:hidden}
+.expertiseSummary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;cursor:pointer;list-style:none}
+.expertiseSummary::-webkit-details-marker{display:none}
+.expertiseSummaryText{display:flex;flex-direction:column;gap:4px;min-width:0}
+.expertiseSummaryText .eyebrow{font-size:9px}
+.expertiseSummaryText strong{font-size:17px;font-weight:650;letter-spacing:-.02em}
+.expertiseSummaryText strong em{font-style:normal;color:#d9c29a}
+.expertiseSummaryText small{font-size:11px;color:#9e95a9}
+.expertiseToggle{display:flex;align-items:center;gap:7px;flex:none;color:#d9c29a;font-size:11px}
+.expertiseToggle svg{transition:transform .2s}
+.expertiseSection[open] .expertiseToggle svg{transform:rotate(45deg)}
+.expertiseGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 14px 14px}
+.expertiseTile{position:relative;display:grid;grid-template-columns:28px 1fr 14px;grid-template-rows:auto auto;align-items:center;gap:3px 8px;min-height:62px;padding:9px 10px;text-align:left;color:#eeeaf4;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.075);border-radius:11px;cursor:pointer}
+.expertiseTile:hover,.expertiseTile.active{border-color:rgba(217,194,154,.5);background:rgba(124,58,237,.11)}
+.expertiseIcon{grid-row:1/3;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:#d9c29a;background:rgba(217,194,154,.09);font-size:14px}
+.expertiseLabel{font-size:11px;font-weight:650;line-height:1.2}
+.expertiseCount{font-size:9px;color:#928a9e}
+.expertiseArrow{grid-column:3;grid-row:1/3;color:#8f849e}
+@media(max-width:900px){.expertiseGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.expertiseSection{margin:14px 0 22px}.expertiseSummary{padding:13px 12px}.expertiseSummaryText strong{font-size:15px}.expertiseToggle{font-size:10px}.expertiseGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 9px 10px}.expertiseTile{min-height:58px;padding:8px 7px;grid-template-columns:25px 1fr 12px;gap:3px 6px}.expertiseIcon{width:25px;height:25px;font-size:12px}.expertiseLabel{font-size:10px}.expertiseCount{font-size:9px}}
