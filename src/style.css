@@ -513,3 +513,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* SUBSCRIPTION REQUEST CSV EXPORT */
 .subscriptionRequestToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.subscriptionRequestToolbar .subscriptionRequestSort{margin:0}.subscriptionRequestExport{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border:1px solid #d9c29a55;border-radius:9px;background:#d9c29a0d;color:#e8d5b5;font:600 10px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}.subscriptionRequestExport:hover{background:#d9c29a1b;border-color:#d9c29a99}.subscriptionRequestExport svg{flex:none}
 @media(max-width:520px){.subscriptionRequestToolbar{align-items:stretch;flex-direction:column;gap:9px}.subscriptionRequestToolbar .subscriptionRequestSort{justify-content:space-between}.subscriptionRequestExport{width:100%;min-height:40px}}
+
+/* SUBSCRIPTION REQUEST PDF ACTION */
+.subscriptionRequestActions .projectTextButton{display:inline-flex;align-items:center;gap:5px}
