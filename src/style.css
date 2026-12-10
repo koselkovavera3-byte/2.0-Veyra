@@ -83,3 +83,95 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .employeePackage strong{font-size:11px;margin-top:auto}
 .employeePackage .secondary{margin-top:4px;font-size:10px}
 @media(max-width:620px){.profileModal{padding:20px;max-height:92vh}.employeeProfileColumns,.employeePackageGrid{grid-template-columns:1fr}.profileHero{grid-template-columns:100px 1fr}.profileAvatar{height:130px}}
+
+
+/* WOW PASS — IMAGE-READY HERO, NO TEMPORARY ARTWORK */
+.hero2{
+  min-height: min(790px, calc(100svh - 76px));
+  background:
+    radial-gradient(ellipse at 78% 24%, #a65cff35 0%, transparent 34%),
+    radial-gradient(ellipse at 58% 82%, #5630a52b 0%, transparent 38%),
+    linear-gradient(118deg,#08060f 0%,#10091c 48%,#080711 100%);
+}
+.hero2:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:
+    linear-gradient(90deg,transparent 49.9%,#d9b8ff0b 50%,transparent 50.1%),
+    linear-gradient(0deg,transparent 49.9%,#d9b8ff08 50%,transparent 50.1%);
+  background-size:72px 72px;
+  mask-image:linear-gradient(90deg,transparent,#000 55%,#000);
+  opacity:.38;
+}
+.heroShade{
+  background:
+    radial-gradient(ellipse at 78% 45%,transparent 0%,#08061122 52%,#08061188 100%),
+    linear-gradient(90deg,#080610 0%,#080610e8 34%,#0806104d 72%,#08061099 100%),
+    linear-gradient(0deg,#080611 0%,transparent 34%,#08061144 100%);
+}
+.heroContent{min-height:inherit;position:relative;z-index:1;grid-template-columns:minmax(0,1fr) minmax(330px,390px);gap:clamp(28px,5vw,76px)}
+.heroCopy{position:relative}
+.heroCopy:before{
+  content:"";position:absolute;z-index:-1;width:460px;height:460px;left:-120px;top:-120px;
+  background:radial-gradient(circle,#9b55ff18,transparent 68%);filter:blur(12px);pointer-events:none;
+}
+.heroCopy h1{max-width:760px;text-wrap:balance;letter-spacing:-.075em;text-shadow:0 12px 55px #0009}
+.heroCopy h1 em{background:linear-gradient(100deg,#f3dba7 4%,#c9a4ff 58%,#f0d7a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.heroCopy>p{max-width:510px;color:#d4cadd;font-size:clamp(14px,1.2vw,16px)}
+.heroWidget{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#21172fee 0%,#100d19f5 60%,#171027f2 100%);
+  border-color:#d6b77c99;
+  box-shadow:0 32px 100px #000b,0 0 0 1px #b58aff12,0 0 70px #9a50e929;
+  transform:perspective(1000px) rotateY(-3deg) rotateX(1deg);
+  transition:transform .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.heroWidget:before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,#f4dca8cc,#b77cffaa,transparent);
+}
+.heroWidget:after{
+  content:"";position:absolute;width:220px;height:220px;right:-110px;top:-120px;border-radius:50%;
+  border:1px solid #c69aff24;box-shadow:0 0 0 22px #c69aff08,0 0 0 48px #c69aff05;pointer-events:none;
+}
+.heroWidget:hover{transform:perspective(1000px) rotateY(0) translateY(-5px);border-color:#f0d49a;box-shadow:0 38px 110px #000c,0 0 65px #9a50e944}
+.heroWidget .taskline{position:relative;z-index:1;transition:padding .25s ease,color .25s ease}
+.heroWidget .taskline:hover{padding-left:7px;color:#fff}
+.heroWidget .taskline svg{filter:drop-shadow(0 0 7px #9ce2d277)}
+.heroSignal{display:flex;align-items:center;gap:9px;margin:22px -2px -2px;padding:12px 13px;border:1px solid #b78aeb33;border-radius:10px;background:linear-gradient(90deg,#9a5cff13,#d8bd8b08);font-size:8px;letter-spacing:.13em;color:#c7b9d8}
+.heroSignal b{margin-left:auto;color:var(--gold);font:600 9px Unbounded;letter-spacing:.1em}
+.signalPulse{width:7px;height:7px;border-radius:50%;background:#9ce2d2;box-shadow:0 0 0 5px #9ce2d21a,0 0 16px #9ce2d2;animation:signalBeat 2.2s ease-in-out infinite}
+@keyframes signalBeat{50%{box-shadow:0 0 0 9px #9ce2d20a,0 0 24px #9ce2d2;opacity:.72}}
+.heroMetrics{display:flex;align-items:center;gap:24px;margin-top:38px;padding-top:23px;border-top:1px solid #ffffff1a}
+.heroMetrics b{display:block;color:#f2d9a6;font:500 27px Unbounded;letter-spacing:-.06em}
+.heroMetrics span{display:block;margin-top:7px;color:#a89bb5;font-size:8px;letter-spacing:.13em}
+.heroMetrics i{height:30px;width:1px;background:#ffffff20}
+.runtimeStrip{background:#0d0915;border-color:#a65cff38}
+.feature,.service,.cabCard{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.feature:hover,.service:hover,.cabCard:hover{transform:translateY(-5px);border-color:#c5a1ff66;box-shadow:0 20px 55px #0005,0 0 28px #9b5cff12}
+.primary{box-shadow:0 8px 28px #d8bd8b22;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 12px 34px #d8bd8b44}
+.secondary{transition:border-color .22s ease,background .22s ease,transform .22s ease}
+.secondary:hover{border-color:#c9a4ff99;background:#b78aff12;transform:translateY(-2px)}
+@media(max-width:850px){
+ .heroContent{grid-template-columns:minmax(0,1fr) 330px;gap:24px}
+ .hero2,.heroContent{min-height:650px}
+ .heroMetrics{gap:15px}
+ .heroMetrics b{font-size:22px}
+}
+@media(max-width:620px){
+ .hero2,.heroContent{min-height:unset}
+ .heroContent{padding-top:58px;padding-bottom:38px;gap:30px}
+ .heroShade{background:linear-gradient(90deg,#080610f2,#080610a8 85%),linear-gradient(0deg,#080611 0%,transparent 55%,#08061144 100%)}
+ .heroCopy h1{font-size:clamp(36px,10.5vw,50px);line-height:1.13}
+ .heroWidget{margin:0;width:100%;max-width:none;transform:none}
+ .heroWidget:hover{transform:translateY(-3px)}
+ .heroMetrics{justify-content:space-between;gap:9px;margin-top:27px;padding-top:18px}
+ .heroMetrics b{font-size:19px}
+ .heroMetrics span{font-size:7px;letter-spacing:.08em}
+ .heroMetrics i{height:24px}
+ .heroSignal{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero2:before,.signalPulse{animation:none}
+ .heroWidget,.feature,.service,.cabCard,.primary,.secondary{transition:none}
+}
