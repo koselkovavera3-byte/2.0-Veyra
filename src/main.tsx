@@ -56,7 +56,7 @@ function App(){
   else if(/оплат|купить|платеж/.test(q)){reply="Сейчас сайт показывает демонстрационные пакеты. Реальная оплата и оформление заказа не подключены.";}
   else if(/api|ключ|облач|регистрац|вход|аккаунт/.test(q)){reply="Облачная авторизация и управление API-ключами пока не подтверждены как подключённые функции. Кабинет сейчас локальный, а секреты не сохраняются в браузере.";}
   else if(/привет|здравств|добрый/.test(q)){reply="Привет! 👋 Я VI — помощник по навигации VEYRA. Скажи, что хочешь найти или сделать.";}
-  setViMessages(prev=>[...prev,{role:"user" as const,text:message},{role:"vi" as const,text:reply}].slice(-16));
+  setViMessages(prev=>[...prev,{role:"user",text:message},{role:"vi",text:reply}].slice(-16) as {role:"user"|"vi";text:string}[]);
   setViInput("");
   if(destination)go(destination);
  };
