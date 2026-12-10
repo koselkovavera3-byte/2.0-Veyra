@@ -298,3 +298,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .viPulse{flex:none;width:7px;height:7px;margin-top:3px;border-radius:50%;background:#d7bd8c;box-shadow:0 0 9px #d7bd8c}
 @media(max-width:620px){.viLauncher{right:14px;bottom:14px}.viPanel{right:12px;bottom:76px}}
 @media(prefers-reduced-motion:reduce){.viPanel{animation:none}.viLauncher{transition:none}}
+
+
+/* VI CONVERSATIONAL NAVIGATION — LOCAL RULES, NO LLM */
+.viPanel{display:flex;flex-direction:column;max-height:min(640px,calc(100dvh - 112px));}
+.viChatContext{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 1px;border-bottom:1px solid #ffffff15}
+.viChatContext span{font-size:8px;letter-spacing:.13em;color:#d9bd8b}
+.viChatContext small{font-size:8px;color:#8f829e}
+.viChatLog{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:110px;max-height:300px;padding:13px 2px;scrollbar-width:thin;scrollbar-color:#72558d transparent}
+.viBubble{max-width:92%;padding:10px 12px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff07}
+.viBubble b{font-size:8px;letter-spacing:.12em;color:#d7bd8c}
+.viBubble p{margin:5px 0 0;color:#e3d9ea;font-size:10px;line-height:1.65;white-space:pre-wrap}
+.viUser{align-self:flex-end;background:#8b5ac51c;border-color:#b78aeb44}
+.viUser b{color:#c7a6fa}
+.viBot{align-self:flex-start}
+.viQuickPrompts{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 11px}
+.viQuickPrompts button{padding:7px 9px;border:1px solid #ffffff20;border-radius:999px;background:#ffffff06;color:#cbb9dc;font:500 9px Inter,sans-serif;cursor:pointer}
+.viQuickPrompts button:hover{border-color:#b78aeb88;color:#fff}
+.viComposer{display:flex;gap:7px;padding:8px;border:1px solid #b78aeb55;border-radius:12px;background:#090710}
+.viComposer input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:11px Inter,sans-serif}
+.viComposer input::placeholder{color:#81768d}
+.viComposer button{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid #d5b77a66;border-radius:9px;background:#c7a6fa16;color:#efd49a;cursor:pointer}
+.viComposer button:disabled{opacity:.35;cursor:not-allowed}
+.viFoot{flex:none}
+@media(max-width:620px){.viPanel{max-height:calc(100dvh - 94px)}.viChatLog{max-height:34vh;min-height:90px}}
