@@ -1329,6 +1329,10 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
   .employeeCardMain {
     width: 100%;
   }
+  .cardTeamAction,
+  .cardCompareAction {
+    grid-column: 1 / -1;
+  }
 }
 
 
