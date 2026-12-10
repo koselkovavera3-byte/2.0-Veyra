@@ -1314,3 +1314,19 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
     text-align: right;
   }
 }
+
+
+/* Final mobile catalog layout: preserve readable employee cards on phones. */
+@media (max-width: 620px) {
+  .employeeGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .employeeCard,
+  .employeeCardMain {
+    min-width: 0;
+  }
+  .employeeCardMain {
+    width: 100%;
+  }
+}
