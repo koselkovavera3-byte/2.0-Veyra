@@ -516,3 +516,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* SUBSCRIPTION REQUEST PDF ACTION */
 .subscriptionRequestActions .projectTextButton{display:inline-flex;align-items:center;gap:5px}
+
+.subscriptionRequestToolbar .subscriptionRequestExport{flex:0 0 auto}
+@media(max-width:520px){.subscriptionRequestToolbar .subscriptionRequestExport{width:100%}}
