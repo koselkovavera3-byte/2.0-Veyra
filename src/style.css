@@ -447,3 +447,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .subscriptionManagerEmpty p{font-size:12px;color:#b8afc2;margin:0 0 12px}
 .subscriptionManagerFoot{margin:15px 0 0}
 @media(max-width:650px){.subscriptionManagerRow{grid-template-columns:1fr;gap:10px}.subscriptionManagerRow .secondary{width:100%;justify-content:center}.subscriptionManagerHead{gap:8px}}
+
+
+/* SUBSCRIPTION RENEWAL REMINDER SCHEDULE */
+.subscriptionReminderBlock{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(260px,1.4fr);gap:16px;align-items:center;margin-top:18px;padding:17px;border:1px solid #d9c29a30;border-radius:13px;background:linear-gradient(130deg,#d9c29a0c,#8b7bd80b)}
+.subscriptionReminderBlock h3{margin:6px 0;font-size:18px;color:#f0e9f4}
+.subscriptionReminderBlock p{margin:0;color:#a99fb2;font-size:11px;line-height:1.55}
+.subscriptionReminderSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.subscriptionReminderSteps article{display:grid;gap:5px;padding:12px 9px;border:1px solid #ffffff14;border-radius:10px;background:#09081066}
+.subscriptionReminderSteps b{font-size:12px;color:#e6cfaa}
+.subscriptionReminderSteps span,.subscriptionReminderChannels span{font-size:10px;line-height:1.45;color:#aaa1b5}
+.subscriptionReminderChannels{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid #ffffff12}
+.subscriptionReminderChannels b{font-size:10px;color:#e9e1ed}
+@media(max-width:650px){.subscriptionReminderBlock{grid-template-columns:1fr}.subscriptionReminderSteps{gap:5px}.subscriptionReminderSteps article{padding:10px 7px}.subscriptionReminderSteps b{font-size:11px}.subscriptionReminderSteps span{font-size:9px}}
