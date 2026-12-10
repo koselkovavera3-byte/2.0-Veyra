@@ -473,3 +473,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .subscriptionPreferenceOptions small{font-size:9px;color:#aaa1b5}
 .subscriptionPreferencePanel>p{font-size:10px;line-height:1.5;color:#aaa1b5;margin:0}
 @media(max-width:420px){.subscriptionPreferenceOptions{grid-template-columns:1fr}}
+
+
+/* SUBSCRIPTION REMINDER CONTACT DETAILS — LOCAL DEMO ONLY */
+.subscriptionContactFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.subscriptionContactFields label{display:grid;gap:6px;min-width:0}.subscriptionContactFields label span{font-size:10px;color:#cfc4d9}.subscriptionContactFields input{width:100%;min-width:0;padding:11px 12px;border:1px solid #ffffff20;border-radius:9px;background:#090810;color:#f1eaf7;font:11px Inter,sans-serif;outline:none}.subscriptionContactFields input:focus{border-color:#b78aeb88;box-shadow:0 0 0 2px #b78aeb18}.subscriptionContactFields input::placeholder{color:#746b7f}.subscriptionContactStatus{margin:0;color:#d9c29a;font-size:10px;line-height:1.6}.subscriptionPreferencePanel>p.subscriptionContactStatus{margin:0}
+@media(max-width:520px){.subscriptionContactFields{grid-template-columns:1fr}}
