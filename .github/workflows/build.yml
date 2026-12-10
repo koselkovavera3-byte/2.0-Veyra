@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, feat/marketplace-enhancement-integration]
 jobs:
   build:
     runs-on: ubuntu-latest
