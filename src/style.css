@@ -519,3 +519,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 .subscriptionRequestToolbar .subscriptionRequestExport{flex:0 0 auto}
 @media(max-width:520px){.subscriptionRequestToolbar .subscriptionRequestExport{width:100%}}
+
+
+/* MOBILE REQUEST REGISTER — READABLE CARD WIDTH */
+@media(max-width:620px){
+ .subscriptionRequestRegistry{padding:15px}
+ .subscriptionRequestList{grid-template-columns:minmax(0,1fr);gap:9px}
+ .subscriptionRequestHead{flex-direction:column;gap:8px}
+ .subscriptionRequestHead>span{align-self:flex-start}
+ .subscriptionRequestCard{padding:14px}
+}
