@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - "feat/employee-profiles-p1"
-    paths:
-      - ".github/workflows/export-source.yml"
   workflow_dispatch:
 
 permissions:

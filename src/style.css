@@ -1287,3 +1287,30 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 
 /* Quiet anti-bot honeypot: invisible to people, still present for basic form bots. */
 .inquiryHoneypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+
+
+/* P0 mobile catalog: keep search usable on narrow screens. */
+@media (max-width: 620px) {
+  .catalogTools {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    min-width: 0;
+    margin: 26px 0 14px;
+  }
+  .catalogTools .search {
+    width: 100%;
+    min-width: 0;
+  }
+  .catalogTools .search input {
+    width: 100%;
+    min-width: 0;
+  }
+  .catalogTools .resultCount {
+    align-self: flex-end;
+    white-space: normal;
+    text-align: right;
+  }
+}
