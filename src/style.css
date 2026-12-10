@@ -529,3 +529,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .subscriptionRequestHead>span{align-self:flex-start}
  .subscriptionRequestCard{padding:14px}
 }
+
+
+/* MOBILE MARKETPLACE SEARCH LAYOUT */
+@media(max-width:620px){
+ .catalogTools{flex-direction:column;align-items:stretch;gap:10px;margin:25px 0 14px}
+ .catalogTools .search{width:100%;min-width:0}
+ .catalogTools .search input{min-width:0}
+ .catalogTools .resultCount{align-self:flex-end}
+}
