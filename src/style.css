@@ -1338,3 +1338,9 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 
 /* Clear disclosure for the local-only inquiry demo. */
 .inquiryDemoNotice{max-width:620px;margin:16px 0 0;padding:12px 14px;border:1px solid #d8bd8b55;border-radius:12px;background:#d8bd8b0d;color:#d9cdb7;font-size:12px;line-height:1.6}
+
+
+/* Monthly subscription price in Marketplace cards */
+.employeeMonthlyPrice{display:flex;align-items:baseline;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(217,194,154,.2);color:var(--text,#f4f0e8)}
+.employeeMonthlyPrice strong{font-size:1.05rem;font-weight:700;letter-spacing:.01em}
+.employeeMonthlyPrice small{font-size:.75rem;opacity:.72}
