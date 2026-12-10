@@ -322,3 +322,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .viComposer button:disabled{opacity:.35;cursor:not-allowed}
 .viFoot{flex:none}
 @media(max-width:620px){.viPanel{max-height:calc(100dvh - 94px)}.viChatLog{max-height:34vh;min-height:90px}}
+
+
+/* INDIVIDUAL AI EMPLOYEE PRICING — DEMO LABELS */
+.employeePrice{display:block!important;margin-top:8px;color:#d9c29a!important;font-weight:700;letter-spacing:.01em}.employeePriceLine{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}.employeePriceLine b{color:#d9c29a;font-size:18px}.employeePriceLine span{color:#aaa3b8;font-size:12px}
