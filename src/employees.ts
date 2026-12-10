@@ -144,7 +144,7 @@ const examples:Record<string,{task:string,result:string[]}> = {
 "Право":{task:"Провести первичную структурную проверку проекта договора и подготовить вопросы юристу.",result:["Список ключевых условий договора","Пункты, требующие профессиональной правовой проверки","Вопросы для консультации с квалифицированным юристом"]}
 };
 export const employees:Employee[]=rows.map(([id,name,role,task,category,vip])=>({
-  id,name,role,task,category,vip,avatar:`/personas/${id}.webp`,
+  id,name,role,task,category,vip,avatar:"",
   summary:`${role} помогает организовать работу по направлению «${task.toLowerCase()}» и подготовить материалы для проверки человеком.`,
   deliverables:outputs[category]||["Структура задачи и план действий","Рабочие материалы для проверки","Итоговая сводка и следующие шаги"],
   firstSteps:workflows[category]||["Уточнить цель и ожидаемый результат","Собрать исходные материалы","Согласовать критерии проверки"],
