@@ -59,7 +59,7 @@ test("enabled AI runtime rejects missing idempotency key before database access"
   const res = responseRecorder();
   await handler({
     method: "POST", url: "/api/v1/requests/run",
-    headers: { authorization: "Bearer vyr_12345678.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" },
+    headers: { authorization: "Bearer vyr_12345678.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ" },
     body: { agent_key: "sales", messages: [{ role: "user", content: "Hello" }] },
   }, res);
   assert.equal(res.statusCode, 400);
@@ -91,7 +91,7 @@ test("enabled AI runtime validates request shape before database access", async 
   const res = responseRecorder();
   await handler({
     method: "POST", url: "/api/v1/requests/run",
-    headers: { authorization: "Bearer vyr_12345678.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", "idempotency-key": "11111111-1111-4111-8111-111111111111" },
+    headers: { authorization: "Bearer vyr_12345678.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ", "idempotency-key": "11111111-1111-4111-8111-111111111111" },
     body: { agent_key: "sales", messages: [{ role: "user", content: "Hello" }], admin: true },
   }, res);
   assert.equal(res.statusCode, 400);
