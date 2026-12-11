@@ -82,3 +82,11 @@ Inspected the actual server routes and Supabase migrations on this branch:
 2. Verify cloud project listing and one controlled import against the real Supabase project, then retry import to prove duplicate protection.
 3. Run browser QA for signed-in and signed-out states.
 4. Run history / trace runtime remains MISSING. Do not enable AI execution merely by changing the 503 response: rate limiting, provider execution, permission checks, trace persistence, and failure handling must be implemented and tested first.
+
+
+## AI run history / Trace foundation update
+
+- Added migration `202612110002_veyra_ai_trace_p0.sql` defining owner-scoped AI run and event tables, bounded summaries/metadata, lifecycle status constraints, indexes, composite ownership foreign keys and service-role-only writes.
+- Added read-only authenticated endpoints: `GET /api/developer/runs` and `GET /api/developer/runs/:id/events`. Event reads first verify that the parent run belongs to the authenticated user.
+- Added tests for owner filtering, read-only behavior, and preventing event access when the parent run is not owned by the caller.
+- This is storage/API foundation only. No run creation endpoint, provider execution, synthetic records, UI history claim, or live AI execution is enabled. Migration application and runtime verification remain pending.
