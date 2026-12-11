@@ -85,7 +85,7 @@ export default async function handler(req, res) {
     try {
       if (route === "projects" && req.method === "GET") {
         const query = new URLSearchParams({
-          select: "id,workspace_id,title,summary,payload,status,created_at,updated_at,archived_at",
+          select: "id,workspace_id,title,summary,payload,source_key,status,created_at,updated_at,archived_at",
           owner_id: `eq.${user.id}`, archived_at: "is.null",
           order: "updated_at.desc", limit: "50",
         });
@@ -94,13 +94,17 @@ export default async function handler(req, res) {
 
       if (route === "projects" && req.method === "POST") {
         if (req.body?.approved !== true) return json(res, 403, { error: "APPROVAL_REQUIRED" });
-        const allowedFields = new Set(["approved", "title", "summary", "payload"]);
+        const allowedFields = new Set(["approved", "title", "summary", "payload", "source_key"]);
         if (Object.keys(req.body || {}).some(key => !allowedFields.has(key))) {
           return json(res, 400, { error: "INVALID_FIELDS" });
         }
         const title = typeof req.body?.title === "string" ? req.body.title.trim() : "";
         const summary = req.body?.summary === undefined ? "" : req.body.summary;
         const payload = req.body?.payload ?? {};
+        const sourceKey = req.body?.source_key ?? null;
+        if (sourceKey !== null && (typeof sourceKey !== "string" || !/^[a-z0-9:_-]{1,160}$/i.test(sourceKey))) {
+          return json(res, 400, { error: "INVALID_SOURCE_KEY" });
+        }
         if (!title || title.length > 160) return json(res, 400, { error: "INVALID_TITLE" });
         if (typeof summary !== "string" || summary.trim().length > 2000) {
           return json(res, 400, { error: "INVALID_SUMMARY" });
@@ -115,17 +119,27 @@ export default async function handler(req, res) {
         const workspaces = await db(config, `/rest/v1/veyra_workspaces?${workspacesQuery}`);
         const workspaceId = workspaces?.[0]?.id;
         if (!workspaceId) return json(res, 409, { error: "WORKSPACE_NOT_FOUND" });
-        const rows = await db(config, "/rest/v1/veyra_projects", {
+        const projectQuery = sourceKey
+          ? "?on_conflict=owner_id,source_key"
+          : "";
+        const rows = await db(config, `/rest/v1/veyra_projects${projectQuery}`, {
           method: "POST",
-          headers: { Prefer: "return=representation" },
+          headers: { Prefer: sourceKey ? "resolution=ignore-duplicates,return=representation" : "return=representation" },
           body: JSON.stringify({
             workspace_id: workspaceId, owner_id: user.id, title, summary: summary.trim(), payload,
-            status: "draft",
+            source_key: sourceKey, status: "draft",
           }),
         });
-        return rows?.[0]
-          ? json(res, 201, { project: rows[0] })
-          : json(res, 502, { error: "PROJECT_CREATE_FAILED" });
+        if (rows?.[0]) return json(res, 201, { project: rows[0], imported: true });
+        if (sourceKey) {
+          const existingQuery = new URLSearchParams({
+            select: "id,workspace_id,title,summary,payload,source_key,status,created_at,updated_at,archived_at",
+            owner_id: `eq.${user.id}`, source_key: `eq.${sourceKey}`, limit: "1",
+          });
+          const existing = await db(config, `/rest/v1/veyra_projects?${existingQuery}`);
+          if (existing?.[0]) return json(res, 200, { project: existing[0], imported: false, duplicate: true });
+        }
+        return json(res, 502, { error: "PROJECT_CREATE_FAILED" });
       }
 
       const projectMatch = route.match(/^projects\/([0-9a-f-]+)$/i);
