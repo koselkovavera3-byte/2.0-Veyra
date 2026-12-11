@@ -10,6 +10,10 @@ const route = readFileSync(
   new URL("../api/developer/[...path].js", import.meta.url),
   "utf8",
 );
+const runtime = readFileSync(
+  new URL("../api/lib/ai-runtime.js", import.meta.url),
+  "utf8",
+);
 
 test("AI reservation migration keeps idempotency unique per owner", () => {
   assert.match(migration, /unique index if not exists veyra_ai_runs_owner_idempotency_uidx[\s\S]*owner_id, idempotency_key/);
@@ -31,8 +35,9 @@ test("reservation atomically creates run, initial trace event, and usage ledger 
   assert.match(migration, /from public, anon, authenticated/);
 });
 
-test("live AI route remains fail-closed until runtime is fully integrated", () => {
-  assert.match(route, /LIVE_REQUESTS_NOT_ENABLED/);
+test("live AI route dispatches to a runtime that remains fail-closed by default", () => {
+  assert.match(route, /if \(pathname === "\/api\/v1\/requests\/run"\)\s*\{\s*return handleAiRun\(req, res\);/);
+  assert.match(runtime, /VEYRA_AI_RUNTIME_ENABLED !== "true"[\s\S]*LIVE_REQUESTS_NOT_ENABLED/);
 });
 
 const lifecycle = readFileSync(
