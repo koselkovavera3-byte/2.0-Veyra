@@ -19,14 +19,12 @@ create table if not exists public.veyra_projects (
   foreign key (workspace_id, owner_id)
     references public.veyra_workspaces(id, owner_id) on delete cascade,
   unique (id, workspace_id, owner_id),
+  unique (owner_id, source_key),
   check (
     (status = 'archived' and archived_at is not null)
     or (status <> 'archived' and archived_at is null)
   )
 );
-
-create unique index if not exists veyra_projects_owner_source_key_uidx
-  on public.veyra_projects(owner_id, source_key) where source_key is not null;
 
 create index if not exists veyra_projects_owner_updated_idx
   on public.veyra_projects(owner_id, updated_at desc);
