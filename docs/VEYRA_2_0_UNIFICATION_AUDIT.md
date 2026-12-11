@@ -123,3 +123,13 @@ Read-only review of the current release branch after Trace UI completion:
 6. Keep the 503 kill switch until the above checks pass and a controlled end-to-end test is completed.
 
 No production, main-branch, Supabase, or deployment settings were changed during this audit.
+
+
+### Yandex AI Studio adapter foundation
+
+- Added an isolated server-side adapter at `api/lib/yandex-provider.js` for the official OpenAI-compatible Chat Completions endpoint `https://ai.api.cloud.yandex.net/v1/chat/completions`.
+- Uses `Authorization: Api-Key …`, `OpenAI-Project: <folder_ID>`, and model URI `gpt://<folder_ID>/yandexgpt/latest`, following the [official Yandex AI Studio basic request guide](https://yandex.cloud/en/docs/ai-studio/operations/generation/completions-basic).
+- Server environment: `YANDEX_API_KEY` (or legacy `VEYRA_AI_API_KEY`) and `YANDEX_FOLDER_ID`; optional `YANDEX_MODEL`. The folder ID is required and is not interchangeable with the API key.
+- Adapter validates roles, message count and input size; bounds generation options; applies a timeout; and maps provider/network failures to sanitized error codes.
+- Added mocked tests for request shape, missing configuration, invalid input, input bounds, and sanitized provider errors.
+- The adapter is NOT connected to `POST /api/v1/requests/run`. The route remains fail-closed with HTTP 503; no live provider call, database write, or production enablement has occurred. Rate/quota gating, idempotency, explicit agent/tool permissions, Trace writes, and end-to-end checks remain release blockers.
