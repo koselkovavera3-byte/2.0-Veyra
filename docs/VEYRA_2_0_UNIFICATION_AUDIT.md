@@ -18,15 +18,13 @@ Date: 2026-12-11
 | Employee subscriptions | 1, 6 and 12 month plans; local demo request records | PARTIAL — no payment or automatic activation |
 | VI helper | VI state and page guidance are present in `src/main.tsx` | DONE — site guidance, not proof of autonomous execution |
 | Team builder | Project brief and team selection are present | PARTIAL — demo workflow |
-| Personal cabinet | Local browser workspace, history and employee subscription records | PARTIAL — not cloud-synced |
-| Developer access | `src/DeveloperAccess.tsx` uses Supabase Auth and developer API endpoints | PARTIAL — requires valid deployment configuration and backend |
+| Personal cabinet | Local browser workspace, history and employee subscription records; developer cabinet now lists cloud projects and offers explicit import | PARTIAL — main workspace data remains local until imported; cloud schema must be applied |
+| Developer access | `src/DeveloperAccess.tsx` uses Supabase Auth, API-key endpoints, cloud project list and explicit local import | PARTIAL — requires valid deployment configuration and applied migration |
 | Live AI execution | UI explicitly labels several flows as demo; no successful live model execution was verified in this audit | MISSING / NOT VERIFIED |
 
 ## CI evidence
 
-At commit `ad0e68ef325d3456594769801df32427e8114991`, GitHub Actions reported the `VEYRA CI` workflow as completed with conclusion `success`. The job was named `TypeScript, build and developer API tests`.
-
-This CI result applies to that commit, not automatically to later commits.
+At commit `28486defc4569528c333994900af7a626c00b9a0`, GitHub Actions run `48842692759` reported `VEYRA CI` as completed with conclusion `success`. The `TypeScript, build and developer API tests` job completed successfully, including `npm run test:developer-api` and `npm run build`.
 
 ## Integration comparison
 
@@ -54,7 +52,8 @@ Inspected the actual server routes and Supabase migrations on this branch:
 - `api/v1/[...path].js` is only a re-export of the developer handler.
 - `POST /api/v1/requests/run` deliberately returns HTTP 503 with `LIVE_REQUESTS_NOT_ENABLED`. It does not execute an AI request.
 - `api/health.js` reports environment-variable presence, explicitly not successful provider, database, or migration verification.
-- Migration `202612090001_veyra_developer_api_p0.sql` creates workspaces, API-key registry, usage ledger, RLS policies and active-key limit. It does not create project/task/run-history storage.
+- Migration `202612090001_veyra_developer_api_p0.sql` creates workspaces, API-key registry, usage ledger, RLS policies and active-key limit.
+- New migration `202612110001_veyra_projects_p0.sql` defines owner-scoped project storage, workspace ownership FK, RLS and an owner/source-key unique constraint for idempotent imports. It is committed but has NOT been confirmed applied in Supabase.
 - The other migrations cover public inquiries and admin inbox/archive, not user workspace projects or AI run history.
 
 ### Updated statuses
@@ -65,7 +64,21 @@ Inspected the actual server routes and Supabase migrations on this branch:
 | API-key validation | PARTIAL | Validation route exists; live database integration not verified |
 | AI request execution | BLOCKED / intentionally disabled | `/api/v1/requests/run` returns 503 |
 | Usage history | PARTIAL | Read endpoint and table exist; populated usage requires an execution path that is currently disabled |
-| Cloud projects / persistent workspace | MISSING | No project persistence route or project table in the inspected API/migrations |
+| Cloud projects / persistent workspace | PARTIAL | Owner-scoped GET/POST/PATCH/archive API and cloud project listing/import UI added; migration is committed but not applied/verified in Supabase |
 | Run history / trace runtime | MISSING | No AI execution route or run-history table in the inspected API/migrations |
 
-Next implementation target should be a separately scoped P0 design for project persistence and trace/run records, followed by tests and review. Do not enable AI execution merely by changing the 503 response: rate limiting, provider execution, permission checks, trace persistence, and failure handling must be implemented and tested first.
+### Project persistence implementation update
+
+- Added `GET /api/developer/projects`, `POST /api/developer/projects`, `PATCH /api/developer/projects/:id`, and soft-archive `DELETE /api/developer/projects/:id`.
+- Every query is filtered by the authenticated owner; workspace ID is derived server-side. Writes require explicit approval. Payloads are size-bounded and client-supplied ownership fields are rejected.
+- Added `source_key` idempotency for local imports so retries do not duplicate the same proposal/order for the same owner.
+- Developer cabinet now lists cloud projects and offers an explicit import action for local `veyra-demo-proposals` and `veyra-demo-orders`. Import does not run automatically. Client profile, subscriptions, favorites and other local browser state are not included.
+- Added tests for owner isolation, approval, malformed inputs, archive confirmation and idempotent imports.
+- CI for commit `28486defc4569528c333994900af7a626c00b9a0` passed. Production and `main` remain unchanged.
+
+### Remaining release gates
+
+1. Apply `supabase/migrations/202612110001_veyra_projects_p0.sql` in the intended Supabase project and verify the table/constraints/RLS. Repository commit alone does not migrate the database.
+2. Verify cloud project listing and one controlled import against the real Supabase project, then retry import to prove duplicate protection.
+3. Run browser QA for signed-in and signed-out states.
+4. Run history / trace runtime remains MISSING. Do not enable AI execution merely by changing the 503 response: rate limiting, provider execution, permission checks, trace persistence, and failure handling must be implemented and tested first.
