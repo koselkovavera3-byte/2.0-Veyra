@@ -86,10 +86,10 @@ export default async function handler(req, res) {
       if (route === "projects" && req.method === "GET") {
         const query = new URLSearchParams({
           select: "id,workspace_id,title,summary,payload,status,created_at,updated_at,archived_at",
-          owner_id: \`eq.\${user.id}\`, archived_at: "is.null",
+          owner_id: `eq.${user.id}`, archived_at: "is.null",
           order: "updated_at.desc", limit: "50",
         });
-        return json(res, 200, { projects: await db(config, \`/rest/v1/veyra_projects?\${query}\`) || [] });
+        return json(res, 200, { projects: await db(config, `/rest/v1/veyra_projects?${query}`) || [] });
       }
 
       if (route === "projects" && req.method === "POST") {
@@ -105,8 +105,8 @@ export default async function handler(req, res) {
         if (Buffer.byteLength(JSON.stringify(payload), "utf8") > 65536) {
           return json(res, 413, { error: "PAYLOAD_TOO_LARGE" });
         }
-        const workspacesQuery = new URLSearchParams({ select: "id", owner_id: \`eq.\${user.id}\`, limit: "1" });
-        const workspaces = await db(config, \`/rest/v1/veyra_workspaces?\${workspacesQuery}\`);
+        const workspacesQuery = new URLSearchParams({ select: "id", owner_id: `eq.${user.id}`, limit: "1" });
+        const workspaces = await db(config, `/rest/v1/veyra_workspaces?${workspacesQuery}`);
         const workspaceId = workspaces?.[0]?.id;
         if (!workspaceId) return json(res, 409, { error: "WORKSPACE_NOT_FOUND" });
         const rows = await db(config, "/rest/v1/veyra_projects", {
@@ -154,11 +154,11 @@ export default async function handler(req, res) {
         if (Object.keys(update).length === 0) return json(res, 400, { error: "NO_VALID_FIELDS" });
         update.updated_at = new Date().toISOString();
         const query = new URLSearchParams({
-          id: \`eq.\${projectMatch[1]}\`, owner_id: \`eq.\${user.id}\`,
+          id: `eq.${projectMatch[1]}`, owner_id: `eq.${user.id}`,
           archived_at: "is.null",
           select: "id,workspace_id,title,summary,payload,status,created_at,updated_at,archived_at",
         });
-        const rows = await db(config, \`/rest/v1/veyra_projects?\${query}\`, {
+        const rows = await db(config, `/rest/v1/veyra_projects?${query}`, {
           method: "PATCH", headers: { Prefer: "return=representation" },
           body: JSON.stringify(update),
         });
@@ -171,10 +171,10 @@ export default async function handler(req, res) {
         if (req.body?.confirmArchive !== true) return json(res, 400, { error: "ARCHIVE_CONFIRMATION_REQUIRED" });
         const now = new Date().toISOString();
         const query = new URLSearchParams({
-          id: \`eq.\${projectMatch[1]}\`, owner_id: \`eq.\${user.id}\`,
+          id: `eq.${projectMatch[1]}`, owner_id: `eq.${user.id}`,
           archived_at: "is.null", select: "id,title,status,archived_at",
         });
-        const rows = await db(config, \`/rest/v1/veyra_projects?\${query}\`, {
+        const rows = await db(config, `/rest/v1/veyra_projects?${query}`, {
           method: "PATCH", headers: { Prefer: "return=representation" },
           body: JSON.stringify({ status: "archived", archived_at: now, updated_at: now }),
         });
