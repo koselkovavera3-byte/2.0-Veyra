@@ -55,3 +55,22 @@ test("AI run completion is owner-scoped and terminal exactly once", () => {
   assert.match(lifecycle, /status = v_status[\s\S]*completed_at = pg_catalog\.now\(\)/);
   assert.match(lifecycle, /revoke all on function public\.veyra_finish_ai_run[\s\S]*from public, anon, authenticated/);
 });
+
+const recovery = readFileSync(
+  new URL("../supabase/migrations/202612120003_veyra_ai_runtime_lease_recovery_p0.sql", import.meta.url),
+  "utf8",
+);
+
+test("AI run claims receive a bounded lease and completion clears it", () => {
+  assert.match(recovery, /lease_expires_at = pg_catalog\.now\(\) \+ interval '120 seconds'/);
+  assert.match(recovery, /completed_at = pg_catalog\.now\(\),\s*lease_expires_at = null/);
+});
+
+test("expired AI runs are owner/workspace scoped, locked safely, and never auto-retried", () => {
+  assert.match(recovery, /r\.owner_id = p_owner_id[\s\S]*r\.workspace_id = p_workspace_id/);
+  assert.match(recovery, /for update skip locked/);
+  assert.match(recovery, /AI_RUN_LEASE_EXPIRED/);
+  assert.match(recovery, /'retry', false/);
+  assert.match(recovery, /grant execute on function public\.veyra_recover_expired_ai_runs[\s\S]*to service_role/);
+  assert.match(runtime, /rpc\/veyra_recover_expired_ai_runs/);
+});
