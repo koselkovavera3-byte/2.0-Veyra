@@ -69,6 +69,8 @@ test("AI run claims receive a bounded lease and completion clears it", () => {
 test("expired AI runs are owner/workspace scoped, locked safely, and never auto-retried", () => {
   assert.match(recovery, /r\.owner_id = p_owner_id[\s\S]*r\.workspace_id = p_workspace_id/);
   assert.match(recovery, /for update skip locked/);
+  assert.match(recovery, /p_limit < 1 or p_limit > 100/);
+  assert.match(recovery, /r\.lease_expires_at <= pg_catalog\.now\(\)/);
   assert.match(recovery, /AI_RUN_LEASE_EXPIRED/);
   assert.match(recovery, /'retry', false/);
   assert.match(recovery, /grant execute on function public\.veyra_recover_expired_ai_runs[\s\S]*to service_role/);
