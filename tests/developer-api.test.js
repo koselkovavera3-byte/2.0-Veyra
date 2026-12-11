@@ -1063,3 +1063,59 @@ test("project import rejects malformed idempotency keys", async () => {
   assert.equal(res.body.error, "INVALID_SOURCE_KEY");
   assert.equal(databaseCalls, 0);
 });
+
+
+test("AI run history is owner-scoped and read-only through the developer API", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerId = "00000000-0000-4000-8000-000000000001";
+  const otherOwner = "00000000-0000-4000-8000-000000000002";
+  let runQuery = null;
+  let runWrites = 0;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") return new Response(JSON.stringify({ id: ownerId }), { status: 200 });
+    if (url.pathname === "/rest/v1/veyra_ai_runs") {
+      runQuery = url.searchParams;
+      if (init.method && init.method !== "GET") runWrites++;
+      return new Response(JSON.stringify([
+        { id: "33333333-3333-4333-8333-333333333333", owner_id: ownerId, status: "succeeded" },
+        { id: "44444444-4444-4444-8444-444444444444", owner_id: otherOwner, status: "failed" },
+      ].filter(row => row.owner_id === runQuery.get("owner_id").replace("eq.", ""))), { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({ method: "GET", url: "/api/developer/runs", headers: { authorization: "Bearer owner-session" } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(runQuery.get("owner_id"), "eq." + ownerId);
+  assert.equal(res.body.runs.length, 1);
+  assert.equal(res.body.runs[0].status, "succeeded");
+  assert.equal(runWrites, 0);
+});
+
+test("AI run events require an owner-scoped parent run before reading events", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerId = "00000000-0000-4000-8000-000000000001";
+  const runId = "33333333-3333-4333-8333-333333333333";
+  let eventRead = false;
+  globalThis.fetch = async input => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") return new Response(JSON.stringify({ id: ownerId }), { status: 200 });
+    if (url.pathname === "/rest/v1/veyra_ai_runs") {
+      assert.equal(url.searchParams.get("id"), "eq." + runId);
+      assert.equal(url.searchParams.get("owner_id"), "eq." + ownerId);
+      return new Response("[]", { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_ai_run_events") { eventRead = true; return new Response("[]", { status: 200 }); }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({ method: "GET", url: "/api/developer/runs/" + runId + "/events", headers: { authorization: "Bearer owner-session" } }, res);
+  assert.equal(res.statusCode, 404);
+  assert.equal(res.body.error, "RUN_NOT_FOUND");
+  assert.equal(eventRead, false);
+});
