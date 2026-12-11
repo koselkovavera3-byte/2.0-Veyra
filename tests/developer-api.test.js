@@ -821,3 +821,150 @@ test("API key creation maps the database active-key cap to a conflict", async ()
   assert.equal(res.body.error, "ACTIVE_API_KEY_LIMIT_REACHED");
   assert.equal(res.body.key, undefined);
 });
+
+
+test("project creation requires explicit approval before workspace or database access", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  let databaseCalls = 0;
+  globalThis.fetch = async input => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "00000000-0000-4000-8000-000000000001" }), { status: 200 });
+    }
+    databaseCalls++;
+    throw new Error("Database must not be accessed without approval");
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "POST", url: "/api/developer/projects",
+    headers: { authorization: "Bearer owner-session" },
+    body: { approved: false, title: "Test project", payload: {} },
+  }, res);
+  assert.equal(res.statusCode, 403);
+  assert.equal(res.body.error, "APPROVAL_REQUIRED");
+  assert.equal(databaseCalls, 0);
+});
+
+test("project creation derives owner and workspace from the authenticated session", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerId = "00000000-0000-4000-8000-000000000001";
+  const workspaceId = "22222222-2222-4222-8222-222222222222";
+  let inserted = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: ownerId }), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_workspaces") {
+      assert.equal(url.searchParams.get("owner_id"), "eq." + ownerId);
+      return new Response(JSON.stringify([{ id: workspaceId }]), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_projects" && init.method === "POST") {
+      inserted = JSON.parse(init.body);
+      return new Response(JSON.stringify([{ id: "33333333-3333-4333-8333-333333333333", ...inserted }]), { status: 201 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "POST", url: "/api/developer/projects",
+    headers: { authorization: "Bearer owner-session" },
+    body: {
+      approved: true, title: "Сайт компании", summary: "Первый проект",
+      payload: { task: "Создать сайт", team: ["Вера", "Миша"] },
+      owner_id: "99999999-9999-4999-8999-999999999999",
+      workspace_id: "88888888-8888-4888-8888-888888888888",
+    },
+  }, res);
+  assert.equal(res.statusCode, 201);
+  assert.equal(inserted.owner_id, ownerId);
+  assert.equal(inserted.workspace_id, workspaceId);
+  assert.equal(inserted.title, "Сайт компании");
+  assert.equal(res.body.project.id, "33333333-3333-4333-8333-333333333333");
+});
+
+test("project reads are filtered to the authenticated owner", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerId = "00000000-0000-4000-8000-000000000001";
+  let query = null;
+  globalThis.fetch = async input => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: ownerId }), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_projects") {
+      query = url.searchParams;
+      return new Response(JSON.stringify([{ id: "project-a", title: "Owner A project" }]), { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "GET", url: "/api/developer/projects",
+    headers: { authorization: "Bearer owner-session" },
+  }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(query.get("owner_id"), "eq." + ownerId);
+  assert.equal(query.get("archived_at"), "is.null");
+  assert.equal(res.body.projects[0].title, "Owner A project");
+});
+
+test("project update cannot modify another owner's record", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerId = "00000000-0000-4000-8000-000000000001";
+  const foreignProjectId = "44444444-4444-4444-8444-444444444444";
+  let updateQuery = null;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: ownerId }), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_projects" && init.method === "PATCH") {
+      updateQuery = url.searchParams;
+      return new Response("[]", { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "PATCH", url: "/api/developer/projects/" + foreignProjectId,
+    headers: { authorization: "Bearer owner-session" },
+    body: { approved: true, title: "Hijack attempt" },
+  }, res);
+  assert.equal(res.statusCode, 404);
+  assert.equal(res.body.error, "PROJECT_NOT_FOUND");
+  assert.equal(updateQuery.get("id"), "eq." + foreignProjectId);
+  assert.equal(updateQuery.get("owner_id"), "eq." + ownerId);
+});
+
+test("project archive requires explicit confirmation", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  let databaseCalls = 0;
+  globalThis.fetch = async input => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "00000000-0000-4000-8000-000000000001" }), { status: 200 });
+    }
+    databaseCalls++;
+    throw new Error("Database must not be accessed without archive confirmation");
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "DELETE", url: "/api/developer/projects/44444444-4444-4444-8444-444444444444",
+    headers: { authorization: "Bearer owner-session" },
+    body: { confirmArchive: false },
+  }, res);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.error, "ARCHIVE_CONFIRMATION_REQUIRED");
+  assert.equal(databaseCalls, 0);
+});
