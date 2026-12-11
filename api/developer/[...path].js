@@ -83,6 +83,106 @@ export default async function handler(req, res) {
     if (!user) return json(res, 401, { error: "UNAUTHORIZED" });
 
     try {
+      if (route === "projects" && req.method === "GET") {
+        const query = new URLSearchParams({
+          select: "id,workspace_id,title,summary,payload,status,created_at,updated_at,archived_at",
+          owner_id: \`eq.\${user.id}\`, archived_at: "is.null",
+          order: "updated_at.desc", limit: "50",
+        });
+        return json(res, 200, { projects: await db(config, \`/rest/v1/veyra_projects?\${query}\`) || [] });
+      }
+
+      if (route === "projects" && req.method === "POST") {
+        if (req.body?.approved !== true) return json(res, 403, { error: "APPROVAL_REQUIRED" });
+        const title = typeof req.body?.title === "string" ? req.body.title.trim() : "";
+        const summary = typeof req.body?.summary === "string" ? req.body.summary.trim() : "";
+        const payload = req.body?.payload ?? {};
+        if (!title || title.length > 160) return json(res, 400, { error: "INVALID_TITLE" });
+        if (summary.length > 2000) return json(res, 400, { error: "INVALID_SUMMARY" });
+        if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+          return json(res, 400, { error: "INVALID_PAYLOAD" });
+        }
+        if (Buffer.byteLength(JSON.stringify(payload), "utf8") > 65536) {
+          return json(res, 413, { error: "PAYLOAD_TOO_LARGE" });
+        }
+        const workspacesQuery = new URLSearchParams({ select: "id", owner_id: \`eq.\${user.id}\`, limit: "1" });
+        const workspaces = await db(config, \`/rest/v1/veyra_workspaces?\${workspacesQuery}\`);
+        const workspaceId = workspaces?.[0]?.id;
+        if (!workspaceId) return json(res, 409, { error: "WORKSPACE_NOT_FOUND" });
+        const rows = await db(config, "/rest/v1/veyra_projects", {
+          method: "POST",
+          headers: { Prefer: "return=representation" },
+          body: JSON.stringify({
+            workspace_id: workspaceId, owner_id: user.id, title, summary, payload,
+            status: "draft",
+          }),
+        });
+        return rows?.[0]
+          ? json(res, 201, { project: rows[0] })
+          : json(res, 502, { error: "PROJECT_CREATE_FAILED" });
+      }
+
+      const projectMatch = route.match(/^projects\/([0-9a-f-]+)$/i);
+      if (projectMatch && !isUuid(projectMatch[1])) {
+        return json(res, 400, { error: "INVALID_PROJECT_ID" });
+      }
+      if (projectMatch && req.method === "PATCH") {
+        if (req.body?.approved !== true) return json(res, 403, { error: "APPROVAL_REQUIRED" });
+        const update = {};
+        if (Object.hasOwn(req.body || {}, "title")) {
+          if (typeof req.body.title !== "string" || !req.body.title.trim() || req.body.title.trim().length > 160) {
+            return json(res, 400, { error: "INVALID_TITLE" });
+          }
+          update.title = req.body.title.trim();
+        }
+        if (Object.hasOwn(req.body || {}, "summary")) {
+          if (typeof req.body.summary !== "string" || req.body.summary.trim().length > 2000) {
+            return json(res, 400, { error: "INVALID_SUMMARY" });
+          }
+          update.summary = req.body.summary.trim();
+        }
+        if (Object.hasOwn(req.body || {}, "payload")) {
+          const payload = req.body.payload;
+          if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+            return json(res, 400, { error: "INVALID_PAYLOAD" });
+          }
+          if (Buffer.byteLength(JSON.stringify(payload), "utf8") > 65536) {
+            return json(res, 413, { error: "PAYLOAD_TOO_LARGE" });
+          }
+          update.payload = payload;
+        }
+        if (Object.keys(update).length === 0) return json(res, 400, { error: "NO_VALID_FIELDS" });
+        update.updated_at = new Date().toISOString();
+        const query = new URLSearchParams({
+          id: \`eq.\${projectMatch[1]}\`, owner_id: \`eq.\${user.id}\`,
+          archived_at: "is.null",
+          select: "id,workspace_id,title,summary,payload,status,created_at,updated_at,archived_at",
+        });
+        const rows = await db(config, \`/rest/v1/veyra_projects?\${query}\`, {
+          method: "PATCH", headers: { Prefer: "return=representation" },
+          body: JSON.stringify(update),
+        });
+        return rows?.[0]
+          ? json(res, 200, { project: rows[0] })
+          : json(res, 404, { error: "PROJECT_NOT_FOUND" });
+      }
+
+      if (projectMatch && req.method === "DELETE") {
+        if (req.body?.confirmArchive !== true) return json(res, 400, { error: "ARCHIVE_CONFIRMATION_REQUIRED" });
+        const now = new Date().toISOString();
+        const query = new URLSearchParams({
+          id: \`eq.\${projectMatch[1]}\`, owner_id: \`eq.\${user.id}\`,
+          archived_at: "is.null", select: "id,title,status,archived_at",
+        });
+        const rows = await db(config, \`/rest/v1/veyra_projects?\${query}\`, {
+          method: "PATCH", headers: { Prefer: "return=representation" },
+          body: JSON.stringify({ status: "archived", archived_at: now, updated_at: now }),
+        });
+        return rows?.[0]
+          ? json(res, 200, { project: rows[0], archived: true })
+          : json(res, 404, { error: "PROJECT_NOT_FOUND" });
+      }
+
       if (route === "keys" && req.method === "GET") {
         const query = new URLSearchParams({
           select: "id,label,key_prefix,scopes,created_at,last_used_at,expires_at,revoked_at",
