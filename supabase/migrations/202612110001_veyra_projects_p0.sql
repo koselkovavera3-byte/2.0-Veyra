@@ -8,6 +8,7 @@ create table if not exists public.veyra_projects (
   owner_id uuid not null references auth.users(id) on delete cascade,
   title text not null check (char_length(title) between 1 and 160),
   summary text not null default '' check (char_length(summary) <= 2000),
+  source_key text check (source_key is null or char_length(source_key) between 1 and 160),
   payload jsonb not null default '{}'::jsonb
     check (jsonb_typeof(payload) = 'object'),
   status text not null default 'draft'
@@ -23,6 +24,9 @@ create table if not exists public.veyra_projects (
     or (status <> 'archived' and archived_at is null)
   )
 );
+
+create unique index if not exists veyra_projects_owner_source_key_uidx
+  on public.veyra_projects(owner_id, source_key) where source_key is not null;
 
 create index if not exists veyra_projects_owner_updated_idx
   on public.veyra_projects(owner_id, updated_at desc);
