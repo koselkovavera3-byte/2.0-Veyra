@@ -276,6 +276,30 @@ export default async function handler(req, res) {
           : json(res, 404, { error: "API_KEY_NOT_FOUND" });
       }
 
+      if (route === "runs" && req.method === "GET") {
+        const query = new URLSearchParams({
+          select: "id,workspace_id,request_id,agent_key,status,input_summary,output_summary,error_code,started_at,completed_at,created_at",
+          owner_id: `eq.${user.id}`, order: "created_at.desc", limit: "50",
+        });
+        return json(res, 200, { runs: await db(config, `/rest/v1/veyra_ai_runs?${query}`) || [] });
+      }
+
+      const runEventsMatch = route.match(/^runs\/([0-9a-f-]+)\/events$/i);
+      if (runEventsMatch && req.method === "GET") {
+        if (!isUuid(runEventsMatch[1])) return json(res, 400, { error: "INVALID_RUN_ID" });
+        const runQuery = new URLSearchParams({
+          select: "id", id: `eq.${runEventsMatch[1]}`, owner_id: `eq.${user.id}`, limit: "1",
+        });
+        const ownedRuns = await db(config, `/rest/v1/veyra_ai_runs?${runQuery}`);
+        if (!ownedRuns?.[0]) return json(res, 404, { error: "RUN_NOT_FOUND" });
+        const eventQuery = new URLSearchParams({
+          select: "id,run_id,event_type,message,metadata,created_at",
+          run_id: `eq.${runEventsMatch[1]}`, owner_id: `eq.${user.id}`,
+          order: "created_at.asc", limit: "200",
+        });
+        return json(res, 200, { events: await db(config, `/rest/v1/veyra_ai_run_events?${eventQuery}`) || [] });
+      }
+
       if (route === "usage" && req.method === "GET") {
         const query = new URLSearchParams({
           select: "id,api_key_id,request_id,trace_id,endpoint,status_code,units,created_at",
