@@ -94,11 +94,17 @@ export default async function handler(req, res) {
 
       if (route === "projects" && req.method === "POST") {
         if (req.body?.approved !== true) return json(res, 403, { error: "APPROVAL_REQUIRED" });
+        const allowedFields = new Set(["approved", "title", "summary", "payload"]);
+        if (Object.keys(req.body || {}).some(key => !allowedFields.has(key))) {
+          return json(res, 400, { error: "INVALID_FIELDS" });
+        }
         const title = typeof req.body?.title === "string" ? req.body.title.trim() : "";
-        const summary = typeof req.body?.summary === "string" ? req.body.summary.trim() : "";
+        const summary = req.body?.summary === undefined ? "" : req.body.summary;
         const payload = req.body?.payload ?? {};
         if (!title || title.length > 160) return json(res, 400, { error: "INVALID_TITLE" });
-        if (summary.length > 2000) return json(res, 400, { error: "INVALID_SUMMARY" });
+        if (typeof summary !== "string" || summary.trim().length > 2000) {
+          return json(res, 400, { error: "INVALID_SUMMARY" });
+        }
         if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
           return json(res, 400, { error: "INVALID_PAYLOAD" });
         }
@@ -113,7 +119,7 @@ export default async function handler(req, res) {
           method: "POST",
           headers: { Prefer: "return=representation" },
           body: JSON.stringify({
-            workspace_id: workspaceId, owner_id: user.id, title, summary, payload,
+            workspace_id: workspaceId, owner_id: user.id, title, summary: summary.trim(), payload,
             status: "draft",
           }),
         });
@@ -128,6 +134,10 @@ export default async function handler(req, res) {
       }
       if (projectMatch && req.method === "PATCH") {
         if (req.body?.approved !== true) return json(res, 403, { error: "APPROVAL_REQUIRED" });
+        const allowedFields = new Set(["approved", "title", "summary", "payload"]);
+        if (Object.keys(req.body || {}).some(key => !allowedFields.has(key))) {
+          return json(res, 400, { error: "INVALID_FIELDS" });
+        }
         const update = {};
         if (Object.hasOwn(req.body || {}, "title")) {
           if (typeof req.body.title !== "string" || !req.body.title.trim() || req.body.title.trim().length > 160) {
