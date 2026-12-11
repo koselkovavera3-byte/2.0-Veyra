@@ -93,6 +93,15 @@ export async function handleAiRun(req, res) {
       return json(res, 401, { error: "API_KEY_INVALID" });
     }
 
+    await rest(config, "/rest/v1/rpc/veyra_recover_expired_ai_runs", {
+      method: "POST",
+      body: JSON.stringify({
+        p_owner_id: key.owner_id,
+        p_workspace_id: key.workspace_id,
+        p_limit: 20,
+      }),
+    });
+
     const inputSummary = messages.find(m => m.role === "user").content.slice(0, 2000);
     const reserved = await rest(config, "/rest/v1/rpc/veyra_reserve_ai_run", {
       method: "POST",
