@@ -34,3 +34,19 @@ test("reservation atomically creates run, initial trace event, and usage ledger 
 test("live AI route remains fail-closed until runtime is fully integrated", () => {
   assert.match(route, /LIVE_REQUESTS_NOT_ENABLED/);
 });
+
+const lifecycle = readFileSync(
+  new URL("../supabase/migrations/202612120002_veyra_ai_runtime_lifecycle_p0.sql", import.meta.url),
+  "utf8",
+);
+
+test("AI run lifecycle allows only queued-to-running claim", () => {
+  assert.match(lifecycle, /status = 'running'[\s\S]*where id = p_run_id[\s\S]*status = 'queued'[\s\S]*started_at is null[\s\S]*completed_at is null/);
+  assert.match(lifecycle, /insert into public\.veyra_ai_run_events/);
+});
+
+test("AI run completion is owner-scoped and terminal exactly once", () => {
+  assert.match(lifecycle, /where id = p_run_id[\s\S]*owner_id = p_owner_id[\s\S]*status = 'running'[\s\S]*completed_at is null/);
+  assert.match(lifecycle, /status = v_status[\s\S]*completed_at = pg_catalog\.now\(\)/);
+  assert.match(lifecycle, /revoke all on function public\.veyra_finish_ai_run[\s\S]*from public, anon, authenticated/);
+});
