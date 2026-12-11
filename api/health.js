@@ -4,6 +4,8 @@ const requiredEnv = [
   "SUPABASE_ANON_KEY",
   "SUPABASE_SERVICE_ROLE_KEY",
   "VEYRA_AI_API_KEY",
+  "YANDEX_API_KEY",
+  "YANDEX_FOLDER_ID",
 ];
 
 export default function handler(req, res) {
@@ -33,9 +35,11 @@ export default function handler(req, res) {
       api_key_store: configured.SUPABASE_URL && configured.SUPABASE_SERVICE_ROLE_KEY
         ? "environment_present_migrations_unverified"
         : "not_configured",
-      ai_provider: configured.VEYRA_AI_API_KEY
+      ai_provider: (configured.YANDEX_API_KEY || configured.VEYRA_AI_API_KEY) && configured.YANDEX_FOLDER_ID
         ? "environment_present_not_verified"
-        : "not_configured",
+        : (configured.YANDEX_API_KEY || configured.VEYRA_AI_API_KEY)
+          ? "folder_id_not_configured"
+          : "not_configured",
       developer_api: "key_management_requires_supabase_auth_service_role_and_migration",
     },
     secrets_exposed: false,
