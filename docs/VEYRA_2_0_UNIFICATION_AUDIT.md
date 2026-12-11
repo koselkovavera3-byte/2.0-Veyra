@@ -90,3 +90,13 @@ Inspected the actual server routes and Supabase migrations on this branch:
 - Added read-only authenticated endpoints: `GET /api/developer/runs` and `GET /api/developer/runs/:id/events`. Event reads first verify that the parent run belongs to the authenticated user.
 - Added tests for owner filtering, read-only behavior, and preventing event access when the parent run is not owned by the caller.
 - This is storage/API foundation only. No run creation endpoint, provider execution, synthetic records, UI history claim, or live AI execution is enabled. Migration application and runtime verification remain pending.
+
+
+### Trace developer UI update
+
+- Developer cabinet now loads the latest 50 owner-scoped AI run records from `GET /api/developer/runs`.
+- Each run can be expanded to load its event timeline from `GET /api/developer/runs/:id/events`; the API verifies ownership of the parent run before returning events.
+- Empty history is explicitly described as no real runs yet. The UI does not create synthetic events or imply that AI execution is active.
+- The Trace event UI and newline correction passed CI at commit `7469f31cd2f6059e82b103a7aa5aba749e880507`, run `48843900308`: developer API tests and production build both succeeded.
+- Run creation and provider execution remain disabled. `POST /api/v1/requests/run` still returns HTTP 503 `LIVE_REQUESTS_NOT_ENABLED`.
+- Supabase migrations `202612110001_veyra_projects_p0.sql` and `202612110002_veyra_ai_trace_p0.sql` remain committed but their application to the target project has not been confirmed. No live database/browser verification is claimed.
