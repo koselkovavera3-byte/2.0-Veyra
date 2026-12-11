@@ -47,7 +47,7 @@ on public.veyra_api_keys(owner_id,created_at desc);
 
 create or replace function public.enforce_veyra_api_key_active_limit()
 returns trigger language plpgsql security definer set search_path = ''
-as $
+as $$
 declare active_key_count integer;
 begin
   -- Empty search_path prevents object shadowing inside this SECURITY DEFINER function.
