@@ -2,7 +2,8 @@ import {useEffect,useRef,useState,type FormEvent} from "react";
 import {Copy,KeyRound,LogOut,RefreshCw,ShieldCheck,Trash2} from "lucide-react";
 type ApiKey={id:string;label:string;key_prefix:string;created_at:string;expires_at?:string|null;revoked_at?:string|null};
 type Usage={id:string;endpoint:string;status_code:number;created_at:string};
-type Project={id:string;title:string;summary:string;status:string;source_key?:string|null;created_at:string;updated_at:string};\ntype AiRun={id:string;agent_key:string;status:"queued"|"running"|"succeeded"|"failed"|"cancelled";input_summary:string;output_summary:string;error_code?:string|null;started_at?:string|null;completed_at?:string|null;created_at:string};
+type Project={id:string;title:string;summary:string;status:string;source_key?:string|null;created_at:string;updated_at:string};
+type AiRun={id:string;agent_key:string;status:"queued"|"running"|"succeeded"|"failed"|"cancelled";input_summary:string;output_summary:string;error_code?:string|null;started_at?:string|null;completed_at?:string|null;created_at:string};
 const url=String(import.meta.env.VITE_SUPABASE_URL||"").replace(/\/$/,"");
 const publicKey=String(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY||"");
 export default function DeveloperAccess(){
