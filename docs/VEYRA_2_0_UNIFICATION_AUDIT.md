@@ -100,3 +100,26 @@ Inspected the actual server routes and Supabase migrations on this branch:
 - The Trace event UI and newline correction passed CI at commit `7469f31cd2f6059e82b103a7aa5aba749e880507`, run `48843900308`: developer API tests and production build both succeeded.
 - Run creation and provider execution remain disabled. `POST /api/v1/requests/run` still returns HTTP 503 `LIVE_REQUESTS_NOT_ENABLED`.
 - Supabase migrations `202612110001_veyra_projects_p0.sql` and `202612110002_veyra_ai_trace_p0.sql` remain committed but their application to the target project has not been confirmed. No live database/browser verification is claimed.
+
+
+### Safe AI runtime preflight audit (2026-12-11)
+
+Read-only review of the current release branch after Trace UI completion:
+
+- `POST /api/v1/requests/run` remains a deliberate fail-closed 503 response. No request body is accepted for execution and no provider is called.
+- `api/v1/[...path].js` only re-exports the developer API handler; it is not an independent AI runtime.
+- The inspected server handler contains API-key validation and read-only Trace endpoints, but no run-creation/event-write path, atomic rate limiter, provider adapter, or permission policy for agent tools.
+- `package.json` has no installed Yandex SDK; the inspected server code has no Yandex endpoint/model configuration. `VEYRA_AI_API_KEY` appears in the health endpoint only as an environment-presence check. This does not establish which provider or API format the key belongs to.
+- The health endpoint intentionally reports `environment_present_not_verified`; it does not prove provider authentication, database connectivity, or migration application.
+- The last known CI run for Trace UI commit `7469f31cd2f6059e82b103a7aa5aba749e880507` is run `48843900308`, completed successfully.
+
+#### Runtime enablement blockers
+
+1. Confirm the target Supabase project and apply the two committed migrations for cloud projects and AI Trace; then verify the resulting tables, constraints and RLS against the live project.
+2. Confirm the intended AI provider and its exact API contract. Do not infer Yandex compatibility from the presence of a generic API key.
+3. Implement an atomic server-side rate/quota gate and idempotency before provider invocation.
+4. Implement run/event persistence with owner/workspace binding, explicit agent/tool permissions, bounded input/output, timeout and sanitized failure handling.
+5. Add mocked provider, quota exhaustion, duplicate request, permission denial, provider timeout/failure and trace-persistence tests.
+6. Keep the 503 kill switch until the above checks pass and a controlled end-to-end test is completed.
+
+No production, main-branch, Supabase, or deployment settings were changed during this audit.
