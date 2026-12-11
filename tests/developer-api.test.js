@@ -994,3 +994,72 @@ test("project creation rejects client-supplied ownership fields", async () => {
   assert.equal(res.body.error, "INVALID_FIELDS");
   assert.equal(databaseCalls, 0);
 });
+
+
+test("project import uses owner-scoped idempotency key and reports existing import", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  const ownerId = "00000000-0000-4000-8000-000000000001";
+  const workspaceId = "22222222-2222-4222-8222-222222222222";
+  let conflictTarget = "";
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: ownerId }), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_workspaces") {
+      return new Response(JSON.stringify([{ id: workspaceId }]), { status: 200 });
+    }
+    if (url.pathname === "/rest/v1/veyra_projects" && init.method === "POST") {
+      conflictTarget = url.searchParams.get("on_conflict");
+      assert.equal(init.headers.Prefer, "resolution=ignore-duplicates,return=representation");
+      return new Response("[]", { status: 201 });
+    }
+    if (url.pathname === "/rest/v1/veyra_projects" && url.searchParams.get("source_key") === "eq.proposal:123") {
+      assert.equal(url.searchParams.get("owner_id"), "eq." + ownerId);
+      return new Response(JSON.stringify([{
+        id: "33333333-3333-4333-8333-333333333333",
+        owner_id: ownerId, source_key: "proposal:123", title: "Existing import",
+      }]), { status: 200 });
+    }
+    throw new Error("Unexpected request: " + url.pathname);
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "POST", url: "/api/developer/projects",
+    headers: { authorization: "Bearer owner-session" },
+    body: {
+      approved: true, title: "Imported proposal", summary: "",
+      payload: { kind: "proposal" }, source_key: "proposal:123",
+    },
+  }, res);
+  assert.equal(conflictTarget, "owner_id,source_key");
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.duplicate, true);
+  assert.equal(res.body.project.source_key, "proposal:123");
+});
+
+test("project import rejects malformed idempotency keys", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  let databaseCalls = 0;
+  globalThis.fetch = async input => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "00000000-0000-4000-8000-000000000001" }), { status: 200 });
+    }
+    databaseCalls++;
+    throw new Error("Invalid source key must be rejected before database access");
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "POST", url: "/api/developer/projects",
+    headers: { authorization: "Bearer owner-session" },
+    body: { approved: true, title: "Bad import", payload: {}, source_key: "proposal/123" },
+  }, res);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.error, "INVALID_SOURCE_KEY");
+  assert.equal(databaseCalls, 0);
+});
