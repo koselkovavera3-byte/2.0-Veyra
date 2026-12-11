@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import { handleAiRun } from "../lib/ai-runtime.js";
 
 const json = (res, status, body) => {
   res.setHeader("Cache-Control", "no-store");
@@ -338,10 +339,7 @@ export default async function handler(req, res) {
   }
 
   if (pathname === "/api/v1/requests/run") {
-    return json(res, 503, {
-      error: "LIVE_REQUESTS_NOT_ENABLED",
-      message: "Запуск AI через API будет включён после подключения проверенного rate limiter, provider и trace runtime.",
-    });
+    return handleAiRun(req, res);
   }
   return json(res, 404, { error: "NOT_FOUND" });
 }
