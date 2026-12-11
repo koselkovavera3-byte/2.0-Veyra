@@ -876,8 +876,6 @@ test("project creation derives owner and workspace from the authenticated sessio
     body: {
       approved: true, title: "Сайт компании", summary: "Первый проект",
       payload: { task: "Создать сайт", team: ["Вера", "Миша"] },
-      owner_id: "99999999-9999-4999-8999-999999999999",
-      workspace_id: "88888888-8888-4888-8888-888888888888",
     },
   }, res);
   assert.equal(res.statusCode, 201);
@@ -966,5 +964,33 @@ test("project archive requires explicit confirmation", async () => {
   }, res);
   assert.equal(res.statusCode, 400);
   assert.equal(res.body.error, "ARCHIVE_CONFIRMATION_REQUIRED");
+  assert.equal(databaseCalls, 0);
+});
+
+
+test("project creation rejects client-supplied ownership fields", async () => {
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
+  let databaseCalls = 0;
+  globalThis.fetch = async input => {
+    const url = new URL(String(input));
+    if (url.pathname === "/auth/v1/user") {
+      return new Response(JSON.stringify({ id: "00000000-0000-4000-8000-000000000001" }), { status: 200 });
+    }
+    databaseCalls++;
+    throw new Error("Untrusted ownership fields must be rejected before database access");
+  };
+  const res = responseRecorder();
+  await handler({
+    method: "POST", url: "/api/developer/projects",
+    headers: { authorization: "Bearer owner-session" },
+    body: {
+      approved: true, title: "Attempted takeover", payload: {},
+      owner_id: "99999999-9999-4999-8999-999999999999",
+    },
+  }, res);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.error, "INVALID_FIELDS");
   assert.equal(databaseCalls, 0);
 });
