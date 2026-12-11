@@ -1,6 +1,7 @@
 const requiredEnv = [
   "SUPABASE_URL",
   "SUPABASE_PUBLISHABLE_KEY",
+  "SUPABASE_ANON_KEY",
   "SUPABASE_SERVICE_ROLE_KEY",
   "VEYRA_AI_API_KEY",
 ];
@@ -26,7 +27,7 @@ export default function handler(req, res) {
     mode: "frontend_demo",
     capabilities: {
       frontend: "available",
-      supabase_auth: configured.SUPABASE_URL && configured.SUPABASE_PUBLISHABLE_KEY
+      supabase_auth: configured.SUPABASE_URL && (configured.SUPABASE_PUBLISHABLE_KEY || configured.SUPABASE_ANON_KEY)
         ? "environment_present_not_verified"
         : "not_configured",
       api_key_store: configured.SUPABASE_URL && configured.SUPABASE_SERVICE_ROLE_KEY
