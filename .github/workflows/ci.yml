@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feat/employee-profiles-p1
+      - release/veyra-2.0-unification
   pull_request:
     branches:
       - main
