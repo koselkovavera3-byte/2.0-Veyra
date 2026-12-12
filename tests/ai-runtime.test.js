@@ -51,6 +51,24 @@ test("AI runtime stays disabled unless the explicit server feature flag is true"
   assert.equal(calls, 0);
 });
 
+test("AI runtime does not require the browser-facing Supabase public key", async () => {
+  configure();
+  delete process.env.SUPABASE_PUBLISHABLE_KEY;
+  delete process.env.SUPABASE_ANON_KEY;
+  process.env.VEYRA_AI_RUNTIME_ENABLED = "true";
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; throw new Error("No database call expected"); };
+  const res = responseRecorder();
+  await handler({
+    method: "POST", url: "/api/v1/requests/run",
+    headers: { authorization: "Bearer not-a-veyra-key", "idempotency-key": "11111111-1111-4111-8111-111111111111" },
+    body: { agent_key: "sales", messages: [{ role: "user", content: "Hello" }] },
+  }, res);
+  assert.equal(res.statusCode, 401);
+  assert.equal(res.body.error, "API_KEY_INVALID");
+  assert.equal(calls, 0);
+});
+
 test("enabled AI runtime rejects missing idempotency key before database access", async () => {
   configure();
   process.env.VEYRA_AI_RUNTIME_ENABLED = "true";
