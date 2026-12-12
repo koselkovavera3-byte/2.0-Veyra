@@ -76,13 +76,36 @@ Expected:
 - All six tables exist, including `veyra_projects` for the cloud project cabinet.
 - RLS is enabled on all six tables.
 - `service_role_can_select_projects` and `service_role_can_insert_projects` are true; `authenticated_can_select_projects` and `anon_can_select_projects` are false.
-- All four RPC functions exist with the expected signatures.
-- `anon_can_execute` and `authenticated_can_execute` are false for all four functions.
-- `service_role_can_execute` is true for all four functions.
+The four Runtime RPC functions are intentionally checked after the Runtime migrations, not as a prerequisite to applying them. Their absence at this stage is expected if migrations 001–003 have not yet been applied.
 
-If any result differs, stop. Do not enable the runtime. Capture the SQL error or non-secret query output and investigate before continuing.
+If any expected baseline table, RLS setting, or project privilege differs, stop. Do not apply Runtime migrations or enable the runtime. Capture the SQL error or non-secret query output and investigate before continuing.
 
 ## Post-migration verification
+
+After applying the ordered migrations, verify the Runtime RPC functions and their execution grants:
+
+```sql
+select
+  p.proname as function_name,
+  pg_get_function_identity_arguments(p.oid) as arguments,
+  has_function_privilege('anon', p.oid, 'EXECUTE') as anon_can_execute,
+  has_function_privilege('authenticated', p.oid, 'EXECUTE') as authenticated_can_execute,
+  has_function_privilege('service_role', p.oid, 'EXECUTE') as service_role_can_execute
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public'
+  and p.proname in (
+    'veyra_reserve_ai_run', 'veyra_claim_ai_run',
+    'veyra_finish_ai_run', 'veyra_recover_expired_ai_runs'
+  )
+order by p.proname;
+```
+
+Expected: all four functions exist; `anon_can_execute` and `authenticated_can_execute` are false; `service_role_can_execute` is true for each function.
+
+If any function or grant differs, stop and investigate. Do not enable the runtime.
+
+
 
 After applying the ordered migrations, run the preflight again and verify the lease column and index:
 
