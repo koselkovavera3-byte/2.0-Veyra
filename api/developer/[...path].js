@@ -66,12 +66,19 @@ export default async function handler(req, res) {
   const config = env();
   const pathname = new URL(req.url, "https://veyra.invalid").pathname;
   const route = pathname.replace(/^\/api\/(?:developer|v1)\/?/, "");
-  if (!config.url || !config.publicKey || !config.serviceKey) {
-    return json(res, 503, { error: "DEVELOPER_API_NOT_CONFIGURED" });
-  }
   if (req.method === "OPTIONS") {
     res.setHeader("Allow", "GET, POST, OPTIONS");
     return res.status(204).end();
+  }
+
+  // The machine-to-machine AI route uses only server-side Supabase credentials.
+  // It must not depend on the browser-facing publishable/anon key.
+  if (pathname === "/api/v1/requests/run") {
+    return handleAiRun(req, res);
+  }
+
+  if (!config.url || !config.publicKey || !config.serviceKey) {
+    return json(res, 503, { error: "DEVELOPER_API_NOT_CONFIGURED" });
   }
 
   if (pathname.startsWith("/api/developer/")) {
@@ -338,8 +345,5 @@ export default async function handler(req, res) {
     }
   }
 
-  if (pathname === "/api/v1/requests/run") {
-    return handleAiRun(req, res);
-  }
   return json(res, 404, { error: "NOT_FOUND" });
 }
