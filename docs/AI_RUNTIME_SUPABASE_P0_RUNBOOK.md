@@ -21,6 +21,7 @@ Apply the repository migrations in timestamp order, including prerequisites:
 4. `202612120001_veyra_ai_runtime_reservation_p0.sql` — idempotency and atomic quota reservation.
 5. `202612120002_veyra_ai_runtime_lifecycle_p0.sql` — queued/running/terminal transitions.
 6. `202612120003_veyra_ai_runtime_lease_recovery_p0.sql` — 120-second execution lease and stale-run recovery.
+7. `202612120004_veyra_ai_runtime_idempotency_workspace_scope.sql` — aligns the unique idempotency index with owner + workspace lookup scope.
 
 Also apply any earlier prerequisite migrations in the repository that have not yet been applied (for example inquiries/admin migrations) according to their timestamps. Do not reapply manually if the Supabase migration history already records them.
 
@@ -98,7 +99,7 @@ from pg_indexes
 where schemaname = 'public'
   and tablename = 'veyra_ai_runs'
   and indexname in (
-    'veyra_ai_runs_owner_idempotency_uidx',
+    'veyra_ai_runs_owner_workspace_idempotency_uidx',
     'veyra_ai_runs_expired_lease_idx'
   )
 order by indexname;
@@ -107,7 +108,7 @@ order by indexname;
 Expected:
 - `idempotency_key` is `uuid`.
 - `lease_expires_at` is `timestamp with time zone`.
-- Both indexes are present.
+- Both indexes are present: `veyra_ai_runs_owner_workspace_idempotency_uidx` and `veyra_ai_runs_expired_lease_idx`.
 
 ## Not yet authorized / not yet proven
 
