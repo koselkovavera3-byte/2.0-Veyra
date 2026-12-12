@@ -7,6 +7,7 @@ on:
       - main
       - feat/employee-profiles-p1
       - release/veyra-2.0-unification
+      - fix/runtime-idempotency-workspace-scope
   pull_request:
     branches:
       - main
