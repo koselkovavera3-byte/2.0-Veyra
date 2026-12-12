@@ -56,20 +56,6 @@ select
   has_table_privilege('authenticated', 'public.veyra_projects', 'SELECT') as authenticated_can_select_projects,
   has_table_privilege('anon', 'public.veyra_projects', 'SELECT') as anon_can_select_projects;
 
-select
-  p.proname as function_name,
-  pg_get_function_identity_arguments(p.oid) as arguments,
-  has_function_privilege('anon', p.oid, 'EXECUTE') as anon_can_execute,
-  has_function_privilege('authenticated', p.oid, 'EXECUTE') as authenticated_can_execute,
-  has_function_privilege('service_role', p.oid, 'EXECUTE') as service_role_can_execute
-from pg_proc p
-join pg_namespace n on n.oid = p.pronamespace
-where n.nspname = 'public'
-  and p.proname in (
-    'veyra_reserve_ai_run', 'veyra_claim_ai_run',
-    'veyra_finish_ai_run', 'veyra_recover_expired_ai_runs'
-  )
-order by p.proname;
 ```
 
 Expected:
