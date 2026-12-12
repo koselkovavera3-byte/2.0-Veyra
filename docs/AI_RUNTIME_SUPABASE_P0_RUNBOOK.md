@@ -31,6 +31,7 @@ Run this first in Supabase SQL Editor. It only inspects schema metadata.
 ```sql
 select
   to_regclass('public.veyra_workspaces') as workspaces,
+  to_regclass('public.veyra_projects') as projects,
   to_regclass('public.veyra_api_keys') as api_keys,
   to_regclass('public.veyra_api_usage') as api_usage,
   to_regclass('public.veyra_ai_runs') as ai_runs,
@@ -43,10 +44,16 @@ from pg_class c
 join pg_namespace n on n.oid = c.relnamespace
 where n.nspname = 'public'
   and c.relname in (
-    'veyra_workspaces', 'veyra_api_keys', 'veyra_api_usage',
+    'veyra_workspaces', 'veyra_projects', 'veyra_api_keys', 'veyra_api_usage',
     'veyra_ai_runs', 'veyra_ai_run_events'
   )
 order by c.relname;
+
+select
+  has_table_privilege('service_role', 'public.veyra_projects', 'SELECT') as service_role_can_select_projects,
+  has_table_privilege('service_role', 'public.veyra_projects', 'INSERT') as service_role_can_insert_projects,
+  has_table_privilege('authenticated', 'public.veyra_projects', 'SELECT') as authenticated_can_select_projects,
+  has_table_privilege('anon', 'public.veyra_projects', 'SELECT') as anon_can_select_projects;
 
 select
   p.proname as function_name,
@@ -65,8 +72,9 @@ order by p.proname;
 ```
 
 Expected:
-- All five tables exist.
-- RLS is enabled on all five tables.
+- All six tables exist, including `veyra_projects` for the cloud project cabinet.
+- RLS is enabled on all six tables.
+- `service_role_can_select_projects` and `service_role_can_insert_projects` are true; `authenticated_can_select_projects` and `anon_can_select_projects` are false.
 - All four RPC functions exist with the expected signatures.
 - `anon_can_execute` and `authenticated_can_execute` are false for all four functions.
 - `service_role_can_execute` is true for all four functions.
