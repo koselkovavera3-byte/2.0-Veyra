@@ -24,6 +24,10 @@
     {
       "source": "/studio",
       "destination": "/"
+    },
+    {
+      "source": "/employee/:path*",
+      "destination": "/"
     }
   ]
 }
