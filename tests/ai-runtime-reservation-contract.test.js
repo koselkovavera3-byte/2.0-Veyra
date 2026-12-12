@@ -6,6 +6,10 @@ const migration = readFileSync(
   new URL("../supabase/migrations/202612120001_veyra_ai_runtime_reservation_p0.sql", import.meta.url),
   "utf8",
 );
+const idempotencyScope = readFileSync(
+  new URL("../supabase/migrations/202612120004_veyra_ai_runtime_idempotency_workspace_scope.sql", import.meta.url),
+  "utf8",
+);
 const route = readFileSync(
   new URL("../api/developer/[...path].js", import.meta.url),
   "utf8",
@@ -15,9 +19,10 @@ const runtime = readFileSync(
   "utf8",
 );
 
-test("AI reservation migration keeps idempotency unique per owner", () => {
-  assert.match(migration, /unique index if not exists veyra_ai_runs_owner_idempotency_uidx[\s\S]*owner_id, idempotency_key/);
-  assert.match(migration, /where r\.owner_id = p_owner_id[\s\S]*r\.idempotency_key = p_idempotency_key/);
+test("AI reservation idempotency uniqueness matches owner + workspace lookup scope", () => {
+  assert.match(migration, /where r\.owner_id = p_owner_id[\s\S]*r\.workspace_id = p_workspace_id[\s\S]*r\.idempotency_key = p_idempotency_key/);
+  assert.match(idempotencyScope, /drop index if exists public\.veyra_ai_runs_owner_idempotency_uidx/);
+  assert.match(idempotencyScope, /create unique index if not exists veyra_ai_runs_owner_workspace_idempotency_uidx[\s\S]*owner_id, workspace_id, idempotency_key/);
 });
 
 test("AI reservation serializes quota checks and enforces the configured window", () => {
