@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feat/employee-profiles-p1
+      - feat/operating-machine-integration-p0
   pull_request:
     branches:
       - main
