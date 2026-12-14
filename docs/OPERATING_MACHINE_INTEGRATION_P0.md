@@ -48,6 +48,24 @@ Do not copy the old Express website or claim the existing frontend workspace is 
 4. Add UI task execution only after there is a real authenticated user/session path and durable task ownership. Do not silently use demo localStorage records as production tasks.
 5. Keep external action execution disabled until a separate permissioned connector contract is implemented.
 
+## Implementation progress
+
+Status: PARTIAL — code is present on the feature branch; live runtime is not enabled.
+
+Implemented in this branch:
+- `POST /api/v1/requests/run` validates the hashed API key, active state and `requests:run` scope.
+- Every run requires `approved: true`; unsupported providers, demo mode and missing secrets fail closed.
+- The current provider adapter uses the OpenAI Responses API only and is configured with server-side `VEYRA_AI_API_KEY`, `VEYRA_AI_MODEL` and optional `VEYRA_AI_BASE_URL`.
+- Supabase RPC functions atomically admit up to 5 requests per API key per minute, create a durable trace and usage row, and finalize their status.
+- `GET /api/developer/traces/:traceId` returns trace metadata only to its authenticated owner.
+- Tests cover provider-off, approval, scope, successful text generation, rate limiting and cross-owner trace isolation.
+
+Still blocked / not verified:
+- The new migration has not been applied to the user's Supabase project.
+- Production/preview secrets and provider compatibility have not been verified. A Yandex-specific provider adapter is not implemented by this OpenAI Responses adapter.
+- The marketplace/workspace UI still has localStorage-backed demo data; this branch does not yet make it a multi-tenant task workspace.
+- No external action connector is implemented.
+
 ## Release gates
 
 - [ ] API key authentication rejects malformed, expired and revoked keys.
