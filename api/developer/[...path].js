@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import runtimeRequestHandler from "../runtime/requests.js";
 
 const json = (res, status, body) => {
   res.setHeader("Cache-Control", "no-store");
@@ -62,8 +63,9 @@ async function db(config, path, options = {}) {
 }
 
 export default async function handler(req, res) {
-  const config = env();
   const pathname = new URL(req.url, "https://veyra.invalid").pathname;
+  if (pathname === "/api/v1/requests/run") return runtimeRequestHandler(req, res);
+  const config = env();
   const route = pathname.replace(/^\/api\/(?:developer|v1)\/?/, "");
   if (!config.url || !config.publicKey || !config.serviceKey) {
     return json(res, 503, { error: "DEVELOPER_API_NOT_CONFIGURED" });
