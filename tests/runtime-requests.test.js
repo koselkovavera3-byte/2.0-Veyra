@@ -157,7 +157,7 @@ test("runtime records a durable trace and returns text without performing extern
   assert.equal(res.body.result.output, "Краткий анализ заявки и следующий шаг.");
   assert.equal(res.body.external_actions_performed, false);
   assert.ok(res.body.trace_id);
-  assert.equal(calls.filter(call => call.path === "/responses").length, 1);
+  assert.equal(calls.filter(call => call.path.endsWith("/responses")).length, 1);
   assert.equal(calls.filter(call => call.path.endsWith("veyra_begin_api_request")).length, 1);
   assert.equal(calls.filter(call => call.path.endsWith("veyra_finish_api_request")).length, 1);
   assert.ok(calls.every(call => !String(call.init.body || "").includes(secret)));
