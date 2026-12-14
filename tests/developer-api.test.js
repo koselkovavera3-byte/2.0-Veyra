@@ -146,14 +146,14 @@ test("usage history is isolated to the authenticated owner", async () => {
   }
 });
 
-test("live AI requests remain disabled until runtime controls are verified", async () => {
+test("API runtime rejects requests without an API key before execution", async () => {
   process.env.SUPABASE_URL = "https://example.supabase.co";
   process.env.SUPABASE_PUBLISHABLE_KEY = "public-test-key";
   process.env.SUPABASE_SERVICE_ROLE_KEY = "server-test-key";
   const res = responseRecorder();
   await handler({ method: "POST", url: "/api/v1/requests/run", headers: {}, body: {} }, res);
-  assert.equal(res.statusCode, 503);
-  assert.equal(res.body.error, "LIVE_REQUESTS_NOT_ENABLED");
+  assert.equal(res.statusCode, 401);
+  assert.equal(res.body.error, "INVALID_API_KEY");
 });
 
 test("an authenticated owner cannot revoke another owner's API key", async () => {
