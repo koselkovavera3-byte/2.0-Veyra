@@ -50,7 +50,8 @@ begin
   where id = p_api_key_id
     and revoked_at is null
     and (expires_at is null or expires_at > pg_catalog.now())
-    and scopes @> array['requests:run']::text[];
+    and scopes @> array['requests:run']::text[]
+  for update;
 
   if not found then
     return pg_catalog.jsonb_build_object('allowed', false, 'reason', 'INVALID_API_KEY');
