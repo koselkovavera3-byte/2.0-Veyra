@@ -12,6 +12,7 @@ create table if not exists public.veyra_api_traces (
   provider text not null check (char_length(provider) between 1 and 40),
   model text not null check (char_length(model) between 1 and 120),
   status text not null check (status in ('RUNNING','SUCCEEDED','FAILED')),
+  status_code integer not null default 102 check (status_code between 100 and 599),
   output_length integer not null default 0 check (output_length between 0 and 1000000),
   error_code text,
   started_at timestamptz not null default now(),
@@ -49,7 +50,7 @@ begin
   where id = p_api_key_id
     and revoked_at is null
     and (expires_at is null or expires_at > pg_catalog.now())
-    and scopes @> array['requests:run']::text_;
+    and scopes @> array['requests:run']::text[];
 
   if not found then
     return pg_catalog.jsonb_build_object('allowed', false, 'reason', 'INVALID_API_KEY');
