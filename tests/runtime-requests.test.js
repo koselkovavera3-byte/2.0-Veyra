@@ -121,7 +121,7 @@ test("runtime records a durable trace and returns text without performing extern
       assert.equal(body.p_model, "test-model");
       return new Response(JSON.stringify({ allowed: true }), { status: 200 });
     }
-    if (url.pathname === "/responses") {
+    if (url.pathname.endsWith("/responses")) {
       assert.equal(init.headers.authorization, "Bearer provider-test-key");
       const body = JSON.parse(init.body);
       assert.equal(body.model, "test-model");
@@ -174,7 +174,7 @@ test("runtime returns rate limit response when atomic admission rejects the requ
     if (url.pathname === "/rest/v1/rpc/veyra_begin_api_request") {
       return new Response(JSON.stringify({ allowed: false, reason: "RATE_LIMITED" }), { status: 200 });
     }
-    if (url.pathname === "/responses") providerCalled = true;
+    if (url.pathname.endsWith("/responses")) providerCalled = true;
     throw new Error("Unexpected request: " + url.pathname);
   };
   const res = responseRecorder();
