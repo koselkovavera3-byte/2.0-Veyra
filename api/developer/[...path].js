@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import runtimeRequestHandler from "../runtime/requests.js";
 
 const json = (res, status, body) => {
   res.setHeader("Cache-Control", "no-store");
@@ -62,8 +63,9 @@ async function db(config, path, options = {}) {
 }
 
 export default async function handler(req, res) {
-  const config = env();
   const pathname = new URL(req.url, "https://veyra.invalid").pathname;
+  if (pathname === "/api/v1/requests/run") return runtimeRequestHandler(req, res);
+  const config = env();
   const route = pathname.replace(/^\/api\/(?:developer|v1)\/?/, "");
   if (!config.url || !config.publicKey || !config.serviceKey) {
     return json(res, 503, { error: "DEVELOPER_API_NOT_CONFIGURED" });
@@ -158,6 +160,21 @@ export default async function handler(req, res) {
           owner_id: `eq.${user.id}`, order: "created_at.desc", limit: "50",
         });
         return json(res, 200, { usage: await db(config, `/rest/v1/veyra_api_usage?${query}`) || [] });
+      }
+
+      const traceMatch = route.match(/^traces\/([0-9a-f-]+)$/i);
+      if (traceMatch && req.method === "GET") {
+        if (!isUuid(traceMatch[1])) return json(res, 400, { error: "INVALID_TRACE_ID" });
+        const query = new URLSearchParams({
+          select: "trace_id,request_id,workflow,provider,model,status,status_code,output_length,error_code,started_at,finished_at",
+          trace_id: `eq.${traceMatch[1]}`,
+          owner_id: `eq.${user.id}`,
+          limit: "1",
+        });
+        const traces = await db(config, `/rest/v1/veyra_api_traces?${query}`);
+        return traces?.[0]
+          ? json(res, 200, { trace: traces[0] })
+          : json(res, 404, { error: "TRACE_NOT_FOUND" });
       }
       return json(res, 404, { error: "NOT_FOUND" });
     } catch (error) {
