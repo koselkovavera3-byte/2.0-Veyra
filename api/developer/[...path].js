@@ -161,6 +161,21 @@ export default async function handler(req, res) {
         });
         return json(res, 200, { usage: await db(config, `/rest/v1/veyra_api_usage?${query}`) || [] });
       }
+
+      const traceMatch = route.match(/^traces\/([0-9a-f-]+)$/i);
+      if (traceMatch && req.method === "GET") {
+        if (!isUuid(traceMatch[1])) return json(res, 400, { error: "INVALID_TRACE_ID" });
+        const query = new URLSearchParams({
+          select: "trace_id,request_id,workflow,provider,model,status,status_code,output_length,error_code,started_at,finished_at",
+          trace_id: `eq.${traceMatch[1]}`,
+          owner_id: `eq.${user.id}`,
+          limit: "1",
+        });
+        const traces = await db(config, `/rest/v1/veyra_api_traces?${query}`);
+        return traces?.[0]
+          ? json(res, 200, { trace: traces[0] })
+          : json(res, 404, { error: "TRACE_NOT_FOUND" });
+      }
       return json(res, 404, { error: "NOT_FOUND" });
     } catch (error) {
       const code = error?.code || "DEVELOPER_API_FAILED";
